@@ -1,0 +1,133 @@
+{
+  "key": "113ebcd40b86c133372904f6737bf20f745146a8c1f68e67d617ba6a42bae1e9",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Craig R. Baxley",
+        "relation": "year of birth",
+        "object": "1949",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "I Come in Peace",
+        "relation": "director",
+        "object": "Craig R. Baxley",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Tonie Marshall",
+        "relation": "year of birth",
+        "object": "1951",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "Venus Beauty Institute",
+        "relation": "director",
+        "object": "Tonie Marshall",
+        "source_ids": [
+          "D8S2"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D5",
+        "subject": "The director of I Come in Peace was born earlier than the director of Venus Beauty Institute",
+        "relation": "supports answer",
+        "object": "I Come in Peace",
+        "source_ids": [],
+        "depends_on": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "I Come in Peace",
+    "answer_claim_ids": [
+      "D5"
+    ],
+    "retract_ids": [],
+    "note": "",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12026,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 271,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.9568870067596436,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\113ebcd40b86c133372904f6737bf20f745146a8c1f68e67d617ba6a42bae1e9\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\113ebcd40b86c133372904f6737bf20f745146a8c1f68e67d617ba6a42bae1e9\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000075"
+}

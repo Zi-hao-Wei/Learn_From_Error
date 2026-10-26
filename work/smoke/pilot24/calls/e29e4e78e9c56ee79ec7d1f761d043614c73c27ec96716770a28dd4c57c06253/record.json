@@ -1,0 +1,131 @@
+{
+  "key": "e29e4e78e9c56ee79ec7d1f761d043614c73c27ec96716770a28dd4c57c06253",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Lawrence Huntington",
+        "relation": "birth year",
+        "object": "1900",
+        "source_ids": [
+          "D0S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Night Boat to Dublin",
+        "relation": "director",
+        "object": "Lawrence Huntington",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Sidney Salkow",
+        "relation": "birth year",
+        "object": "1911",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Time Out for Rhythm",
+        "relation": "director",
+        "object": "Sidney Salkow",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "Night Boat to Dublin’s director was born before Time Out for Rhythm’s director",
+        "relation": "comparison",
+        "object": "Huntington (1900) before Salkow (1911)",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V2",
+          "V3",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Night Boat to Dublin",
+    "answer_claim_ids": [
+      "V5"
+    ],
+    "retract_ids": [],
+    "note": "",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11118,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 274,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.101183652877808,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\e29e4e78e9c56ee79ec7d1f761d043614c73c27ec96716770a28dd4c57c06253\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\e29e4e78e9c56ee79ec7d1f761d043614c73c27ec96716770a28dd4c57c06253\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000550"
+}

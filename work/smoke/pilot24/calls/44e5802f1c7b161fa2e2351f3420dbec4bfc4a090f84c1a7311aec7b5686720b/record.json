@@ -1,0 +1,135 @@
+{
+  "key": "44e5802f1c7b161fa2e2351f3420dbec4bfc4a090f84c1a7311aec7b5686720b",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Venus Beauty Institute",
+        "relation": "director",
+        "object": "Tonie Marshall",
+        "source_ids": [
+          "D8S2"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Tonie Marshall",
+        "relation": "date of birth",
+        "object": "29 November 1951",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "I Come in Peace",
+        "relation": "director",
+        "object": "Craig R. Baxley",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Craig R. Baxley",
+        "relation": "date of birth",
+        "object": "20 October 1949",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Craig R. Baxley was born before Tonie Marshall",
+        "relation": "supports answer",
+        "object": "I Come in Peace",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U2",
+          "U3",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "I Come in Peace",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [],
+    "note": "Baxley was born in 1949; Marshall was born in 1951.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 15703,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 298,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.189496040344238,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\44e5802f1c7b161fa2e2351f3420dbec4bfc4a090f84c1a7311aec7b5686720b\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\44e5802f1c7b161fa2e2351f3420dbec4bfc4a090f84c1a7311aec7b5686720b\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000193"
+}

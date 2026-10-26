@@ -1,0 +1,133 @@
+{
+  "key": "e650dd1bf5d7d2f85044f965f12127858472fa2e3d917821540fb1b1cd676d1b",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Ossie Davis",
+        "relation": "directed",
+        "object": "Cotton Comes to Harlem",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Karel Zeman",
+        "relation": "directed",
+        "object": "A Jester's Tale",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Karel Zeman",
+        "relation": "died on",
+        "object": "5 April 1989",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Ossie Davis",
+        "relation": "died on",
+        "object": "4 February 2005",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "A Jester's Tale",
+        "relation": "has director who died before the director of",
+        "object": "Cotton Comes to Harlem",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V2",
+          "V3",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "A Jester's Tale",
+    "answer_claim_ids": [
+      "V5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "The cited Ossie Davis source gives 2005, not 1987; Karel Zeman died in 1989.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13151,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 303,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.89914083480835,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\e650dd1bf5d7d2f85044f965f12127858472fa2e3d917821540fb1b1cd676d1b\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\e650dd1bf5d7d2f85044f965f12127858472fa2e3d917821540fb1b1cd676d1b\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000559"
+}

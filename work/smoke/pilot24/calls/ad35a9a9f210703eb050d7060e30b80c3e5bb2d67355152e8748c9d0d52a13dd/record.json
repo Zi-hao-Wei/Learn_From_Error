@@ -1,0 +1,131 @@
+{
+  "key": "ad35a9a9f210703eb050d7060e30b80c3e5bb2d67355152e8748c9d0d52a13dd",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Vinayan",
+        "relation": "was born in",
+        "object": "1960",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Arindam Sil",
+        "relation": "was born in",
+        "object": "1964",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Raghuvinte Swantham Raziya",
+        "relation": "was directed by",
+        "object": "Vinayan",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Eagoler Chokh",
+        "relation": "was directed by",
+        "object": "Arindam Sil",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Vinayan",
+        "relation": "is older than",
+        "object": "Arindam Sil",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Raghuvinte Swantham Raziya",
+    "answer_claim_ids": [
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [],
+    "note": "Vinayan was born in 1960 and Arindam Sil in 1964; the former directed Raghuvinte Swantham Raziya.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13335,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 302,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.95365309715271,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\ad35a9a9f210703eb050d7060e30b80c3e5bb2d67355152e8748c9d0d52a13dd\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\ad35a9a9f210703eb050d7060e30b80c3e5bb2d67355152e8748c9d0d52a13dd\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000426"
+}

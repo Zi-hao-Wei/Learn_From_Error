@@ -1,0 +1,133 @@
+{
+  "key": "3e92f36d761c56f0c9478eecea177fcf71af04dd330f3770c77e892f431a467a",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Local Hero",
+        "relation": "was directed by",
+        "object": "Bill Forsyth",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Bill Forsyth",
+        "relation": "was born in",
+        "object": "1946",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Sex-Business: Made in Pasing",
+        "relation": "was directed by",
+        "object": "Hans-Jürgen Syberberg",
+        "source_ids": [
+          "D5S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Hans-Jürgen Syberberg",
+        "relation": "was born in",
+        "object": "1935",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "Hans-Jürgen Syberberg (1935)",
+        "relation": "was born earlier than",
+        "object": "Bill Forsyth (1946)",
+        "source_ids": [],
+        "depends_on": [
+          "V2",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Sex-Business: Made in Pasing",
+    "answer_claim_ids": [
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "The supplied Bill Forsyth source gives 1946, contradicting peer claim R1's 1933.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11384,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 303,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.304436922073364,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\3e92f36d761c56f0c9478eecea177fcf71af04dd330f3770c77e892f431a467a\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\3e92f36d761c56f0c9478eecea177fcf71af04dd330f3770c77e892f431a467a\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000177"
+}

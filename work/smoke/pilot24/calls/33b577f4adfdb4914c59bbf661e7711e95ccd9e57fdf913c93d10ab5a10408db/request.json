@@ -1,0 +1,114 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Polish Marathon\", \"Gambler's Choice\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Polish Marathon( Polish: Maraton polski) is a 1927 Polish silent drama film directed by Wiktor Biegański and starring Mieczysław Cybulski, Wanda Smosarska and Jerzy Kobusz.\", \"title\": \"The Polish Marathon\"}, {\"source_id\": \"D1S0\", \"text\": \"Kamila Gradus( born 19 March 1967 in Warsaw, Mazowieckie) is a retired Polish marathon runner, who represented her native country at the 1996 Summer Olympics in Atlanta, Georgia.\", \"title\": \"Kamila Gradus\"}, {\"source_id\": \"D2S0\", \"text\": \"Northwest Rangers is a 1942 Metro- Goldwyn- Mayer Northern second feature that is a remake of\\\" Manhattan Melodrama\\\" set in the North West Mounted Police of Canada.\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D2S1\", \"text\": \"It was also known as Gambler's Choice.\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D3S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"text\": \"Jerzy Niezbrzycki( aka Ryszard Wraga) was a captain of the Polish Army, officer of the Polish intelligence service, whose main field of interest was the Soviet Union.\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D4S1\", \"text\": \"He also was the director of the Department\\\" East\\\" of the Second Bureau of the Headquarters of the Polish Army\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D5S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S0\", \"text\": \"Gambler's Choice is a 1944 film directed by Frank McDonald and starring Chester Morris and Nancy Kelly.\", \"title\": \"Gambler's Choice\"}, {\"source_id\": \"D7S0\", \"text\": \"Frank McDonald( November 9, 1899 Baltimore, Maryland – March 8, 1980 Oxnard, California) was an American film and television director, active from 1935 to 1966.\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S1\", \"text\": \"He directed more than 100 films, including many Westerns starring Gene Autry and Roy Rogers, and numerous TV show episodes.\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S2\", \"text\": \"He is interred at Conejo Mountain Memorial Park in Camarillo, California.\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D8S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D9S0\", \"text\": \"Wiktor Julian Biegański( 16 November 1892 – 19 January 1974) was a Polish actor, film director and screenwriter.\", \"title\": \"Wiktor Biegański\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1982\", \"relation\": \"year of date of death\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Wiktor Biegański\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died later, The Polish Marathon or Gambler'S Choice?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Polish Marathon\"}, {\"source_id\": \"D1S0\", \"title\": \"Kamila Gradus\"}, {\"source_id\": \"D2S0\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D2S1\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D3S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D4S1\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D5S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S0\", \"title\": \"Gambler's Choice\"}, {\"source_id\": \"D7S0\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S1\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S2\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D8S0\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D9S0\", \"title\": \"Wiktor Biegański\"}, {\"source_id\": \"D9S1\", \"title\": \"Wiktor Biegański\"}, {\"source_id\": \"D9S2\", \"title\": \"Wiktor Biegański\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Gambler's Choice\", \"answer_claim_ids\": [\"D3\", \"D4\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Wiktor Biegański\", \"relation\": \"was directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"The Polish Marathon\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"19 January 1974\", \"relation\": \"died on\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Wiktor Biegański\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Frank McDonald\", \"relation\": \"was directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Gambler's Choice\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"8 March 1980\", \"relation\": \"died on\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Frank McDonald\"}, {\"depends_on\": [], \"id\": \"D5\", \"object\": \"1982\", \"relation\": \"died on\", \"source_ids\": [\"D9S0\"], \"status\": \"retracted\", \"subject\": \"Wiktor Biegański\"}], \"note\": \"The peer's 1982 claim conflicts with the cited biographical source, which gives 19 January 1974.\", \"request_source_ids\": [\"D9S1\", \"D9S2\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Polish Marathon\", \"Gambler's Choice\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Polish Marathon( Polish: Maraton polski) is a 1927 Polish silent drama film directed by Wiktor Biegański and starring Mieczysław Cybulski, Wanda Smosarska and Jerzy Kobusz.\", \"title\": \"The Polish Marathon\"}, {\"source_id\": \"D1S0\", \"text\": \"Kamila Gradus( born 19 March 1967 in Warsaw, Mazowieckie) is a retired Polish marathon runner, who represented her native country at the 1996 Summer Olympics in Atlanta, Georgia.\", \"title\": \"Kamila Gradus\"}, {\"source_id\": \"D2S0\", \"text\": \"Northwest Rangers is a 1942 Metro- Goldwyn- Mayer Northern second feature that is a remake of\\\" Manhattan Melodrama\\\" set in the North West Mounted Police of Canada.\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D2S1\", \"text\": \"It was also known as Gambler's Choice.\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D3S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"text\": \"Jerzy Niezbrzycki( aka Ryszard Wraga) was a captain of the Polish Army, officer of the Polish intelligence service, whose main field of interest was the Soviet Union.\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D4S1\", \"text\": \"He also was the director of the Department\\\" East\\\" of the Second Bureau of the Headquarters of the Polish Army\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D5S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S0\", \"text\": \"Gambler's Choice is a 1944 film directed by Frank McDonald and starring Chester Morris and Nancy Kelly.\", \"title\": \"Gambler's Choice\"}, {\"source_id\": \"D7S0\", \"text\": \"Frank McDonald( November 9, 1899 Baltimore, Maryland – March 8, 1980 Oxnard, California) was an American film and television director, active from 1935 to 1966.\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S1\", \"text\": \"He directed more than 100 films, including many Westerns starring Gene Autry and Roy Rogers, and numerous TV show episodes.\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S2\", \"text\": \"He is interred at Conejo Mountain Memorial Park in Camarillo, California.\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D8S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D9S0\", \"text\": \"Wiktor Julian Biegański( 16 November 1892 – 19 January 1974) was a Polish actor, film director and screenwriter.\", \"title\": \"Wiktor Biegański\"}, {\"source_id\": \"D9S1\", \"text\": \"He appeared in 24 films between 1919 and 1966.\", \"title\": \"Wiktor Biegański\"}, {\"source_id\": \"D9S2\", \"text\": \"He also directed eleven films between 1921 and 1929.\", \"title\": \"Wiktor Biegański\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"Gambler's Choice\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Wiktor Biegański\", \"relation\": \"was directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"The Polish Marathon\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"19 January 1974\", \"relation\": \"died on\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Wiktor Biegański\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Frank McDonald\", \"relation\": \"was directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Gambler's Choice\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"8 March 1980\", \"relation\": \"died on\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Frank McDonald\"}, {\"depends_on\": [\"V2\", \"V4\"], \"id\": \"V5\", \"object\": \"the cited death dates\", \"relation\": \"is supported by\", \"source_ids\": [\"D7S0\", \"D9S0\"], \"status\": \"asserted\", \"subject\": \"Frank McDonald died later than Wiktor Biegański\"}], \"note\": \"The sources give Biegański’s death in 1974 and McDonald’s in 1980; the film directed by McDonald is the answer.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who died later, The Polish Marathon or Gambler'S Choice?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Polish Marathon\"}, {\"source_id\": \"D1S0\", \"title\": \"Kamila Gradus\"}, {\"source_id\": \"D2S0\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D2S1\", \"title\": \"Northwest Rangers\"}, {\"source_id\": \"D3S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D4S1\", \"title\": \"Jerzy Niezbrzycki\"}, {\"source_id\": \"D5S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S0\", \"title\": \"Gambler's Choice\"}, {\"source_id\": \"D7S0\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S1\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D7S2\", \"title\": \"Frank McDonald (director)\"}, {\"source_id\": \"D8S0\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D9S0\", \"title\": \"Wiktor Biegański\"}, {\"source_id\": \"D9S1\", \"title\": \"Wiktor Biegański\"}, {\"source_id\": \"D9S2\", \"title\": \"Wiktor Biegański\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

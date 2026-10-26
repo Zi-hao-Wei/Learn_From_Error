@@ -1,0 +1,24 @@
+CAMEL / GPT-6-luna 24-question pilot
+
+Python 3.12 recommended. Install dependencies with python setup_camel.py.
+Set CODEX_EXECUTABLE to an installed, authenticated Codex CLI executable.
+Run python run_pilot24.py. The bundled pilot24/ contains all real cached calls,
+frozen data, fixed protocol, search decisions, and episodes. This replays saved
+results; it is not a new independent model run. To obtain fresh samples, first
+move pilot24/ to a backup, create a new pilot24/, and copy only frozen_subset.json
+and frozen_protocol.json into it. Fresh runs consume account quota.
+
+The original full dev.parquet is not bundled. prepare_pilot24.py documents its
+selection algorithm and needs the author mirror parquet to regenerate the subset.
+The existing frozen subset is sufficient for inference replay and reruns.
+Model calls use ephemeral read-only CLI sessions. No credentials are bundled.
+Agent state and messages use CAMEL; the policy, observer and evaluator are custom.
+MCP 1.30.0 is pinned. setup_camel.py documents the same one-line Windows temp-path
+compatibility patch as the initial smoke test; CAMEL agent core is unmodified.
+
+Test questions are run after frozen_selection.json is written. Selection uses
+validation data only. Two optimizer proposals each; one search seed; exploratory.
+To regenerate figures/report, additionally install requirements-plot.txt and run
+python report_pilot24.py. The included PNG and SVG are already rendered.
+
+See ANONYMIZATION.txt for the privacy transformations applied to this copy.

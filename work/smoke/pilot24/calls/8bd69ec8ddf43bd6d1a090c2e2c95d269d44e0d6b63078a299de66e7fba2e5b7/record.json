@@ -1,0 +1,114 @@
+{
+  "key": "8bd69ec8ddf43bd6d1a090c2e2c95d269d44e0d6b63078a299de66e7fba2e5b7",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "John Hopkins the Third",
+        "relation": "was directed by",
+        "object": "Wolfgang Neff, born 8 September 1875",
+        "source_ids": [
+          "D4S0",
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Come Again Smith",
+        "relation": "was directed by",
+        "object": "E. Mason Hopper, born December 6, 1885",
+        "source_ids": [
+          "D9S0",
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Wolfgang Neff",
+        "relation": "was born earlier than",
+        "object": "E. Mason Hopper",
+        "source_ids": [
+          "D3S0",
+          "D7S0"
+        ],
+        "depends_on": [
+          "U1",
+          "U2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "John Hopkins the Third",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3"
+    ],
+    "retract_ids": [],
+    "note": "",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11975,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 215,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.305385112762451,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\8bd69ec8ddf43bd6d1a090c2e2c95d269d44e0d6b63078a299de66e7fba2e5b7\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\8bd69ec8ddf43bd6d1a090c2e2c95d269d44e0d6b63078a299de66e7fba2e5b7\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000352"
+}

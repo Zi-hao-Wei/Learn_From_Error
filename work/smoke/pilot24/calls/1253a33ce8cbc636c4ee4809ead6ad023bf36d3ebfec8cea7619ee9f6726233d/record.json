@@ -1,0 +1,133 @@
+{
+  "key": "1253a33ce8cbc636c4ee4809ead6ad023bf36d3ebfec8cea7619ee9f6726233d",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "The Polish Marathon",
+        "relation": "was directed by",
+        "object": "Wiktor Biegański",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Wiktor Biegański",
+        "relation": "died on",
+        "object": "19 January 1974",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Gambler's Choice",
+        "relation": "was directed by",
+        "object": "Frank McDonald",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Frank McDonald",
+        "relation": "died on",
+        "object": "8 March 1980",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Gambler's Choice",
+        "relation": "has a director who died later than the director of The Polish Marathon",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U2",
+          "U3",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Gambler's Choice",
+    "answer_claim_ids": [
+      "U5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "The sources date Biegański’s death to 1974 and McDonald’s to 1980.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13324,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 301,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.646991014480591,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\1253a33ce8cbc636c4ee4809ead6ad023bf36d3ebfec8cea7619ee9f6726233d\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\1253a33ce8cbc636c4ee4809ead6ad023bf36d3ebfec8cea7619ee9f6726233d\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000079"
+}

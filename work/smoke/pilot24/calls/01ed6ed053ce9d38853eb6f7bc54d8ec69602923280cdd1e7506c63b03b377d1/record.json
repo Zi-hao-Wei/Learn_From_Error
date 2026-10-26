@@ -1,0 +1,138 @@
+{
+  "key": "01ed6ed053ce9d38853eb6f7bc54d8ec69602923280cdd1e7506c63b03b377d1",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Ingrid – Die Geschichte eines Fotomodells",
+        "relation": "director",
+        "object": "Géza von Radványi",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Géza von Radványi",
+        "relation": "date of death",
+        "object": "27 November 1986",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "South of Rio",
+        "relation": "director",
+        "object": "Philip Ford",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Philip Ford",
+        "relation": "date of death",
+        "object": "12 January 1976",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Ingrid – Die Geschichte eines Fotomodells",
+        "relation": "director died later than director of South of Rio",
+        "object": "true",
+        "source_ids": [
+          "D1S0",
+          "D7S0",
+          "D8S0",
+          "D2S0"
+        ],
+        "depends_on": [
+          "U1",
+          "U2",
+          "U3",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Ingrid – Die Geschichte eines Fotomodells",
+    "answer_claim_ids": [
+      "U5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Radványi died in 1986; Ford died in 1976.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 14920,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 323,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.182532787322998,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\01ed6ed053ce9d38853eb6f7bc54d8ec69602923280cdd1e7506c63b03b377d1\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\01ed6ed053ce9d38853eb6f7bc54d8ec69602923280cdd1e7506c63b03b377d1\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000046"
+}

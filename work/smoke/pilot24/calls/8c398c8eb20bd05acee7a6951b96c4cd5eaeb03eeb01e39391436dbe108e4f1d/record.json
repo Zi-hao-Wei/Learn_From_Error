@@ -1,0 +1,133 @@
+{
+  "key": "8c398c8eb20bd05acee7a6951b96c4cd5eaeb03eeb01e39391436dbe108e4f1d",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Time Out for Rhythm",
+        "relation": "was directed by",
+        "object": "Sidney Salkow",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Sidney Salkow",
+        "relation": "was born in",
+        "object": "1911",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Night Boat to Dublin",
+        "relation": "was directed by",
+        "object": "Lawrence Huntington",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Lawrence Huntington",
+        "relation": "was born in",
+        "object": "1900",
+        "source_ids": [
+          "D0S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Lawrence Huntington was born before Sidney Salkow",
+        "relation": "supports answer",
+        "object": "Night Boat to Dublin",
+        "source_ids": [],
+        "depends_on": [
+          "F2",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Night Boat to Dublin",
+    "answer_claim_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [],
+    "note": "New evidence dates Salkow’s birth to 1911, later than Huntington’s 1900 birth; the earlier 1898 peer claim conflicts with it.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13298,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 304,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.636703014373779,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\8c398c8eb20bd05acee7a6951b96c4cd5eaeb03eeb01e39391436dbe108e4f1d\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\8c398c8eb20bd05acee7a6951b96c4cd5eaeb03eeb01e39391436dbe108e4f1d\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000353"
+}

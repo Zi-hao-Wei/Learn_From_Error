@@ -1,0 +1,112 @@
+{
+  "key": "c58e1e687c94878aa5b79b18d1566f5491bd12a26e1d54f85c6a3b596bb36202",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Salt of the Black Earth",
+        "relation": "was directed by",
+        "object": "Kazimierz Kutz, born in 1929",
+        "source_ids": [
+          "D6S1",
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "How I Won the War",
+        "relation": "was directed by",
+        "object": "Richard Lester, born in 1932",
+        "source_ids": [
+          "D5S0",
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Salt of the Black Earth director",
+        "relation": "was born later than the director of How I Won the War",
+        "object": "Kazimierz Kutz (1929) compared with Richard Lester (1932)",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U2"
+        ],
+        "status": "retracted"
+      }
+    ],
+    "answer": "How I Won the War",
+    "answer_claim_ids": [
+      "U1",
+      "U2"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "The verified correction gives Lester’s birth year as 1932, later than Kutz’s 1929.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13456,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 248,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.260910272598267,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\c58e1e687c94878aa5b79b18d1566f5491bd12a26e1d54f85c6a3b596bb36202\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\c58e1e687c94878aa5b79b18d1566f5491bd12a26e1d54f85c6a3b596bb36202\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000489"
+}

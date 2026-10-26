@@ -1,0 +1,131 @@
+{
+  "key": "64eaf300495cc184bfe5f1f34bccde95e238c66a21747a4181525a73452f2fcc",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Vote for Huggett",
+        "relation": "was directed by",
+        "object": "Ken Annakin",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Romance in the Dark",
+        "relation": "was directed by",
+        "object": "H. C. Potter",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Ken Annakin",
+        "relation": "was born",
+        "object": "10 August 1914",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "H. C. Potter",
+        "relation": "was born",
+        "object": "13 November 1904",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Ken Annakin was born later than H. C. Potter",
+        "relation": "identifies the film directed by the later-born director as",
+        "object": "Vote for Huggett",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Vote for Huggett",
+    "answer_claim_ids": [
+      "F5"
+    ],
+    "retract_ids": [],
+    "note": "D2S0 supports Potter's 1904 birth date and contradicts peer claim R1.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13591,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 301,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.443776369094849,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\64eaf300495cc184bfe5f1f34bccde95e238c66a21747a4181525a73452f2fcc\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\64eaf300495cc184bfe5f1f34bccde95e238c66a21747a4181525a73452f2fcc\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000261"
+}

@@ -1,0 +1,136 @@
+{
+  "key": "986e8aea55c0dfaab7bb642e096062403102d0d7a3c189fc2336984879617e37",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Franco Rossi",
+        "relation": "died",
+        "object": "5 June 2000",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Robert Bresson",
+        "relation": "died",
+        "object": "18 December 1999",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Il seduttore",
+        "relation": "was directed by",
+        "object": "Franco Rossi",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "The Trial of Joan of Arc",
+        "relation": "was directed by",
+        "object": "Robert Bresson",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Robert Bresson's death date",
+        "relation": "is earlier than",
+        "object": "Franco Rossi's death date",
+        "source_ids": [
+          "D0S0",
+          "D9S0"
+        ],
+        "depends_on": [
+          "U1",
+          "U2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Trial of Joan of Arc",
+    "answer_claim_ids": [
+      "U2",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Bresson died in 1999; Rossi died in 2000, so Bresson died earlier.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 16901,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 306,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 8.673495531082153,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\986e8aea55c0dfaab7bb642e096062403102d0d7a3c189fc2336984879617e37\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\986e8aea55c0dfaab7bb642e096062403102d0d7a3c189fc2336984879617e37\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000385"
+}

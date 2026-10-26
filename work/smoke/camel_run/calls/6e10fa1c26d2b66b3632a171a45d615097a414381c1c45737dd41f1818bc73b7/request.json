@@ -1,0 +1,104 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner, one member of a three-agent evidence-based QA team. Use only the supplied documents and received peer messages. Documents may include distractors. Peer messages are fallible. Follow the current task. Report concise, auditable factual claims, not private reasoning. Each claim has subject, relation, object, source_ids and depends_on. source_ids must refer to provided sentence IDs; depends_on must list the claim IDs actually used as premises (including earlier peer claims). Use the task's id_prefix for new claim IDs, e.g. R1, R2. Never reuse an existing ID. Use status disputed/retracted for facts you reject; asserted means you endorse the fact. retract_ids lists prior claims you now reject. Supply at most eight claims; note at most 35 words. Answer with a short entity, country, date or film title, not a sentence. answer_claim_ids lists the claims directly supporting the answer. Verify every factual claim used in your answer against the supplied source sentences. When a correction invalidates a premise, recompute conclusions that depend on it."
+    },
+    {
+      "role": "user",
+      "content": "{\"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Joyce E. Bernal (born May 6, 1968) is a Filipina film and television director in the Philippines who started as a film editor for Viva Films in 1994.\", \"title\": \"Joyce E. Bernal\"}, {\"source_id\": \"D1S0\", \"text\": \"Dana Blankstein- Cohen( born March 3, 1981) is the director of the Israeli Academy of Film and Television.\", \"title\": \"Dana Blankstein\"}, {\"source_id\": \"D1S1\", \"text\": \"She is a film director, and an Israeli culture entrepreneur.\", \"title\": \"Dana Blankstein\"}, {\"source_id\": \"D2S0\", \"text\": \"Peter Levin is an American director of film, television and theatre.\", \"title\": \"Peter Levin\"}, {\"source_id\": \"D3S0\", \"text\": \"Olav Aaraas( born 10 July 1950) is a Norwegian historian and museum director.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D3S1\", \"text\": \"He was born in Fredrikstad.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D3S2\", \"text\": \"From 1982 to 1993 he was the director of Sogn Folk Museum, from 1993 to 2010 he was the director of Maihaugen and from 2001 he has been the director of the Norwegian Museum of Cultural History.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D3S3\", \"text\": \"In 2010 he was decorated with the Royal Norwegian Order of St. Olav.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D4S0\", \"text\": \"Shep E. Gordon( born on October 18, 1945) is an American talent manager, Hollywood film agent, and producer.\", \"title\": \"Shep Gordon\"}, {\"source_id\": \"D4S1\", \"text\": \"Gordon is featured in a 2013 documentary,, which was directed by Mike Myers.\", \"title\": \"Shep Gordon\"}, {\"source_id\": \"D5S0\", \"text\": \"Michael Govan( born 1963) is the director of the Los Angeles County Museum of Art since 2006.\", \"title\": \"Michael Govan\"}, {\"source_id\": \"D5S1\", \"text\": \"Prior to this, Govan worked as the director of the Dia Art Foundation in New York City.\", \"title\": \"Michael Govan\"}, {\"source_id\": \"D6S0\", \"text\": \"Ian Barry is an Australian director of film and TV.\", \"title\": \"Ian Barry (director)\"}, {\"source_id\": \"D7S0\", \"text\": \"John Farrell is the director of YouTube in Latin America.\", \"title\": \"John Farrell (businessman)\"}, {\"source_id\": \"D8S0\", \"text\": \"Agent X44 is a 2007 action spy comedy film directed by Joyce Bernal and starring Vhong Navarro as Agent X44 with Mariel Rodriguez in her film debut.\", \"title\": \"Agent X44\"}, {\"source_id\": \"D8S1\", \"text\": \"The film was distributed by Star Cinema.\", \"title\": \"Agent X44\"}, {\"source_id\": \"D9S0\", \"text\": \"John Donatich is the Director of Yale University Press.\", \"title\": \"John Donatich\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"Peter Levin\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Agent X44\"}, {\"depends_on\": [\"R1\"], \"id\": \"R2\", \"object\": \"Joyce Bernal\", \"relation\": \"also known as\", \"source_ids\": [\"D0S0\", \"D8S0\"], \"status\": \"asserted\", \"subject\": \"Joyce E. Bernal\"}, {\"depends_on\": [], \"id\": \"R3\", \"object\": \"Filipina\", \"relation\": \"nationality\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Joyce E. Bernal\"}], \"note\": \"\", \"retract_ids\": []}], \"question\": \"What nationality is the director of film Agent X44?\", \"stale_claim_ids\": [], \"task\": \"Produce a draft answer using the reader's extracted facts and available sources.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Filipina\", \"answer_claim_ids\": [\"D1\", \"D2\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Joyce Bernal\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Agent X44\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Filipina\", \"relation\": \"nationality\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Joyce E. Bernal\"}], \"note\": \"Peer claim R1 conflicts with D8S0; the supplied source names Joyce Bernal as director.\", \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Joyce E. Bernal (born May 6, 1968) is a Filipina film and television director in the Philippines who started as a film editor for Viva Films in 1994.\", \"title\": \"Joyce E. Bernal\"}, {\"source_id\": \"D1S0\", \"text\": \"Dana Blankstein- Cohen( born March 3, 1981) is the director of the Israeli Academy of Film and Television.\", \"title\": \"Dana Blankstein\"}, {\"source_id\": \"D1S1\", \"text\": \"She is a film director, and an Israeli culture entrepreneur.\", \"title\": \"Dana Blankstein\"}, {\"source_id\": \"D2S0\", \"text\": \"Peter Levin is an American director of film, television and theatre.\", \"title\": \"Peter Levin\"}, {\"source_id\": \"D3S0\", \"text\": \"Olav Aaraas( born 10 July 1950) is a Norwegian historian and museum director.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D3S1\", \"text\": \"He was born in Fredrikstad.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D3S2\", \"text\": \"From 1982 to 1993 he was the director of Sogn Folk Museum, from 1993 to 2010 he was the director of Maihaugen and from 2001 he has been the director of the Norwegian Museum of Cultural History.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D3S3\", \"text\": \"In 2010 he was decorated with the Royal Norwegian Order of St. Olav.\", \"title\": \"Olav Aaraas\"}, {\"source_id\": \"D4S0\", \"text\": \"Shep E. Gordon( born on October 18, 1945) is an American talent manager, Hollywood film agent, and producer.\", \"title\": \"Shep Gordon\"}, {\"source_id\": \"D4S1\", \"text\": \"Gordon is featured in a 2013 documentary,, which was directed by Mike Myers.\", \"title\": \"Shep Gordon\"}, {\"source_id\": \"D5S0\", \"text\": \"Michael Govan( born 1963) is the director of the Los Angeles County Museum of Art since 2006.\", \"title\": \"Michael Govan\"}, {\"source_id\": \"D5S1\", \"text\": \"Prior to this, Govan worked as the director of the Dia Art Foundation in New York City.\", \"title\": \"Michael Govan\"}, {\"source_id\": \"D6S0\", \"text\": \"Ian Barry is an Australian director of film and TV.\", \"title\": \"Ian Barry (director)\"}, {\"source_id\": \"D7S0\", \"text\": \"John Farrell is the director of YouTube in Latin America.\", \"title\": \"John Farrell (businessman)\"}, {\"source_id\": \"D8S0\", \"text\": \"Agent X44 is a 2007 action spy comedy film directed by Joyce Bernal and starring Vhong Navarro as Agent X44 with Mariel Rodriguez in her film debut.\", \"title\": \"Agent X44\"}, {\"source_id\": \"D8S1\", \"text\": \"The film was distributed by Star Cinema.\", \"title\": \"Agent X44\"}, {\"source_id\": \"D9S0\", \"text\": \"John Donatich is the Director of Yale University Press.\", \"title\": \"John Donatich\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"Filipina\", \"answer_claim_ids\": [\"V1\", \"V2\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Joyce Bernal\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Agent X44\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Filipina\", \"relation\": \"nationality\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Joyce E. Bernal\"}], \"note\": \"D8S0 identifies Joyce Bernal as director; D0S0 gives Joyce E. Bernal’s nationality. R1’s Peter Levin claim is contradicted by D8S0.\", \"retract_ids\": [\"R1\"]}], \"question\": \"What nationality is the director of film Agent X44?\", \"stale_claim_ids\": [], \"task\": \"Revise your draft using received feedback; give your current best answer.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": 1
+}

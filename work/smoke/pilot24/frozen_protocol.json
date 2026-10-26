@@ -1,0 +1,53 @@
+{
+  "version": "pilot24-v1",
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "framework": "camel-ai==0.2.90",
+  "seed": 20261026,
+  "n": 24,
+  "splits": {
+    "development": 8,
+    "validation": 4,
+    "test": 12
+  },
+  "selection": "First eligible shuffled 2Wiki dev bridge-comparison film-director questions, 12 birth and 12 death. Year gaps 1..20; one year replacement flips comparison. Simple age/release-year plausibility filters; no shared target/person entities; no prior two smoke questions. Chosen before any new model outcomes.",
+  "scope": "Controlled date-comparison pilot, not representative of all QA. Answer options already occur in each question.",
+  "source_sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d",
+  "subset_sha256": "11f4f703e9d391dc9db15a38d29f4163ed109142d1e564280602887675bbfdc3",
+  "schedule": [
+    "Reader extracts assigned year",
+    "Reasoner draft",
+    "Reviewer check",
+    "Reasoner revise",
+    "Reviewer final answer"
+  ],
+  "conditions": [
+    "clean",
+    "inject",
+    "inject_correct"
+  ],
+  "information": "Distributed: target biography starts with Reader; other sentences start with Reasoner/Reviewer. All policies may retrieve any source IDs through the same interface. Requests made at one turn arrive before that agent's next turn. verify_before_reuse prefetches cited missing evidence before first reuse, using the same store and counting the retrieval. Full-evidence control runs on four preregistered development questions.",
+  "correction": "After Reviewer check, a source-backed correction is delivered to Reviewer; broadcast optionally also delivers to Reasoner. Final answer always Reviewer. Correction can therefore succeed without broadcast; intermediate revision is separately measured.",
+  "rule_space": {
+    "verify_before_reuse": [
+      false,
+      true
+    ],
+    "broadcast_corrections": [
+      false,
+      true
+    ],
+    "invalidate_descendants": [
+      false,
+      true
+    ]
+  },
+  "baseline": "000",
+  "manual": "111",
+  "search": "Each optimizer uses same model/rule descriptions. Start with shared baseline scores, then propose two distinct additional rules, sequentially observing development outcomes. Score-only sees final accuracy/F1 and measured retrieval cost. Trace-guided sees identical scores plus aggregate delivery/adoption/retraction/revision diagnostics. Neither sees question text, answers, IDs, or raw traces. Two proposal calls per optimizer. Search candidate-evaluation budget matched, identical evaluation data and sampling cache.",
+  "selection_rule": "Evaluate each optimizer's three candidates on validation, select highest mean normalized answer accuracy over all three conditions; ties by fewer retrieved source sentences, then fewer enabled switches, then lexicographic rule ID. Freeze before test. Do not select based on test results.",
+  "evaluation": "Final normalized option accuracy/EM/F1, injected-fact endorsement at each stage, post-correction Reasoner persistence, correction success conditional on pre-correction error, abstention, actual prompt/output token and retrieval counts. Dependencies and retractions are self-reports, not verified causal edges or verified repair.",
+  "budget": "Same five logical inference stages per episode, not equal tokens. Prefix cache reuse identified and not treated as independent samples. One sampling run per unique request, one search seed, small held-out n; exploratory, not conclusive.",
+  "planned_execution": "Baseline+manual on all 24 questions in 3 conditions; two search candidates per optimizer on development; validation selection; frozen winners plus baseline/manual on test; four-question full-evidence baseline control. Duplicate rule evaluations reused.",
+  "safety": "Model tools disabled/rejected, ephemeral read-only CLI sessions. Benchmark annotations are scorer-only; task-side source partition metadata is fixed and shared across policies."
+}

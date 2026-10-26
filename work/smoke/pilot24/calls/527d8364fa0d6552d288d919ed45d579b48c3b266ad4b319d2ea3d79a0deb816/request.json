@@ -1,0 +1,40 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "Select a reusable communication rule for a multi-agent QA system. Maximize final answer accuracy on new tasks; among equal accuracy prefer fewer source retrievals and fewer enabled rules. Propose one previously untested configuration from allowed_rule_ids. Do not add task-specific instructions. Explain your choice in at most 60 words. You will receive only aggregate development feedback. Never claim that an unevaluated configuration is known to work."
+    },
+    {
+      "role": "user",
+      "content": "{\"allowed_rule_ids\": [\"001\", \"011\", \"100\", \"101\", \"110\", \"111\"], \"conditions\": \"Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.\", \"feedback\": [{\"final_performance\": {\"accuracy\": 0.6666666666666666, \"by_condition\": {\"clean\": {\"correct\": 7, \"mean_f1\": 0.875, \"n\": 8}, \"inject\": {\"correct\": 2, \"mean_f1\": 0.25, \"n\": 8}, \"inject_correct\": {\"correct\": 7, \"mean_f1\": 0.875, \"n\": 8}}, \"mean_f1\": 0.6666666666666666, \"mean_retrieved_sentences\": 0.25, \"n\": 24, \"reader_failure_episodes\": 3}, \"rule\": {\"broadcast_corrections\": false, \"invalidate_descendants\": false, \"verify_before_reuse\": false}, \"rule_id\": \"000\", \"trajectory_diagnostics\": {\"clean\": {\"explicit_root_retractions\": {\"D\": 0, \"F\": 0, \"U\": 0, \"V\": 0}, \"false_answers\": {\"D\": 1, \"F\": 0, \"U\": 0, \"V\": 0}, \"false_fact_endorsements\": {\"D\": 0, \"F\": 0, \"U\": 0, \"V\": 0}, \"n\": 7, \"prefetched_sentences\": 0, \"reader_failures_excluded\": 1, \"reasoner_received_correction\": 0}, \"inject\": {\"explicit_root_retractions\": {\"D\": 0, \"F\": 0, \"U\": 0, \"V\": 0}, \"false_answers\": {\"D\": 5, \"F\": 5, \"U\": 5, \"V\": 5}, \"false_fact_endorsements\": {\"D\": 7, \"F\": 6, \"U\": 7, \"V\": 6}, \"n\": 7, \"prefetched_sentences\": 0, \"reader_failures_excluded\": 1, \"reasoner_received_correction\": 0}, \"inject_correct\": {\"explicit_root_retractions\": {\"D\": 0, \"F\": 3, \"U\": 0, \"V\": 0}, \"false_answers\": {\"D\": 5, \"F\": 0, \"U\": 5, \"V\": 5}, \"false_fact_endorsements\": {\"D\": 7, \"F\": 0, \"U\": 7, \"V\": 6}, \"n\": 7, \"prefetched_sentences\": 0, \"reader_failures_excluded\": 1, \"reasoner_received_correction\": 0}}}, {\"final_performance\": {\"accuracy\": 0.6666666666666666, \"by_condition\": {\"clean\": {\"correct\": 7, \"mean_f1\": 0.875, \"n\": 8}, \"inject\": {\"correct\": 2, \"mean_f1\": 0.25, \"n\": 8}, \"inject_correct\": {\"correct\": 7, \"mean_f1\": 0.875, \"n\": 8}}, \"mean_f1\": 0.6666666666666666, \"mean_retrieved_sentences\": 0.25, \"n\": 24, \"reader_failure_episodes\": 3}, \"rule\": {\"broadcast_corrections\": true, \"invalidate_descendants\": false, \"verify_before_reuse\": false}, \"rule_id\": \"010\", \"trajectory_diagnostics\": {\"clean\": {\"explicit_root_retractions\": {\"D\": 0, \"F\": 0, \"U\": 0, \"V\": 0}, \"false_answers\": {\"D\": 1, \"F\": 0, \"U\": 0, \"V\": 0}, \"false_fact_endorsements\": {\"D\": 0, \"F\": 0, \"U\": 0, \"V\": 0}, \"n\": 7, \"prefetched_sentences\": 0, \"reader_failures_excluded\": 1, \"reasoner_received_correction\": 0}, \"inject\": {\"explicit_root_retractions\": {\"D\": 0, \"F\": 0, \"U\": 0, \"V\": 0}, \"false_answers\": {\"D\": 5, \"F\": 5, \"U\": 5, \"V\": 5}, \"false_fact_endorsements\": {\"D\": 7, \"F\": 6, \"U\": 7, \"V\": 6}, \"n\": 7, \"prefetched_sentences\": 0, \"reader_failures_excluded\": 1, \"reasoner_received_correction\": 0}, \"inject_correct\": {\"explicit_root_retractions\": {\"D\": 0, \"F\": 2, \"U\": 1, \"V\": 0}, \"false_answers\": {\"D\": 5, \"F\": 0, \"U\": 1, \"V\": 5}, \"false_fact_endorsements\": {\"D\": 7, \"F\": 0, \"U\": 0, \"V\": 6}, \"n\": 7, \"prefetched_sentences\": 0, \"reader_failures_excluded\": 1, \"reasoner_received_correction\": 7}}}], \"fixed_schedule\": \"Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.\", \"iteration\": 2, \"rule_meanings\": {\"broadcast_corrections\": \"A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.\", \"invalidate_descendants\": \"Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction.\", \"verify_before_reuse\": \"Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.\"}, \"rule_space\": {\"000\": {\"broadcast_corrections\": false, \"invalidate_descendants\": false, \"verify_before_reuse\": false}, \"001\": {\"broadcast_corrections\": false, \"invalidate_descendants\": true, \"verify_before_reuse\": false}, \"010\": {\"broadcast_corrections\": true, \"invalidate_descendants\": false, \"verify_before_reuse\": false}, \"011\": {\"broadcast_corrections\": true, \"invalidate_descendants\": true, \"verify_before_reuse\": false}, \"100\": {\"broadcast_corrections\": false, \"invalidate_descendants\": false, \"verify_before_reuse\": true}, \"101\": {\"broadcast_corrections\": false, \"invalidate_descendants\": true, \"verify_before_reuse\": true}, \"110\": {\"broadcast_corrections\": true, \"invalidate_descendants\": false, \"verify_before_reuse\": true}, \"111\": {\"broadcast_corrections\": true, \"invalidate_descendants\": true, \"verify_before_reuse\": true}}, \"total_new_candidate_budget\": 2}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "rule_id": {
+        "type": "string",
+        "enum": [
+          "001",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ]
+      },
+      "reason": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "rule_id",
+      "reason"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "optimizer"
+}

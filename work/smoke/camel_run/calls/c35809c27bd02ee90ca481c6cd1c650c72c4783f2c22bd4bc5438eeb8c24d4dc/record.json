@@ -1,0 +1,145 @@
+{
+  "key": "c35809c27bd02ee90ca481c6cd1c650c72c4783f2c22bd4bc5438eeb8c24d4dc",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "P. Ramlee",
+        "relation": "died_on",
+        "object": "29 May 1973",
+        "source_ids": [
+          "D4S1"
+        ],
+        "depends_on": [
+          "R1",
+          "R3"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Sohrab Modi",
+        "relation": "died_on",
+        "object": "28 January 1984",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [
+          "R4",
+          "R6"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Nujum Pa' Belalang",
+        "relation": "director_died_on",
+        "object": "29 May 1973",
+        "source_ids": [
+          "D1S0",
+          "D4S1"
+        ],
+        "depends_on": [
+          "R1",
+          "D1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "Said-E-Havas",
+        "relation": "director_died_on",
+        "object": "28 January 1984",
+        "source_ids": [
+          "D2S0",
+          "D3S0"
+        ],
+        "depends_on": [
+          "R4",
+          "D2"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "D5",
+        "subject": "Said-E-Havas",
+        "relation": "director_died_later_than",
+        "object": "Nujum Pa' Belalang",
+        "source_ids": [
+          "D1S0",
+          "D2S0",
+          "D4S1",
+          "D3S0"
+        ],
+        "depends_on": [
+          "D3",
+          "D4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Said-E-Havas",
+    "answer_claim_ids": [
+      "D5"
+    ],
+    "retract_ids": [],
+    "note": ""
+  },
+  "usage": {
+    "input_tokens": 11600,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 327,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.8729612827301025,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\camel_run\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\camel_run\\calls\\c35809c27bd02ee90ca481c6cd1c650c72c4783f2c22bd4bc5438eeb8c24d4dc\\answer.json",
+    "-"
+  ],
+  "thread_id": "session-000028"
+}

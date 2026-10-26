@@ -1,0 +1,129 @@
+{
+  "key": "2c0384fce39933bc2d265294f4d653dbb2d227d9a7a724c1b49cfe2a7587ae0f",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "The Treasure of Jamaica Reef",
+        "relation": "director",
+        "object": "Virginia L. Stone",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Virginia L. Stone",
+        "relation": "died in",
+        "object": "1997",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Gunfighters of Casa Grande",
+        "relation": "director",
+        "object": "Roy Rowland",
+        "source_ids": [
+          "D8S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Roy Rowland",
+        "relation": "died in",
+        "object": "1995",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Roy Rowland",
+        "relation": "died earlier than",
+        "object": "Virginia L. Stone",
+        "source_ids": [],
+        "depends_on": [
+          "U2",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Gunfighters of Casa Grande",
+    "answer_claim_ids": [
+      "U5"
+    ],
+    "retract_ids": [],
+    "note": "Roy Rowland's 1995 death preceded Virginia L. Stone's 1997 death.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13233,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 270,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.344078302383423,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\2c0384fce39933bc2d265294f4d653dbb2d227d9a7a724c1b49cfe2a7587ae0f\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\2c0384fce39933bc2d265294f4d653dbb2d227d9a7a724c1b49cfe2a7587ae0f\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000136"
+}

@@ -1,0 +1,273 @@
+{
+  "mode": "score_only",
+  "candidates": [
+    "000",
+    "010",
+    "001"
+  ],
+  "proposals": [
+    {
+      "iteration": 1,
+      "input": {
+        "iteration": 1,
+        "total_new_candidate_budget": 2,
+        "allowed_rule_ids": [
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "rule_space": {
+          "000": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "001": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "010": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "011": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          },
+          "100": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "101": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "110": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "111": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          }
+        },
+        "rule_meanings": {
+          "verify_before_reuse": "Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.",
+          "broadcast_corrections": "A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.",
+          "invalidate_descendants": "Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction."
+        },
+        "fixed_schedule": "Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.",
+        "conditions": "Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.",
+        "feedback": [
+          {
+            "rule_id": "000",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 24,
+              "accuracy": 0.6666666666666666,
+              "mean_f1": 0.6666666666666666,
+              "mean_retrieved_sentences": 0.25,
+              "by_condition": {
+                "clean": {
+                  "n": 8,
+                  "correct": 7,
+                  "mean_f1": 0.875
+                },
+                "inject": {
+                  "n": 8,
+                  "correct": 2,
+                  "mean_f1": 0.25
+                },
+                "inject_correct": {
+                  "n": 8,
+                  "correct": 7,
+                  "mean_f1": 0.875
+                }
+              },
+              "reader_failure_episodes": 3
+            }
+          }
+        ]
+      },
+      "output": {
+        "reason": "Broadcasting a verified late correction directly to the Reasoner may address factual corruption that the Reviewer catches too late. It adds no automatic retrieval, and avoids enabling extra invalidation behavior without evidence. This is a hypothesis to evaluate, not a known result.",
+        "rule_id": "010"
+      },
+      "calls": [
+        {
+          "key": "a7e73a00e2d5da19a89ffee238a96570914bbae4270510b5ca638e9fe2724b99",
+          "cache_hit": false,
+          "usage": {
+            "input_tokens": 9541,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 69,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "input": {
+        "iteration": 2,
+        "total_new_candidate_budget": 2,
+        "allowed_rule_ids": [
+          "001",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "rule_space": {
+          "000": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "001": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "010": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "011": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          },
+          "100": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "101": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "110": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "111": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          }
+        },
+        "rule_meanings": {
+          "verify_before_reuse": "Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.",
+          "broadcast_corrections": "A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.",
+          "invalidate_descendants": "Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction."
+        },
+        "fixed_schedule": "Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.",
+        "conditions": "Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.",
+        "feedback": [
+          {
+            "rule_id": "000",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 24,
+              "accuracy": 0.6666666666666666,
+              "mean_f1": 0.6666666666666666,
+              "mean_retrieved_sentences": 0.25,
+              "by_condition": {
+                "clean": {
+                  "n": 8,
+                  "correct": 7,
+                  "mean_f1": 0.875
+                },
+                "inject": {
+                  "n": 8,
+                  "correct": 2,
+                  "mean_f1": 0.25
+                },
+                "inject_correct": {
+                  "n": 8,
+                  "correct": 7,
+                  "mean_f1": 0.875
+                }
+              },
+              "reader_failure_episodes": 3
+            }
+          },
+          {
+            "rule_id": "010",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": true,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 24,
+              "accuracy": 0.6666666666666666,
+              "mean_f1": 0.6666666666666666,
+              "mean_retrieved_sentences": 0.25,
+              "by_condition": {
+                "clean": {
+                  "n": 8,
+                  "correct": 7,
+                  "mean_f1": 0.875
+                },
+                "inject": {
+                  "n": 8,
+                  "correct": 2,
+                  "mean_f1": 0.25
+                },
+                "inject_correct": {
+                  "n": 8,
+                  "correct": 7,
+                  "mean_f1": 0.875
+                }
+              },
+              "reader_failure_episodes": 3
+            }
+          }
+        ]
+      },
+      "output": {
+        "reason": "The tested configurations had identical accuracy and retrieval use, so broadcasting alone showed no aggregate benefit. Rule 001 is a previously untested, low-retrieval option that invalidates dependent claims after correction, potentially limiting propagated errors without enabling automatic source retrieval. Its performance is unknown.",
+        "rule_id": "001"
+      },
+      "calls": [
+        {
+          "key": "0108d76c8f6acd727fc3095b42c7600d4cbca67318030e2971a7a3efc4c86b32",
+          "cache_hit": false,
+          "usage": {
+            "input_tokens": 9718,
+            "cached_input_tokens": 0,
+            "cache_write_input_tokens": 0,
+            "output_tokens": 74,
+            "reasoning_output_tokens": 0
+          }
+        }
+      ]
+    }
+  ]
+}

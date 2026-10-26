@@ -1,0 +1,57 @@
+{
+  "input": {
+    "question": "Which film has the director who was born earlier, John Hopkins The Third or Come Again Smith?",
+    "documents": [
+      {
+        "source_id": "D7S0",
+        "title": "E. Mason Hopper",
+        "text": "E. Mason Hopper (December 6, 1885 – January 3, 1967) was an American film director of the silent era."
+      },
+      {
+        "source_id": "D7S1",
+        "title": "E. Mason Hopper",
+        "text": "He directed 76 films between 1911 and 1935."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "John Hopkins the Third",
+      "Come Again Smith"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of E. Mason Hopper. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1885",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D7S0"
+        ],
+        "status": "asserted",
+        "subject": "E. Mason Hopper"
+      }
+    ],
+    "note": "",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "3952d279f54d15923a94d58962bf36d299ed300157593c24ad8b218d9c8939c4",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 9420,
+        "cached_input_tokens": 7168,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 77,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

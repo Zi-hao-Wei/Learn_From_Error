@@ -1,0 +1,135 @@
+{
+  "key": "bbf0627a7b867ffb487c2bc8e4655ae2dcf0e72b649817fd169817b3183d081c",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Mario Mattoli",
+        "relation": "birth date",
+        "object": "30 November 1898",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Fear and Sand",
+        "relation": "director",
+        "object": "Mario Mattoli",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "The Cure for Love",
+        "relation": "director",
+        "object": "Robert Donat",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Robert Donat",
+        "relation": "birth year",
+        "object": "1896",
+        "source_ids": [],
+        "depends_on": [
+          "R1",
+          "D4"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "The Cure for Love’s director",
+        "relation": "born later than",
+        "object": "Fear and Sand’s director",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V3",
+          "V4",
+          "V2"
+        ],
+        "status": "disputed"
+      }
+    ],
+    "answer": "The Cure for Love",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V3",
+      "V4"
+    ],
+    "retract_ids": [],
+    "note": "The draft’s comparison has reversed direction: 1896 precedes 1898, so Donat was older. D0S0 is unavailable here, so the Donat date remains peer-sourced.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11165,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 306,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.046611309051514,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\bbf0627a7b867ffb487c2bc8e4655ae2dcf0e72b649817fd169817b3183d081c\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\bbf0627a7b867ffb487c2bc8e4655ae2dcf0e72b649817fd169817b3183d081c\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000466"
+}

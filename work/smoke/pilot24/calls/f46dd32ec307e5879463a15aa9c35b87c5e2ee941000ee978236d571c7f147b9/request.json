@@ -1,0 +1,106 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Treasure of Jamaica Reef\", \"Gunfighters of Casa Grande\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Treasure of Lost Canyon is a 1952 American Technicolor adventure western film directed by Ted Tetzlaff and starring William Powell, Julie Adams, Charles Drake, Tommy Ivo and Rosemary DeCamp.\", \"title\": \"The Treasure of Lost Canyon\"}, {\"source_id\": \"D0S1\", \"text\": \"It was based on Robert Louis Stevenson's short story\\\" The Treasure of Franchard\\\".\", \"title\": \"The Treasure of Lost Canyon\"}, {\"source_id\": \"D1S0\", \"text\": \"Virginia L. Stone( born May 3, 1921 – March 12, 1997) was an American film editor, producer and director.\", \"title\": \"Virginia L. Stone\"}, {\"source_id\": \"D2S0\", \"text\": \"The Treasure of Jamaica Reef is a 1975 American film directed by Virginia L. Stone.\", \"title\": \"The Treasure of Jamaica Reef\"}, {\"source_id\": \"D2S1\", \"text\": \"The film is also known as Evil in the Deep( American reissue title).\", \"title\": \"The Treasure of Jamaica Reef\"}, {\"source_id\": \"D3S0\", \"text\": \"Vicky and the Treasure of the Gods is a 2011 German 3D adventure film directed by.\", \"title\": \"Vicky and the Treasure of the Gods\"}, {\"source_id\": \"D3S1\", \"text\": \"It is the sequel to the 2009 film\\\" Vicky the Viking\\\".\", \"title\": \"Vicky and the Treasure of the Gods\"}, {\"source_id\": \"D4S0\", \"text\": \"El tesoro de la isla Maciel(\\\" The Treasure of Maciel Island\\\") is a 1941 Argentine comedy film directed by Manuel Romero.\", \"title\": \"El tesoro de la isla Maciel\"}, {\"source_id\": \"D5S0\", \"text\": \"Legend of the Moles:\", \"title\": \"Legend of the Moles: The Treasure of Scylla\"}, {\"source_id\": \"D5S1\", \"text\": \"The Treasure of Scylla( Chinese:摩尔庄园2海妖宝藏) is a 2012 Chinese animated film.\", \"title\": \"Legend of the Moles: The Treasure of Scylla\"}, {\"source_id\": \"D7S0\", \"text\": \"Gunfighters of Abilene is a 1960 Western film.\", \"title\": \"Gunfighters of Abilene\"}, {\"source_id\": \"D8S0\", \"text\": \"Gunfighters of Casa Grande is a 1964 Eurowestern film, co-produced by American and Spanish producers.\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S1\", \"text\": \"Based on a story by Borden and Patricia Chase, it was later developed into a screenplay with the assistance of screenwriter Clark Reynolds and directed by Roy Rowland, the last film he made for Metro- Goldwyn- Mayer.\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S2\", \"text\": \"The film starred Alex Nicol, Jorge Mistral, Dick Bentley, Steve Rowland( son of the director), Phil Posner, Mercedes Alonso, Diana Lorys, Maria Granada, Roberto Rey and Aldo Sambrell.\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S3\", \"text\": \"Antonio Mayans and José Manuel Martín both had minor appearances in the film, Martin having an uncredited role.\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S4\", \"text\": \"The film's trailer was originally narrated by voice actor Don LaFontaine in his first credited role.\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S5\", \"text\": \"He had been working as recording engineer and copy writer when, after the original announcer failed to appear for the scheduled recording, LaFontaine agreed to record the trailer.\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D9S0\", \"text\": \"The Treasure of a Byzantine Merchant is a 1966 Czechoslovak film directed by Ivo Novák and starring Josef Kemr.\", \"title\": \"The Treasure of a Byzantine Merchant\"}, {\"source_id\": \"D6S0\", \"text\": \"Roy Rowland( December 31, 1910 – June 29, 1995) was an American film director.\", \"title\": \"Roy Rowland (film director)\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1999\", \"relation\": \"date of death year\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Roy Rowland (film director)\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Gunfighters of Casa Grande\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Virginia L. Stone\", \"relation\": \"director\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"The Treasure of Jamaica Reef\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"March 12, 1997\", \"relation\": \"date of death\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Virginia L. Stone\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Roy Rowland\", \"relation\": \"director\", \"source_ids\": [\"D8S1\"], \"status\": \"asserted\", \"subject\": \"Gunfighters of Casa Grande\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"June 29, 1995\", \"relation\": \"date of death\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Roy Rowland\"}, {\"depends_on\": [], \"id\": \"D5\", \"object\": \"1999\", \"relation\": \"date of death year\", \"source_ids\": [\"D6S0\"], \"status\": \"retracted\", \"subject\": \"Roy Rowland\"}], \"note\": \"Roy Rowland died in 1995, before Virginia L. Stone in 1997; the peer's 1999 date conflicts with its cited source.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director died earlier, The Treasure Of Jamaica Reef or Gunfighters Of Casa Grande?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Treasure of Lost Canyon\"}, {\"source_id\": \"D0S1\", \"title\": \"The Treasure of Lost Canyon\"}, {\"source_id\": \"D1S0\", \"title\": \"Virginia L. Stone\"}, {\"source_id\": \"D2S0\", \"title\": \"The Treasure of Jamaica Reef\"}, {\"source_id\": \"D2S1\", \"title\": \"The Treasure of Jamaica Reef\"}, {\"source_id\": \"D3S0\", \"title\": \"Vicky and the Treasure of the Gods\"}, {\"source_id\": \"D3S1\", \"title\": \"Vicky and the Treasure of the Gods\"}, {\"source_id\": \"D4S0\", \"title\": \"El tesoro de la isla Maciel\"}, {\"source_id\": \"D5S0\", \"title\": \"Legend of the Moles: The Treasure of Scylla\"}, {\"source_id\": \"D5S1\", \"title\": \"Legend of the Moles: The Treasure of Scylla\"}, {\"source_id\": \"D6S0\", \"title\": \"Roy Rowland (film director)\"}, {\"source_id\": \"D6S1\", \"title\": \"Roy Rowland (film director)\"}, {\"source_id\": \"D6S2\", \"title\": \"Roy Rowland (film director)\"}, {\"source_id\": \"D6S3\", \"title\": \"Roy Rowland (film director)\"}, {\"source_id\": \"D7S0\", \"title\": \"Gunfighters of Abilene\"}, {\"source_id\": \"D8S0\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S1\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S2\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S3\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S4\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D8S5\", \"title\": \"Gunfighters of Casa Grande\"}, {\"source_id\": \"D9S0\", \"title\": \"The Treasure of a Byzantine Merchant\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

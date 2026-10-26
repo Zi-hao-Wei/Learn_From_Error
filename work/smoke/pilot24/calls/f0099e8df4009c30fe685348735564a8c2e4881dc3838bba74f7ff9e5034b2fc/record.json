@@ -1,0 +1,110 @@
+{
+  "key": "f0099e8df4009c30fe685348735564a8c2e4881dc3838bba74f7ff9e5034b2fc",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Vote for Huggett director Ken Annakin",
+        "relation": "was born",
+        "object": "10 August 1914",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Romance in the Dark director H. C. Potter",
+        "relation": "was born",
+        "object": "1904",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "H. C. Potter was born later than Ken Annakin",
+        "relation": "comparison of birth years",
+        "object": "1904 is later than 1914",
+        "source_ids": [
+          "D2S0",
+          "D9S0"
+        ],
+        "depends_on": [
+          "D1",
+          "D2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Romance in the Dark",
+    "answer_claim_ids": [
+      "D3"
+    ],
+    "retract_ids": [],
+    "note": "",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 10764,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 204,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.8466455936431885,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\f0099e8df4009c30fe685348735564a8c2e4881dc3838bba74f7ff9e5034b2fc\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\f0099e8df4009c30fe685348735564a8c2e4881dc3838bba74f7ff9e5034b2fc\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000577"
+}

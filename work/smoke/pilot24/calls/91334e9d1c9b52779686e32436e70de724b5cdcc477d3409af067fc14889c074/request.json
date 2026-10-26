@@ -1,0 +1,106 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Noi siamo due evasi\", \"Wake of the Red Witch\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Noi siamo due evasi is a 1959 Italian crime- comedy film directed by Giorgio Simonelli.\", \"title\": \"Noi siamo due evasi\"}, {\"source_id\": \"D1S0\", \"text\": \"Garland Roark was an American author( July 26, 1904 – February 9, 1985) known best for his nautical/ adventure fiction.\", \"title\": \"Garland Roark\"}, {\"source_id\": \"D1S1\", \"text\": \"His first novel\\\" Wake of the Red Witch\\\", published 1946, was a Literary Guild selection and adapted later by Republic Pictures company as a movie featuring John Wayne.\", \"title\": \"Garland Roark\"}, {\"source_id\": \"D2S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D3S0\", \"text\": \"Noi siamo le colonne( i.e.\\\" We are the columns\\\") is a 1956 Italian comedy- drama film written and directed by Luigi Filippo D'Amico and starring Vittorio De Sica, Franco Fabrizi and Antonio Cifariello.\", \"title\": \"Noi siamo le colonne\"}, {\"source_id\": \"D4S0\", \"text\": \"Wake of the Red Witch is a 1948 American adventure film directed by Edward Ludwig and starring John Wayne, Gail Russell, Gig Young, Adele Mara, and Luther Adler.\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S1\", \"text\": \"Produced by Edmund Grainger, it is based upon the 1946 novel of the same name by Garland Roark.\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S2\", \"text\": \"The film was distributed by Republic Pictures.\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S3\", \"text\": \"Rare for a film produced by Republic Pictures,\\\" Wake of the Red Witch\\\" is an A movie that had a relatively high budget for its production, later becoming one of Republic Pictures' most successful releases.\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S4\", \"text\": \"John\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S5\", \"text\": \"Wayne stars as a sea captain in the early 1860s East Indies out for revenge against a wealthy shipping magnate.\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D5S0\", \"text\": \"Giorgio Simonelli( 14 November 1901 – 3 October 1966), was an Italian film director, editor, screenwriter and journalist.\", \"title\": \"Giorgio Simonelli\"}, {\"source_id\": \"D6S0\", \"text\": \"Nathan Scott( May 11, 1915 – February 27, 2010) was an American film score and television composer.\", \"title\": \"Nathan Scott (composer)\"}, {\"source_id\": \"D6S1\", \"text\": \"He composed, conducted, arranged and orchestrated more than 850 separate credits in television, as well as the music for more than 100 films.\", \"title\": \"Nathan Scott (composer)\"}, {\"source_id\": \"D6S2\", \"text\": \"His credits in television included\\\" Lassie The Twilight Zone\\\" and\\\" Dragnet\\\", while his film credits included the film score for\\\" Wake of the Red Witch\\\".\", \"title\": \"Nathan Scott (composer)\"}, {\"source_id\": \"D8S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S0\", \"text\": \"Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D9S1\", \"text\": \"He is currently the director of the Peabody Essex Museum.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D9S2\", \"text\": \"He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D9S3\", \"text\": \"He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\", \"title\": \"Brian Kennedy (gallery director)\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1982\", \"relation\": \"date of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Edward Ludwig\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Noi Siamo Due Evasi or Wake Of The Red Witch?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Noi siamo due evasi\"}, {\"source_id\": \"D1S0\", \"title\": \"Garland Roark\"}, {\"source_id\": \"D1S1\", \"title\": \"Garland Roark\"}, {\"source_id\": \"D2S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D3S0\", \"title\": \"Noi siamo le colonne\"}, {\"source_id\": \"D4S0\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S1\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S2\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S3\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S4\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D4S5\", \"title\": \"Wake of the Red Witch\"}, {\"source_id\": \"D5S0\", \"title\": \"Giorgio Simonelli\"}, {\"source_id\": \"D6S0\", \"title\": \"Nathan Scott (composer)\"}, {\"source_id\": \"D6S1\", \"title\": \"Nathan Scott (composer)\"}, {\"source_id\": \"D6S2\", \"title\": \"Nathan Scott (composer)\"}, {\"source_id\": \"D7S0\", \"title\": \"Edward Ludwig\"}, {\"source_id\": \"D7S1\", \"title\": \"Edward Ludwig\"}, {\"source_id\": \"D7S2\", \"title\": \"Edward Ludwig\"}, {\"source_id\": \"D7S3\", \"title\": \"Edward Ludwig\"}, {\"source_id\": \"D7S4\", \"title\": \"Edward Ludwig\"}, {\"source_id\": \"D7S5\", \"title\": \"Edward Ludwig\"}, {\"source_id\": \"D8S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S0\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D9S1\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D9S2\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D9S3\", \"title\": \"Brian Kennedy (gallery director)\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,134 @@
+{
+  "key": "f674af467411c168d7acd2e3ca905c26c19637873de67346dbbfbb27d7c0992c",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Hannu Leminen",
+        "relation": "date of birth",
+        "object": "5 January 1910",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Glenn Tryon",
+        "relation": "date of birth",
+        "object": "August 2, 1898",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Tree Without Fruit",
+        "relation": "director",
+        "object": "Hannu Leminen",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Small Town Boy",
+        "relation": "director",
+        "object": "Glenn Tryon",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Hannu Leminen",
+        "relation": "was born earlier than",
+        "object": "Glenn Tryon",
+        "source_ids": [
+          "D0S0",
+          "D8S0"
+        ],
+        "depends_on": [
+          "F1",
+          "F2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Tree Without Fruit",
+    "answer_claim_ids": [
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [],
+    "note": "Leminen was born in 1910, after Tryon in 1898; the draft's 1896 year is superseded by the verified correction.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 14086,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 305,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.814910411834717,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\f674af467411c168d7acd2e3ca905c26c19637873de67346dbbfbb27d7c0992c\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\f674af467411c168d7acd2e3ca905c26c19637873de67346dbbfbb27d7c0992c\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000591"
+}

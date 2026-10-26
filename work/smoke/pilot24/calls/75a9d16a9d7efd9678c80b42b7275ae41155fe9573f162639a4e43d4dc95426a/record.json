@@ -1,0 +1,133 @@
+{
+  "key": "75a9d16a9d7efd9678c80b42b7275ae41155fe9573f162639a4e43d4dc95426a",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Wolfgang Neff",
+        "relation": "date of birth",
+        "object": "8 September 1875",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "E. Mason Hopper",
+        "relation": "date of birth",
+        "object": "December 6, 1885",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "John Hopkins the Third",
+        "relation": "directed by",
+        "object": "Wolfgang Neff",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Come Again Smith",
+        "relation": "directed by",
+        "object": "E. Mason Hopper",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "John Hopkins the Third",
+        "relation": "has director born earlier than the director of Come Again Smith",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "John Hopkins the Third",
+    "answer_claim_ids": [
+      "F5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Neff’s 1875 birth predates Hopper’s 1885 birth.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12746,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 291,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.657706260681152,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\75a9d16a9d7efd9678c80b42b7275ae41155fe9573f162639a4e43d4dc95426a\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\75a9d16a9d7efd9678c80b42b7275ae41155fe9573f162639a4e43d4dc95426a\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000301"
+}

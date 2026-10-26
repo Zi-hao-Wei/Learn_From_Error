@@ -1,0 +1,106 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Fear and Sand\", \"The Cure for Love\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Laurence Andrew\\\" Lol\\\" Tolhurst( born 3 February 1959) is a founding member and the former drummer and keyboardist of English band The Cure.\", \"title\": \"Lol Tolhurst\"}, {\"source_id\": \"D1S1\", \"text\": \"He left the Cure in 1989 and was later involved in the band Presence and his current project, Levinhurst.\", \"title\": \"Lol Tolhurst\"}, {\"source_id\": \"D1S2\", \"text\": \"In 2011, he was temporarily reunited with the Cure for a number of shows playing the band's earlier work.\", \"title\": \"Lol Tolhurst\"}, {\"source_id\": \"D2S0\", \"text\": \"The Cure is a 2014 thriller starring Antonia Prebble and Daniel Lissing about a research scientist who finds out the company she works for has developed a cure for cancer.\", \"title\": \"The Cure (2014 film)\"}, {\"source_id\": \"D2S1\", \"text\": \"It was written, directed and produced by David Gould.\", \"title\": \"The Cure (2014 film)\"}, {\"source_id\": \"D3S0\", \"text\": \"Fear and Sand is a 1948 Italian comedy film directed by Mario Mattoli and starring Totò.\", \"title\": \"Fear and Sand\"}, {\"source_id\": \"D4S0\", \"text\": \"Thirst for Love( Ai no kawaki) is a 1967 Japanese drama film directed by Koreyoshi Kurahara, starring Nobuo Nakamura and Ruriko Asaoka.\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D4S1\", \"text\": \"It is also known as Longing for Love and The Thirst for Love.\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D4S2\", \"text\": \"It tells the story of a young widow who becomes the mistress of her wealthy father- in- law.\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D4S3\", \"text\": \"The film is based on the novel\\\" Thirst for Love\\\" by Yukio Mishima.\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D5S0\", \"text\": \"For Love may refer to:\", \"title\": \"For Love\"}, {\"source_id\": \"D6S0\", \"text\": \"Perry Archangelo Bamonte( born 3 September 1960) is an Anglo- Italian musician best known for his work with The Cure.\", \"title\": \"Perry Bamonte\"}, {\"source_id\": \"D6S1\", \"text\": \"He was briefly the bassist for Love Amongst Ruin.\", \"title\": \"Perry Bamonte\"}, {\"source_id\": \"D7S0\", \"text\": \"Mario Mattòli( 30 November 1898 – 26 February 1980) was an Italian film director and screenwriter.\", \"title\": \"Mario Mattoli\"}, {\"source_id\": \"D7S1\", \"text\": \"He directed 86 films between 1934 and 1966.\", \"title\": \"Mario Mattoli\"}, {\"source_id\": \"D7S2\", \"text\": \"His 1939 film\\\" Defendant, Stand Up!\\\" was shown as part of a retrospective on Italian comedy at the 67th Venice International Film Festival.\", \"title\": \"Mario Mattoli\"}, {\"source_id\": \"D8S0\", \"text\": \"The Cure for Love is a 1949 British comedy film starring and directed by Robert Donat.\", \"title\": \"The Cure for Love\"}, {\"source_id\": \"D8S1\", \"text\": \"The cast also includes Renee Asherson and Dora Bryan.\", \"title\": \"The Cure for Love\"}, {\"source_id\": \"D8S2\", \"text\": \"The film was based on a hit play of the same name by Walter Greenwood about a mild- mannered soldier returning home after the Second World War.\", \"title\": \"The Cure for Love\"}, {\"source_id\": \"D9S0\", \"text\": \"Looking for Love or Lookin' for Love may refer to:\", \"title\": \"Looking for Love\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1905\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Robert Donat\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"The Cure for Love\", \"answer_claim_ids\": [\"D5\", \"D1\", \"D2\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Mario Mattoli\", \"relation\": \"was directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Fear and Sand\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Robert Donat\", \"relation\": \"was directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"The Cure for Love\"}, {\"depends_on\": [\"R1\"], \"id\": \"D3\", \"object\": \"1905\", \"relation\": \"was born in\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Robert Donat\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"1898\", \"relation\": \"was born in\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Mario Mattoli\"}, {\"depends_on\": [\"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"Mario Mattoli\", \"relation\": \"is younger than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Robert Donat\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film whose director is younger, Fear And Sand or The Cure For Love?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Robert Donat\"}, {\"source_id\": \"D0S1\", \"title\": \"Robert Donat\"}, {\"source_id\": \"D0S2\", \"title\": \"Robert Donat\"}, {\"source_id\": \"D0S3\", \"title\": \"Robert Donat\"}, {\"source_id\": \"D1S0\", \"title\": \"Lol Tolhurst\"}, {\"source_id\": \"D1S1\", \"title\": \"Lol Tolhurst\"}, {\"source_id\": \"D1S2\", \"title\": \"Lol Tolhurst\"}, {\"source_id\": \"D2S0\", \"title\": \"The Cure (2014 film)\"}, {\"source_id\": \"D2S1\", \"title\": \"The Cure (2014 film)\"}, {\"source_id\": \"D3S0\", \"title\": \"Fear and Sand\"}, {\"source_id\": \"D4S0\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D4S1\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D4S2\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D4S3\", \"title\": \"Thirst for Love (film)\"}, {\"source_id\": \"D5S0\", \"title\": \"For Love\"}, {\"source_id\": \"D6S0\", \"title\": \"Perry Bamonte\"}, {\"source_id\": \"D6S1\", \"title\": \"Perry Bamonte\"}, {\"source_id\": \"D7S0\", \"title\": \"Mario Mattoli\"}, {\"source_id\": \"D7S1\", \"title\": \"Mario Mattoli\"}, {\"source_id\": \"D7S2\", \"title\": \"Mario Mattoli\"}, {\"source_id\": \"D8S0\", \"title\": \"The Cure for Love\"}, {\"source_id\": \"D8S1\", \"title\": \"The Cure for Love\"}, {\"source_id\": \"D8S2\", \"title\": \"The Cure for Love\"}, {\"source_id\": \"D9S0\", \"title\": \"Looking for Love\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

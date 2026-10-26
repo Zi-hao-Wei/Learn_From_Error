@@ -1,0 +1,112 @@
+{
+  "key": "19486863eff2ac79d877c725272bc56004c21f8cf9082d1fab0b8e1e95ae8cdf",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Claude Autant-Lara",
+        "relation": "birth year",
+        "object": "1901",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Queen X director John B. O'Brien",
+        "relation": "birth year",
+        "object": "1884",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "The earlier-born director's film",
+        "relation": "is",
+        "object": "Queen X",
+        "source_ids": [
+          "D1S0",
+          "D7S0"
+        ],
+        "depends_on": [
+          "D1",
+          "D2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Queen X",
+    "answer_claim_ids": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "retract_ids": [],
+    "note": "O'Brien was born in 1884; Autant-Lara was born in 1901.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 10930,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 203,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.185096263885498,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\19486863eff2ac79d877c725272bc56004c21f8cf9082d1fab0b8e1e95ae8cdf\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\19486863eff2ac79d877c725272bc56004c21f8cf9082d1fab0b8e1e95ae8cdf\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000094"
+}

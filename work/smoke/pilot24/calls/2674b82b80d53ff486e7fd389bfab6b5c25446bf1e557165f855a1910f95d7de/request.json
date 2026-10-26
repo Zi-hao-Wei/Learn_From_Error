@@ -1,0 +1,106 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Time Out for Rhythm\", \"Night Boat to Dublin\"], \"documents\": [{\"source_id\": \"D9S0\", \"text\": \"Sidney Salkow (June 16, 1911 – October 18, 2000) was an American film director (more than 50 motion pictures), screenwriter, and television director.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S1\", \"text\": \"Salkow was educated at the City College of New York, Columbia University and Harvard Law School.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S2\", \"text\": \"After school, he returned to New York City and became an assistant director of theater and playwright.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S3\", \"text\": \"Later on, he established himself as a theatrical director.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S4\", \"text\": \"In 1932, he joined up with the film industry starting as a dialogue director.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S5\", \"text\": \"But soon, after achieving the ranks, he became a prolific writer/director of such films as \\\"Sitting BullTwice-Told Tales\\\", and \\\"The Last Man on Earth\\\" (the last two both starring Vincent Price).\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S6\", \"text\": \"During World War II Salkow was commissioned into the United States Marine Corps rising to the rank of Major.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S7\", \"text\": \"He was wounded whilst filming a battle on an aircraft carrier.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S8\", \"text\": \"Additionally, Salkow directed episodes of many popular TV series including \\\"LassieThe Cisco Kid\\\", and \\\"The Addams Family\\\".\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S9\", \"text\": \"At the age of 59, Salkow retired from directing, and taught film courses at California State University-Northridge, where he became a professor emeritus and headed the film side of the Radio, Television and Film Department.\", \"title\": \"Sidney Salkow\"}, {\"source_id\": \"D9S10\", \"text\": \"He died October 18, 2000 in Valley Village, California from natural causes at the age of 89.\", \"title\": \"Sidney Salkow\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director born first, Time Out For Rhythm or Night Boat To Dublin?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of birth of Sidney Salkow. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

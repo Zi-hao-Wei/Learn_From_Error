@@ -1,0 +1,135 @@
+{
+  "key": "2dbc7a3bfe0bea85ba260961f0a76f058abeabde02536d75aec0fabf94fbb2ac",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Sabotage Squad",
+        "relation": "was directed by",
+        "object": "Lew Landers",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Devil's Doorway",
+        "relation": "was directed by",
+        "object": "Anthony Mann",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Lew Landers",
+        "relation": "birth year",
+        "object": "1901",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Anthony Mann",
+        "relation": "birth year",
+        "object": "1906",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Sabotage Squad",
+        "relation": "has director born earlier than the director of Devil's Doorway",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Sabotage Squad",
+    "answer_claim_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [],
+    "note": "Landers’s 1901 birth year is supported only by a peer claim; Mann’s 1906 birth year is stated in D1S0.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13708,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 300,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.195539236068726,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\2dbc7a3bfe0bea85ba260961f0a76f058abeabde02536d75aec0fabf94fbb2ac\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\2dbc7a3bfe0bea85ba260961f0a76f058abeabde02536d75aec0fabf94fbb2ac\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000141"
+}

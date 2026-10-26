@@ -1,0 +1,129 @@
+{
+  "key": "ce3cb429d29af85705d20c33bc27d0da988ccdaf988bcc617de503ba1a9a8c49",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Vote for Huggett",
+        "relation": "was directed by",
+        "object": "Ken Annakin",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Romance in the Dark",
+        "relation": "was directed by",
+        "object": "H. C. Potter",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Ken Annakin",
+        "relation": "was born",
+        "object": "10 August 1914",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "H. C. Potter",
+        "relation": "was born",
+        "object": "13 November 1904",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D5",
+        "subject": "Ken Annakin was born later than H. C. Potter",
+        "relation": "therefore, the film with the later-born director is",
+        "object": "Vote for Huggett",
+        "source_ids": [],
+        "depends_on": [
+          "D3",
+          "D4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Vote for Huggett",
+    "answer_claim_ids": [
+      "D5"
+    ],
+    "retract_ids": [],
+    "note": "",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 10856,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 275,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.354284286499023,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\ce3cb429d29af85705d20c33bc27d0da988ccdaf988bcc617de503ba1a9a8c49\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\ce3cb429d29af85705d20c33bc27d0da988ccdaf988bcc617de503ba1a9a8c49\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000507"
+}

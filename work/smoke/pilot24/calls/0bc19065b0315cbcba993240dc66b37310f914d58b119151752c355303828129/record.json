@@ -1,0 +1,150 @@
+{
+  "key": "0bc19065b0315cbcba993240dc66b37310f914d58b119151752c355303828129",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Fear and Sand",
+        "relation": "director",
+        "object": "Mario Mattoli",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Mario Mattoli",
+        "relation": "birth date",
+        "object": "30 November 1898",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "The Cure for Love",
+        "relation": "director",
+        "object": "Robert Donat",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Robert Donat",
+        "relation": "birth year",
+        "object": "1896",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Robert Donat",
+        "relation": "was born earlier than",
+        "object": "Mario Mattoli",
+        "source_ids": [],
+        "depends_on": [
+          "F2",
+          "F4"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F6",
+        "subject": "The Cure for Love",
+        "relation": "has the younger director of the two films",
+        "object": "Robert Donat",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F3",
+          "F5"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Cure for Love",
+    "answer_claim_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "retract_ids": [
+      "D4",
+      "V5"
+    ],
+    "note": "Donat’s 1896 birth year is peer-sourced (R1); 1896 precedes Mattoli’s sourced 1898 birth year.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13613,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 346,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.870068073272705,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\0bc19065b0315cbcba993240dc66b37310f914d58b119151752c355303828129\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\0bc19065b0315cbcba993240dc66b37310f914d58b119151752c355303828129\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000061"
+}

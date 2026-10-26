@@ -1,0 +1,26 @@
+CAMEL multi-agent smoke experiment
+
+Python 3.12 recommended. The inference adapter requires the Codex CLI already installed
+and authenticated. Set CODEX_EXECUTABLE to its executable path before running.
+
+1. python setup_camel.py
+2. python camel_smoke.py --prepare
+3. python camel_smoke.py --limit 2
+
+The zip includes camel_run/calls with recorded real calls and camel_run/episodes.
+Running the same files therefore replays exact saved outcomes, NOT fresh independent
+model samples. For a new run, move camel_run to a separate backup directory first.
+New model calls consume the quota of your signed-in account. Never share auth.json.
+
+The saved dev subset contains gold answers only for the scorer. Agent prompts receive
+question/documents/received messages only. JSONL events are observable CLI events;
+they are not hidden chain-of-thought. Directories are created under this package.
+
+CAMEL upstream is Apache-2.0: https://github.com/camel-ai/camel
+We do not bundle its source. setup_camel.py installs pinned PyPI dependencies and applies
+a documented one-line Windows temporary-directory compatibility patch. Agent core is unmodified.
+Dataset source: https://huggingface.co/datasets/xanhho/2WikiMultihopQA
+See protocol.json for the original parquet SHA-256 and sample selection.
+No credentials, executable dependencies, or original full dataset are bundled.
+
+See ANONYMIZATION.txt for the privacy transformations applied to this copy.

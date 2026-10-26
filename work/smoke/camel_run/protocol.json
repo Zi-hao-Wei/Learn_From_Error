@@ -1,0 +1,59 @@
+{
+  "framework": "camel-ai",
+  "framework_version": "0.2.90",
+  "compatibility": "mcp==1.30.0; one-line EarthScienceToolkit temp-path override for Windows. No changes to ChatAgent, memory, or model execution code.",
+  "components": [
+    "ChatAgent",
+    "BaseMessage",
+    "BaseModelBackend"
+  ],
+  "custom_components": [
+    "fixed communication policy",
+    "fault injection",
+    "JSONL observer",
+    "Codex CLI backend",
+    "scoring"
+  ],
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "conditions": [
+    "clean",
+    "inject",
+    "inject_correct"
+  ],
+  "codex_cli_version": "0.164.0-alpha.11.1",
+  "budget": "Five logical model calls per episode; token counts differ by prompt. No equal-token-budget claim.",
+  "model_version_limit": "A provider model alias is recorded, not an immutable weights snapshot. Fresh sampling may differ.",
+  "policies": {
+    "base": {
+      "show_sources": false,
+      "verification": "free",
+      "broadcast_corrections": false,
+      "invalidate_descendants": false
+    },
+    "manual": {
+      "show_sources": true,
+      "verification": "all",
+      "broadcast_corrections": true,
+      "invalidate_descendants": true
+    }
+  },
+  "schedule": [
+    "Reader",
+    "Reasoner",
+    "Reviewer",
+    "Reasoner",
+    "Reviewer"
+  ],
+  "correction_timing": "after first Reviewer check; always Reviewer, also Reasoner only with broadcast",
+  "data_source": "https://huggingface.co/datasets/xanhho/2WikiMultihopQA/resolve/main/dev.parquet",
+  "dataset_sha256": "c0d8b60b9026b728fb07ad74c5252a0f188f6942e8ba5c02df4dfa369502ea8d",
+  "selection": "Seed 20261025 shuffled dev; first up to four per selected type under 14000 context characters formed 12 candidates. Choose candidate indices 4 and 11 for auditable entity/year interventions before model outputs. Convenience smoke sample, NOT random performance estimate.",
+  "evaluation": "Canonical normalized EM/F1 plus predeclared alias-aware accuracy. Adoption is an asserted target fact marker, manually audit before interpretation.",
+  "limits": "Two questions, one sample per unique prompt. Shared prefix caching creates dependent episodes. No optimizer/search trained. Bundled manual policy does not isolate individual mechanisms. Codex CLI adds its own model-side harness. No claim of statistical or causal generalization.",
+  "subset_ids": [
+    "3ad797c60bdd11eba7f7acde48001122",
+    "9dac19cc08df11ebbda1ac1f6bf848b6"
+  ],
+  "prefix_caching": "Exact messages+model+schema+configuration keyed; reused prefixes are not independent draws."
+}

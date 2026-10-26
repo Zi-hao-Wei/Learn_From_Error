@@ -1,0 +1,56 @@
+{
+  "input": {
+    "question": "Which film has the director born first, The Mysterious Mr. Davis or Queen X?",
+    "documents": [
+      {
+        "source_id": "D2S0",
+        "title": "Claude Autant-Lara",
+        "text": "Claude Autant-Lara (5 August 1901 –"
+      },
+      {
+        "source_id": "D2S1",
+        "title": "Claude Autant-Lara",
+        "text": "5 February 2000) was a French film director and later Member of the European Parliament (MEP)."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Mysterious Mr. Davis",
+      "Queen X"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Claude Autant-Lara. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1901",
+        "relation": "date of birth year",
+        "source_ids": [
+          "D2S0"
+        ],
+        "status": "asserted",
+        "subject": "Claude Autant-Lara"
+      }
+    ],
+    "note": "",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "7c750af820991694e63a2426d9649581aefc88945cf6233fcf7b307bd1501e5b",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 9414,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 77,
+        "reasoning_output_tokens": 0
+      }
+    }
+  ]
+}

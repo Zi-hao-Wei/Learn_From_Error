@@ -1,0 +1,135 @@
+{
+  "key": "3efe36ac7d348de1869ea1adad66c249f2b684e21dabd02d8105e0b3bd14d709",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Love That Brute",
+        "relation": "was directed by",
+        "object": "Alexander Hall",
+        "source_ids": [
+          "D5S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Alexander Hall",
+        "relation": "died on",
+        "object": "July 30, 1968",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Laughing Heirs",
+        "relation": "was directed by",
+        "object": "Max Ophüls",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Max Ophüls",
+        "relation": "died on",
+        "object": "March 26, 1957",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Max Ophüls",
+        "relation": "died earlier than",
+        "object": "Alexander Hall",
+        "source_ids": [],
+        "depends_on": [
+          "F2",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Laughing Heirs",
+    "answer_claim_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "The cited source confirms Max Ophüls died in 1957, before Alexander Hall died in 1968.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13650,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 297,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.711111783981323,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\3efe36ac7d348de1869ea1adad66c249f2b684e21dabd02d8105e0b3bd14d709\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\3efe36ac7d348de1869ea1adad66c249f2b684e21dabd02d8105e0b3bd14d709\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000178"
+}

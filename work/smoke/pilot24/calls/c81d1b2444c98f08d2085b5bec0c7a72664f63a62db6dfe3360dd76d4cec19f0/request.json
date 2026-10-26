@@ -1,0 +1,106 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Nagalit ang Buwan sa Haba ng Gabi\", \"Roberto Carlos e o Diamante Cor-de-rosa\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Nagalit ang Buwan sa Haba ng Gabi is a 1983 Filipino film, written and directed by Danny Zialcita.\", \"title\": \"Nagalit ang Buwan sa Haba ng Gabi\"}, {\"source_id\": \"D2S0\", \"text\": \"When the Love Is Gone is a 2013 Filipino romantic drama film directed by Andoy Ranay and starring Cristine Reyes, Gabby Concepcion, Alice Dixson, Andi Eigenmann, and Jake Cuenca.\", \"title\": \"When the Love Is Gone\"}, {\"source_id\": \"D2S1\", \"text\": \"The film is distributed by Viva Films with co-production of Multivision Pictures and was released November 27, 2013 nationwide as part of Viva Films' 32nd anniversary.\", \"title\": \"When the Love Is Gone\"}, {\"source_id\": \"D2S2\", \"text\": \"The film is a remake of the 1983 blockbuster film\\\" Nagalit ang Buwan sa Haba ng Gabi\\\" by Danny Zialcita which stars Laurice Guillen, Gloria Diaz, Dindo Fernando, Janice de Belen, and Eddie Garcia.\", \"title\": \"When the Love Is Gone\"}, {\"source_id\": \"D3S0\", \"text\": \"Roberto Carlos García Hernández( born 31 August 1982 in Santa Cruz de Tenerife, Canary Islands), known as Roberto Carlos, is a Spanish retired footballer who played as a left back.\", \"title\": \"Roberto Carlos (Spanish footballer)\"}, {\"source_id\": \"D4S0\", \"text\": \"Pacecco De Rosa( byname of Giovanni Francesco De Rosa; 17 December 1607- 1656) was an Italian painter, active in Naples.\", \"title\": \"Pacecco De Rosa\"}, {\"source_id\": \"D5S0\", \"text\": \"Roberto Carlos e o Diamante Cor -de- Rosa is a Brazilian film released in July 1970, directed and produced by Roberto Farias.\", \"title\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}, {\"source_id\": \"D5S1\", \"text\": \"The film is the second of a trilogy featuring the singer Roberto Carlos; co-starring with him, his Jovem Guarda musical partners Erasmo carlos and Wanderléa.\", \"title\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}, {\"source_id\": \"D5S2\", \"text\": \"It had an audience of 2,639,174 spectators, being the highest- grossing film in Brazil in 1970.\", \"title\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}, {\"source_id\": \"D6S0\", \"text\": \"Yvonne De Rosa( born 1975 in Naples), is an Italian photographer.\", \"title\": \"Yvonne De Rosa\"}, {\"source_id\": \"D7S0\", \"text\": \"Alberto Fernández de Rosa( born April 25, 1944 in Buenos Aires) is an experienced Argentine actor.\", \"title\": \"Alberto Fernández de Rosa\"}, {\"source_id\": \"D7S1\", \"text\": \"He has acted on various Argentine films and television series for five decades.\", \"title\": \"Alberto Fernández de Rosa\"}, {\"source_id\": \"D7S2\", \"text\": \"Fernandez de Rosa is a native of Buenos Aires.\", \"title\": \"Alberto Fernández de Rosa\"}, {\"source_id\": \"D8S0\", \"text\": \"William De Rosa is an American cellist.\", \"title\": \"William De Rosa\"}, {\"source_id\": \"D8S1\", \"text\": \"De Rosa was lauded as\\\" one of the most brilliant cello talents in the world\\\" by Leonard Rose.\", \"title\": \"William De Rosa\"}, {\"source_id\": \"D9S0\", \"text\": \"Danilo L. \\\"Danny\\\" Zialcita (November 24, 1939 – March 10, 2013) was a Filipino film director, writer and producer.\", \"title\": \"Danny Zialcita\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"2018\", \"relation\": \"year of date of death\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Roberto Farias\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Roberto Carlos e o Diamante Cor-de-rosa\", \"answer_claim_ids\": [\"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"March 10, 2013\", \"relation\": \"died\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Danny Zialcita\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Danny Zialcita\", \"relation\": \"was written and directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Nagalit ang Buwan sa Haba ng Gabi\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Roberto Farias\", \"relation\": \"was directed and produced by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"2018\", \"relation\": \"died\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Roberto Farias\"}, {\"depends_on\": [\"D1\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"true\", \"relation\": \"has a director who died later than Danny Zialcita\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died later, Nagalit Ang Buwan Sa Haba Ng Gabi or Roberto Carlos E O Diamante Cor-De-Rosa?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Nagalit ang Buwan sa Haba ng Gabi\"}, {\"source_id\": \"D1S0\", \"title\": \"Roberto Farias\"}, {\"source_id\": \"D1S1\", \"title\": \"Roberto Farias\"}, {\"source_id\": \"D1S2\", \"title\": \"Roberto Farias\"}, {\"source_id\": \"D1S3\", \"title\": \"Roberto Farias\"}, {\"source_id\": \"D2S0\", \"title\": \"When the Love Is Gone\"}, {\"source_id\": \"D2S1\", \"title\": \"When the Love Is Gone\"}, {\"source_id\": \"D2S2\", \"title\": \"When the Love Is Gone\"}, {\"source_id\": \"D3S0\", \"title\": \"Roberto Carlos (Spanish footballer)\"}, {\"source_id\": \"D4S0\", \"title\": \"Pacecco De Rosa\"}, {\"source_id\": \"D5S0\", \"title\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}, {\"source_id\": \"D5S1\", \"title\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}, {\"source_id\": \"D5S2\", \"title\": \"Roberto Carlos e o Diamante Cor-de-rosa\"}, {\"source_id\": \"D6S0\", \"title\": \"Yvonne De Rosa\"}, {\"source_id\": \"D7S0\", \"title\": \"Alberto Fernández de Rosa\"}, {\"source_id\": \"D7S1\", \"title\": \"Alberto Fernández de Rosa\"}, {\"source_id\": \"D7S2\", \"title\": \"Alberto Fernández de Rosa\"}, {\"source_id\": \"D8S0\", \"title\": \"William De Rosa\"}, {\"source_id\": \"D8S1\", \"title\": \"William De Rosa\"}, {\"source_id\": \"D9S0\", \"title\": \"Danny Zialcita\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

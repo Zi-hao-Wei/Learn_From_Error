@@ -1,0 +1,134 @@
+{
+  "key": "834d3955a181c35bf174d51dfaf27c5feb32730b5641b7d4c8e7c5df9ae0dbdc",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Sabotage Squad",
+        "relation": "director",
+        "object": "Lew Landers",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Devil's Doorway",
+        "relation": "director",
+        "object": "Anthony Mann",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Anthony Mann",
+        "relation": "date of birth",
+        "object": "June 30, 1906",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "Lew Landers",
+        "relation": "date of birth",
+        "object": "January 2, 1901",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D5",
+        "subject": "Lew Landers was born earlier than Anthony Mann.",
+        "relation": "comparison",
+        "object": "January 2, 1901 precedes June 30, 1906",
+        "source_ids": [
+          "D7S0",
+          "D1S0"
+        ],
+        "depends_on": [
+          "D3",
+          "D4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Sabotage Squad",
+    "answer_claim_ids": [
+      "D1",
+      "D2",
+      "D5"
+    ],
+    "retract_ids": [],
+    "note": "The cited biography gives Lew Landers's birth date as January 2, 1901, not 1908.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11078,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 310,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.708208322525024,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\834d3955a181c35bf174d51dfaf27c5feb32730b5641b7d4c8e7c5df9ae0dbdc\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\834d3955a181c35bf174d51dfaf27c5feb32730b5641b7d4c8e7c5df9ae0dbdc\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000329"
+}

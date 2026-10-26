@@ -1,0 +1,129 @@
+{
+  "key": "04de94be2331e5a9279eed14cb56a219b60027a355642dca19c8c0bf8759d1aa",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "The Treasure of Jamaica Reef",
+        "relation": "director",
+        "object": "Virginia L. Stone",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Virginia L. Stone",
+        "relation": "death year",
+        "object": "1997",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Gunfighters of Casa Grande",
+        "relation": "director",
+        "object": "Roy Rowland",
+        "source_ids": [
+          "D8S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Roy Rowland",
+        "relation": "death year",
+        "object": "1995",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "Gunfighters of Casa Grande director Roy Rowland",
+        "relation": "died earlier than",
+        "object": "The Treasure of Jamaica Reef director Virginia L. Stone",
+        "source_ids": [],
+        "depends_on": [
+          "V2",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Gunfighters of Casa Grande",
+    "answer_claim_ids": [
+      "V5"
+    ],
+    "retract_ids": [],
+    "note": "The cited director death years are 1995 and 1997, respectively.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11266,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 277,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 5.3864216804504395,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\04de94be2331e5a9279eed14cb56a219b60027a355642dca19c8c0bf8759d1aa\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\04de94be2331e5a9279eed14cb56a219b60027a355642dca19c8c0bf8759d1aa\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000050"
+}

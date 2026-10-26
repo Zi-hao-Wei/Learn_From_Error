@@ -1,0 +1,135 @@
+{
+  "key": "19df822e47645b85d945d70dcb3c8f02365f9da883714278355bf33248bdd1a9",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Napoleon at Saint Helena",
+        "relation": "director",
+        "object": "Lupu Pick",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Lupu Pick",
+        "relation": "date of birth",
+        "object": "2 January 1886",
+        "source_ids": [
+          "D3S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "The Great American Broadcast",
+        "relation": "director",
+        "object": "Archie Mayo",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Archie Mayo",
+        "relation": "year of birth",
+        "object": "1884",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Napoleon at Saint Helena",
+        "relation": "film whose director was born later",
+        "object": "Napoleon at Saint Helena",
+        "source_ids": [],
+        "depends_on": [
+          "U2",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Napoleon at Saint Helena",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [],
+    "note": "Pick was born in 1886; Mayo in 1884, according to the cited peer claim.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13462,
+    "cached_input_tokens": 7168,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 292,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.736247777938843,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\19df822e47645b85d945d70dcb3c8f02365f9da883714278355bf33248bdd1a9\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\19df822e47645b85d945d70dcb3c8f02365f9da883714278355bf33248bdd1a9\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000096"
+}

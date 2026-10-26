@@ -1,0 +1,133 @@
+{
+  "key": "c19de0b13915786fd8069ec5ee8948225392a3491db6459b6a37d0473ab433f5",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Fear and Sand",
+        "relation": "director birth year",
+        "object": "1898 (Mario Mattoli)",
+        "source_ids": [
+          "D3S0",
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "The Cure for Love",
+        "relation": "director birth year",
+        "object": "1905 (Robert Donat)",
+        "source_ids": [
+          "D8S0",
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Robert Donat",
+        "relation": "date of birth",
+        "object": "18 March 1905",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "R1",
+        "relation": "birth-year claim",
+        "object": "1896 for Robert Donat is unsupported by D0S0, which states 1905",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "disputed"
+      },
+      {
+        "id": "D5",
+        "subject": "The film with the younger director",
+        "relation": "is",
+        "object": "The Cure for Love",
+        "source_ids": [],
+        "depends_on": [
+          "D1",
+          "D2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Cure for Love",
+    "answer_claim_ids": [
+      "D5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Mattoli was born in 1898; Donat was born in 1905.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 10943,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 307,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.739222288131714,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\c19de0b13915786fd8069ec5ee8948225392a3491db6459b6a37d0473ab433f5\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\c19de0b13915786fd8069ec5ee8948225392a3491db6459b6a37d0473ab433f5\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000479"
+}

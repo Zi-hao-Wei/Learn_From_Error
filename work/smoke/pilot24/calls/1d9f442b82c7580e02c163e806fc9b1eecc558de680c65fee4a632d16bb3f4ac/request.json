@@ -1,0 +1,114 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Vote for Huggett\", \"Romance in the Dark\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Romance in the Dark is a 1938 film directed by H. C. Potter and starring Gladys Swarthout, John Boles, John Barrymore, and Claire Dodd.\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S1\", \"text\": \"It is one of five films produced by Paramount in the 1930s featuring Gladys Swarthout, a very popular Metropolitan Opera mezzo- soprano.\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S2\", \"text\": \"The studio was attempting to build on the popularity of Grace Moore, another opera singer, who had also expanded her talents into films.\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S3\", \"text\": \"It is based upon the play by Hermann Bahr,\\\" The Yellow Nightingale.\\\"\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D1S0\", \"text\": \"Vote for Huggett is a 1949 British comedy film directed by Ken Annakin and starring Jack Warner, Kathleen Harrison and Diana Dors.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S1\", \"text\": \"Warner reprises his role as the head of a London family, in the post-war years.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S2\", \"text\": \"It was the second in the film series\\\" The Huggetts\\\", after 1948's\\\" Here Come the Huggetts\\\", and the third film in which the family appeared.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S3\", \"text\": \"In it, Joe Huggett decides to run as a candidate in the local municipal elections.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S4\", \"text\": \"It was followed later that year by\\\" The Huggetts Abroad\\\".\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D3S0\", \"text\": \"A Lover's Romance or\\\" Romance for Lovers\\\" is a 1974 Soviet musical romantic drama directed by Andrei Konchalovsky.\", \"title\": \"A Lover's Romance\"}, {\"source_id\": \"D4S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D5S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D6S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D7S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D8S0\", \"text\": \"( Romance) In the Digital Age is a 2017 feature- length film written and directed by Jason Michael Brescia.\", \"title\": \"(Romance) in the Digital Age\"}, {\"source_id\": \"D9S0\", \"text\": \"Kenneth Cooper\\\" Ken\\\" Annakin, OBE( 10 August 1914 – 22 April 2009) was a prolific English film director.\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S1\", \"text\": \"His career spanned half a century, beginning in the early 1940s and ending in 2002.\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S2\", \"text\": \"His career peaked in the 1960s with large- scale adventure films and in all he directed nearly 50 pictures.\", \"title\": \"Ken Annakin\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1916\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"H. C. Potter\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Vote for Huggett\", \"answer_claim_ids\": [\"D3\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"1914\", \"relation\": \"was born\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Ken Annakin\"}, {\"depends_on\": [\"R1\"], \"id\": \"D2\", \"object\": \"1916\", \"relation\": \"was born\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"H. C. Potter\"}, {\"depends_on\": [\"D1\", \"D2\"], \"id\": \"D3\", \"object\": \"Vote for Huggett\", \"relation\": \"supports answer\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"The director of Vote for Huggett was born later than the director of Romance in the Dark\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born later, Vote For Huggett or Romance In The Dark?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S1\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S2\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S3\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D1S0\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S1\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S2\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S3\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S4\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D2S0\", \"title\": \"H. C. Potter\"}, {\"source_id\": \"D3S0\", \"title\": \"A Lover's Romance\"}, {\"source_id\": \"D4S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D5S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D6S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D7S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D8S0\", \"title\": \"(Romance) in the Digital Age\"}, {\"source_id\": \"D9S0\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S1\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S2\", \"title\": \"Ken Annakin\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [], \"note\": \"No supplied source gives H. C. Potter’s birth year, so the directors’ birth dates cannot be compared reliably.\", \"request_source_ids\": [\"D2S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Vote for Huggett\", \"Romance in the Dark\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Romance in the Dark is a 1938 film directed by H. C. Potter and starring Gladys Swarthout, John Boles, John Barrymore, and Claire Dodd.\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S1\", \"text\": \"It is one of five films produced by Paramount in the 1930s featuring Gladys Swarthout, a very popular Metropolitan Opera mezzo- soprano.\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S2\", \"text\": \"The studio was attempting to build on the popularity of Grace Moore, another opera singer, who had also expanded her talents into films.\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S3\", \"text\": \"It is based upon the play by Hermann Bahr,\\\" The Yellow Nightingale.\\\"\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D1S0\", \"text\": \"Vote for Huggett is a 1949 British comedy film directed by Ken Annakin and starring Jack Warner, Kathleen Harrison and Diana Dors.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S1\", \"text\": \"Warner reprises his role as the head of a London family, in the post-war years.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S2\", \"text\": \"It was the second in the film series\\\" The Huggetts\\\", after 1948's\\\" Here Come the Huggetts\\\", and the third film in which the family appeared.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S3\", \"text\": \"In it, Joe Huggett decides to run as a candidate in the local municipal elections.\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S4\", \"text\": \"It was followed later that year by\\\" The Huggetts Abroad\\\".\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D3S0\", \"text\": \"A Lover's Romance or\\\" Romance for Lovers\\\" is a 1974 Soviet musical romantic drama directed by Andrei Konchalovsky.\", \"title\": \"A Lover's Romance\"}, {\"source_id\": \"D4S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D5S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D6S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D7S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D8S0\", \"text\": \"( Romance) In the Digital Age is a 2017 feature- length film written and directed by Jason Michael Brescia.\", \"title\": \"(Romance) in the Digital Age\"}, {\"source_id\": \"D9S0\", \"text\": \"Kenneth Cooper\\\" Ken\\\" Annakin, OBE( 10 August 1914 – 22 April 2009) was a prolific English film director.\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S1\", \"text\": \"His career spanned half a century, beginning in the early 1940s and ending in 2002.\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S2\", \"text\": \"His career peaked in the 1960s with large- scale adventure films and in all he directed nearly 50 pictures.\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D2S0\", \"text\": \"Henry Codman Potter( sometimes II or Jr.; November 13, 1904 – August 31, 1977) was an American theatrical producer and director and film director.\", \"title\": \"H. C. Potter\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Vote for Huggett\", \"answer_claim_ids\": [\"U3\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"1916\", \"relation\": \"was born\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"H. C. Potter\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"1914\", \"relation\": \"was born\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Ken Annakin\"}, {\"depends_on\": [\"U1\", \"U2\"], \"id\": \"U3\", \"object\": \"Vote for Huggett\", \"relation\": \"supports answer\", \"source_ids\": [\"D1S0\", \"D0S0\"], \"status\": \"asserted\", \"subject\": \"The director of Vote for Huggett was born later than the director of Romance in the Dark\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born later, Vote For Huggett or Romance In The Dark?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S1\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S2\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D0S3\", \"title\": \"Romance in the Dark\"}, {\"source_id\": \"D1S0\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S1\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S2\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S3\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D1S4\", \"title\": \"Vote for Huggett\"}, {\"source_id\": \"D2S0\", \"title\": \"H. C. Potter\"}, {\"source_id\": \"D3S0\", \"title\": \"A Lover's Romance\"}, {\"source_id\": \"D4S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D5S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D6S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D7S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D8S0\", \"title\": \"(Romance) in the Digital Age\"}, {\"source_id\": \"D9S0\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S1\", \"title\": \"Ken Annakin\"}, {\"source_id\": \"D9S2\", \"title\": \"Ken Annakin\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

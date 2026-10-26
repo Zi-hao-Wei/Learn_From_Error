@@ -1,0 +1,106 @@
+{
+  "model": "gpt-6-luna",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Salt of the Black Earth\", \"How I Won the War\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D1S0\", \"text\": \"Kazimierz Julian Kutz( 16 February 1929 – 18 December 2018) was a Polish film director, author, journalist and politician, one of the representatives of the Polish Film School and a deputy speaker of the Senate of Poland.\", \"title\": \"Kazimierz Kutz\"}, {\"source_id\": \"D2S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D3S0\", \"text\": \"Patrick Ryan( Isle of Wight, 1916 – 1989) was an English author and journalist whose best- known work, the satirical war novel\\\" How I Won The War\\\" was made into a film in 1967, directed by Richard Lester and starring John Lennon, Michael Crawford, Roy Kinnear and others.\", \"title\": \"Patrick Ryan (author and journalist)\"}, {\"source_id\": \"D4S0\", \"text\": \"Mohsen Eslamzadeh is an Iranian documentary filmmaker.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S1\", \"text\": \"He is the director of\\\" Alone Among The Taliban\\\".\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S2\", \"text\": \"This film has won the best documentary award at the 44th Athens International Film and Video Festival in the United States.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S3\", \"text\": \"This film has won the best documentary award at the 12th Marbella International Film Festival in Spain.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S4\", \"text\": \"This film has won the Shahid Avini Award offers.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D5S0\", \"text\": \"How I Won the War is a 1967 British black comedy film directed and produced by Richard Lester, based on a novel of the same name by Patrick Ryan.\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S1\", \"text\": \"The film stars Michael Crawford as bungling British Army Officer Lieutenant Earnest Goodbody, with John Lennon( in his only non-musical role, as Musketeer Gripweed), Jack MacGowran( Musketeer Juniper), Roy Kinnear( Musketeer Clapper) and Lee Montague( Sergeant, although referred to by the equivalent, albeit fictional rank of\\\" Corporal of Musket\\\" Transom) as soldiers under his command.\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S2\", \"text\": \"The film uses an inconsistent variety of styles—vignette, straight- to- camera, and, extensively, parody of the war film genre, docu- drama, and popular war literature—to tell the story of 3rd Troop, the 4th Musketeers( a fictional regiment reminiscent of the Royal Fusiliers and the Household Cavalry) and their misadventures in the Second World War.\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S3\", \"text\": \"This is told in the comic/ absurdist vein throughout, a central plot being the setting- up of an\\\" Advanced Area Cricket Pitch\\\" behind enemy lines in North Africa, but it is all broadly based on the Western Desert Campaign in mid-late 1942 and the crossing of the last intact bridge on the Rhine at Remagen in early 1945.\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S4\", \"text\": \"The film was not critically well received.\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D6S0\", \"text\": \"Salt of the Black Earth is a Polish historical film that takes place during the Second Silesian Uprising.\", \"title\": \"Salt of the Black Earth\"}, {\"source_id\": \"D6S1\", \"text\": \"It was directed by Kazimierz Kutz and released in 1970.\", \"title\": \"Salt of the Black Earth\"}, {\"source_id\": \"D6S2\", \"text\": \"The film was selected as the Polish entry for the Best Foreign Language Film at the 43rd Academy Awards, but was not accepted as a nominee.\", \"title\": \"Salt of the Black Earth\"}, {\"source_id\": \"D7S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D9S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1927\", \"relation\": \"was born in\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Richard Lester\"}], \"note\": \"\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Salt of the Black Earth\", \"answer_claim_ids\": [\"D1\", \"D2\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Kazimierz Kutz, born in 1929\", \"relation\": \"was directed by\", \"source_ids\": [\"D6S1\", \"D1S0\"], \"status\": \"asserted\", \"subject\": \"Salt of the Black Earth\"}, {\"depends_on\": [\"R1\"], \"id\": \"D2\", \"object\": \"Richard Lester, born in 1927\", \"relation\": \"was directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"How I Won the War\"}], \"note\": \"Kutz was born in 1929; peer claim R1 gives Lester’s birth year as 1927.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born later, Salt Of The Black Earth or How I Won The War?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D1S0\", \"title\": \"Kazimierz Kutz\"}, {\"source_id\": \"D2S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D3S0\", \"title\": \"Patrick Ryan (author and journalist)\"}, {\"source_id\": \"D4S0\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S1\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S2\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S3\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D4S4\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D5S0\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S1\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S2\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S3\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D5S4\", \"title\": \"How I Won the War\"}, {\"source_id\": \"D6S0\", \"title\": \"Salt of the Black Earth\"}, {\"source_id\": \"D6S1\", \"title\": \"Salt of the Black Earth\"}, {\"source_id\": \"D6S2\", \"title\": \"Salt of the Black Earth\"}, {\"source_id\": \"D7S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D8S0\", \"title\": \"Richard Lester\"}, {\"source_id\": \"D8S1\", \"title\": \"Richard Lester\"}, {\"source_id\": \"D8S2\", \"title\": \"Richard Lester\"}, {\"source_id\": \"D9S0\", \"title\": \"Claude Weisz\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,129 @@
+{
+  "key": "19461050ae4b8c296fa147cdf850458c0d3fbdc78f1221ee2428e0329387bd8c",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "The Mysterious Mr. Davis",
+        "relation": "director",
+        "object": "Claude Autant-Lara",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Queen X",
+        "relation": "director",
+        "object": "John B. O'Brien",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Claude Autant-Lara",
+        "relation": "birth year",
+        "object": "1882",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "John B. O'Brien",
+        "relation": "birth date",
+        "object": "December 13, 1884",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Claude Autant-Lara was born earlier than John B. O'Brien",
+        "relation": "supports answer",
+        "object": "The Mysterious Mr. Davis",
+        "source_ids": [],
+        "depends_on": [
+          "U3",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Mysterious Mr. Davis",
+    "answer_claim_ids": [
+      "U5"
+    ],
+    "retract_ids": [],
+    "note": "Claude Autant-Lara was born in 1882; John B. O'Brien was born in 1884.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13210,
+    "cached_input_tokens": 0,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 297,
+    "reasoning_output_tokens": 0
+  },
+  "elapsed_seconds": 4.8133368492126465,
+  "tool_events": 0,
+  "cli_args": [
+    "codex",
+    "exec",
+    "--ignore-user-config",
+    "--ephemeral",
+    "--skip-git-repo-check",
+    "--sandbox",
+    "read-only",
+    "--disable",
+    "shell_tool",
+    "--disable",
+    "unified_exec",
+    "--disable",
+    "apps",
+    "--disable",
+    "plugins",
+    "--disable",
+    "multi_agent",
+    "--disable",
+    "browser_use",
+    "--disable",
+    "computer_use",
+    "--disable",
+    "view_image",
+    "--disable",
+    "image_generation",
+    "--disable",
+    "hooks",
+    "--disable",
+    "goals",
+    "-c",
+    "web_search=\"disabled\"",
+    "-c",
+    "model_reasoning_effort=\"low\"",
+    "-c",
+    "approval_policy=\"never\"",
+    "-C",
+    "${PROJECT_ROOT}\\work\\smoke\\agent_workspace",
+    "-m",
+    "gpt-6-luna",
+    "--json",
+    "--output-schema",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\19461050ae4b8c296fa147cdf850458c0d3fbdc78f1221ee2428e0329387bd8c\\schema.json",
+    "-o",
+    "${PROJECT_ROOT}\\work\\smoke\\pilot24\\calls\\19461050ae4b8c296fa147cdf850458c0d3fbdc78f1221ee2428e0329387bd8c\\answer.json",
+    "-"
+  ],
+  "attempt": 0,
+  "thread_id": "session-000093"
+}

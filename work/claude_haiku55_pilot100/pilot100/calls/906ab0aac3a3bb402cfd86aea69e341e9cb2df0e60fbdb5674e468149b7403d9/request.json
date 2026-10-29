@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Snake's Venom\", \"Hootenanny Hoot\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"František Vláčil( February 19, 1924, Česk ý Těšín – January 28, 1999, Prague) was a Czech film director, painter, and graphic artist.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S1\", \"text\": \"Between 1945 and 1950, he studied esthetics and art history at Masaryk University in Brno.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S2\", \"text\": \"Later he worked in various groups and ateliers( e.g. on animated films), but his main area became played film.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S3\", \"text\": \"His films are well known for extraordinarily high art quality.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S4\", \"text\": \"Vláčil was awarded many film prizes like the Prize of the International Film Festival 1998 in Karlovy Vary or the Czech Lion Prize for his longstanding contribution to world film culture.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S5\", \"text\": \"In 1998 Vláčil was voted the greatest Czech director of all time by a poll of Czech film critics.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S6\", \"text\": \"His film Marketa Lazarová is considered by some critics to be the best Czech film ever made.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D1S0\", \"text\": \"Snake's Venom is a 1982 Czechoslovak drama film directed by František Vláčil.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S1\", \"text\": \"It stars Josef Vinklář.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S2\", \"text\": \"The film focuses on theme of alcoholism.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S3\", \"text\": \"The film follows 18- years student Vlaďka who tries to help her father Jan Veselý with alcoholism.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D3S0\", \"text\": \"Freek Jacobus Vonk( born 24 February 1983) is a Dutch biologist who specializes in herpetology with a special interest in snake venom.\", \"title\": \"Freek Vonk\"}, {\"source_id\": \"D4S0\", \"text\": \"Vadim Nikolayevich Vlasov( born 19 December 1980) is a former Russian football player.\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D4S1\", \"text\": \"He is a younger brother of Dmitri Vlasov.\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D5S0\", \"text\": \"Roman Smishko is a retired Ukrainian professional footballer who played as a goalkeeper.\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D5S1\", \"text\": \"He is a younger brother of Ukrainian defender Bohdan Smishko.\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D6S0\", \"text\": \"Dmitri Nikolayevich Varfolomeyev( born 15 March 1978 in Leningrad) is a former Russian football player.\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D6S1\", \"text\": \"He is a younger brother of Sergei Varfolomeyev.\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D7S0\", \"text\": \"Hootenanny Hoot is a 1963 folk music musical film directed by Gene Nelson.\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D7S1\", \"text\": \"It stars Peter Breck and Ruta Lee.\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D8S0\", \"text\": \"Miloš Zličić( born 29 December 1999) is a Serbian football forward.\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D8S1\", \"text\": \"He is a younger brother of Lazar Zličić.\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D9S0\", \"text\": \"La Bestia humana is a 1957 Argentine film whose story is based on the novel\\\" La Bête Humaine\\\" by the French writer Émile Zola.\", \"title\": \"La Bestia humana\"}, {\"source_id\": \"D2S0\", \"text\": \"Gene Nelson( March 24, 1920 – September 16, 1996) was an American actor, dancer, screenwriter, and director.\", \"title\": \"Gene Nelson\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1926\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Gene Nelson\"}], \"note\": \"Source D2S0 gives Gene Nelson's birth date as March 24, 1926; year extracted only.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film whose director is younger, Snake'S Venom or Hootenanny Hoot?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S1\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S2\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S3\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S4\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S5\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S6\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D1S0\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S1\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S2\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S3\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D2S0\", \"title\": \"Gene Nelson\"}, {\"source_id\": \"D3S0\", \"title\": \"Freek Vonk\"}, {\"source_id\": \"D4S0\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D4S1\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D5S0\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D5S1\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D6S0\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D6S1\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D7S0\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D7S1\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D8S0\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D8S1\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D9S0\", \"title\": \"La Bestia humana\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Snake's Venom\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"February 19, 1924\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"František Vláčil\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"March 24, 1920\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Gene Nelson\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"František Vláčil\", \"relation\": \"directed by\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Snake's Venom\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"Gene Nelson\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Hootenanny Hoot\"}, {\"depends_on\": [\"D1\", \"D2\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"Hootenanny Hoot director\", \"relation\": \"is younger than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Snake's Venom director\"}, {\"depends_on\": [], \"id\": \"D6\", \"object\": \"D2S0 gives 1920\", \"relation\": \"conflicts with source\", \"source_ids\": [\"D2S0\"], \"status\": \"disputed\", \"subject\": \"Peer claim R1 (Gene Nelson birth year 1926)\"}], \"note\": \"Authoritative D2S0 gives Gene Nelson's birth year as 1920, overriding peer R1's 1926. Vláčil (1924) is younger.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Snake's Venom\", \"Hootenanny Hoot\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1920\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Gene Nelson\"}, \"verified_source\": {\"source_id\": \"D2S0\", \"text\": \"Gene Nelson( March 24, 1920 – September 16, 1996) was an American actor, dancer, screenwriter, and director.\", \"title\": \"Gene Nelson\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"František Vláčil( February 19, 1924, Česk ý Těšín – January 28, 1999, Prague) was a Czech film director, painter, and graphic artist.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S1\", \"text\": \"Between 1945 and 1950, he studied esthetics and art history at Masaryk University in Brno.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S2\", \"text\": \"Later he worked in various groups and ateliers( e.g. on animated films), but his main area became played film.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S3\", \"text\": \"His films are well known for extraordinarily high art quality.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S4\", \"text\": \"Vláčil was awarded many film prizes like the Prize of the International Film Festival 1998 in Karlovy Vary or the Czech Lion Prize for his longstanding contribution to world film culture.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S5\", \"text\": \"In 1998 Vláčil was voted the greatest Czech director of all time by a poll of Czech film critics.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S6\", \"text\": \"His film Marketa Lazarová is considered by some critics to be the best Czech film ever made.\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D1S0\", \"text\": \"Snake's Venom is a 1982 Czechoslovak drama film directed by František Vláčil.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S1\", \"text\": \"It stars Josef Vinklář.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S2\", \"text\": \"The film focuses on theme of alcoholism.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S3\", \"text\": \"The film follows 18- years student Vlaďka who tries to help her father Jan Veselý with alcoholism.\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D3S0\", \"text\": \"Freek Jacobus Vonk( born 24 February 1983) is a Dutch biologist who specializes in herpetology with a special interest in snake venom.\", \"title\": \"Freek Vonk\"}, {\"source_id\": \"D4S0\", \"text\": \"Vadim Nikolayevich Vlasov( born 19 December 1980) is a former Russian football player.\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D4S1\", \"text\": \"He is a younger brother of Dmitri Vlasov.\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D5S0\", \"text\": \"Roman Smishko is a retired Ukrainian professional footballer who played as a goalkeeper.\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D5S1\", \"text\": \"He is a younger brother of Ukrainian defender Bohdan Smishko.\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D6S0\", \"text\": \"Dmitri Nikolayevich Varfolomeyev( born 15 March 1978 in Leningrad) is a former Russian football player.\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D6S1\", \"text\": \"He is a younger brother of Sergei Varfolomeyev.\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D7S0\", \"text\": \"Hootenanny Hoot is a 1963 folk music musical film directed by Gene Nelson.\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D7S1\", \"text\": \"It stars Peter Breck and Ruta Lee.\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D8S0\", \"text\": \"Miloš Zličić( born 29 December 1999) is a Serbian football forward.\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D8S1\", \"text\": \"He is a younger brother of Lazar Zličić.\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D9S0\", \"text\": \"La Bestia humana is a 1957 Argentine film whose story is based on the novel\\\" La Bête Humaine\\\" by the French writer Émile Zola.\", \"title\": \"La Bestia humana\"}, {\"source_id\": \"D2S0\", \"text\": \"Gene Nelson( March 24, 1920 – September 16, 1996) was an American actor, dancer, screenwriter, and director.\", \"title\": \"Gene Nelson\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"Snake's Venom\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"February 19, 1924\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"František Vláčil\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"March 24, 1920\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Gene Nelson\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"František Vláčil\", \"relation\": \"directed by\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Snake's Venom\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Gene Nelson\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Hootenanny Hoot\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V5\", \"object\": \"Gene Nelson\", \"relation\": \"is younger than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"František Vláčil\"}, {\"depends_on\": [\"V2\"], \"id\": \"V6\", \"object\": \"D2S0 gives 1920\", \"relation\": \"conflicts with source\", \"source_ids\": [\"D2S0\"], \"status\": \"disputed\", \"subject\": \"Peer claim R1 (Gene Nelson birth year 1926)\"}], \"note\": \"D2S0 gives Nelson's birth as 1920, overriding R1's 1926. Vláčil (1924) is younger than Nelson, so Snake's Venom's director is younger.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film whose director is younger, Snake'S Venom or Hootenanny Hoot?\", \"revision_instruction\": \"Recompute conclusions depending on these stale premises; do not reuse them solely because they appeared earlier.\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S1\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S2\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S3\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S4\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S5\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D0S6\", \"title\": \"František Vláčil\"}, {\"source_id\": \"D1S0\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S1\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S2\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D1S3\", \"title\": \"Snake's Venom\"}, {\"source_id\": \"D2S0\", \"title\": \"Gene Nelson\"}, {\"source_id\": \"D3S0\", \"title\": \"Freek Vonk\"}, {\"source_id\": \"D4S0\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D4S1\", \"title\": \"Vadim Vlasov\"}, {\"source_id\": \"D5S0\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D5S1\", \"title\": \"Roman Smishko\"}, {\"source_id\": \"D6S0\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D6S1\", \"title\": \"Dmitri Varfolomeyev (footballer, born 1978)\"}, {\"source_id\": \"D7S0\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D7S1\", \"title\": \"Hootenanny Hoot\"}, {\"source_id\": \"D8S0\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D8S1\", \"title\": \"Miloš Zličić\"}, {\"source_id\": \"D9S0\", \"title\": \"La Bestia humana\"}], \"stale_claim_ids\": [\"R1\"], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

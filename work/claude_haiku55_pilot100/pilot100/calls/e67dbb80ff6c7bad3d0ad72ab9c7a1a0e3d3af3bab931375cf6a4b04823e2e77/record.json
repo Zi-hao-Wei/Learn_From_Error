@@ -1,0 +1,88 @@
+{
+  "key": "e67dbb80ff6c7bad3d0ad72ab9c7a1a0e3d3af3bab931375cf6a4b04823e2e77",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "R1",
+        "subject": "John Duigan",
+        "relation": "date of birth year",
+        "object": "1949",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      }
+    ],
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "retract_ids": [],
+    "note": "Source D4S0 gives John Duigan's birth date as 19 June 1949; year extracted only.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 5479,
+    "cached_input_tokens": 3843,
+    "output_tokens": 278,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 1634,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 278,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 1634,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 278,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 1634,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 1634
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00050443
+  },
+  "elapsed_seconds": 2.3495519161224365,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "06a667c4-5552-4b03-8b65-0e771411180f",
+  "model": "claude-haiku-5-5"
+}

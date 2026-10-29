@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Pod banderą miłości\", \"World in My Corner\"], \"documents\": [{\"source_id\": \"D2S0\", \"text\": \"Michał Waszyński( 29 September 1904 – 20 February 1965) was first a film director in Poland, then in Italy, and later( as Michael Waszynski) a producer of the major American films, mainly in Spain.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S1\", \"text\": \"Known for his elegance and impeccable manners, he was, by the people who knew him, known as\\\" the prince\\\".\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S2\", \"text\": \"Waszyński was born as Mosze Waks into a Polish Jewish family as Michał Waks in 1904 in Kowel, a small town in Volhynia( now in Ukraine), which at the time was part of Imperial Russia.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S3\", \"text\": \"As Germany occupied this part of Europe during World War I, he moved first to Warsaw and later to Berlin.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S4\", \"text\": \"As a young man he worked as an assistant director of the legendary German director F.W. Murnau.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S5\", \"text\": \"Upon his return to Poland he changed his name to Michał Waszyński and converted to Catholicism.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S6\", \"text\": \"In the 1930s Waszyński became the most prolific film director in Poland, directing 37 of the 147 films made in Poland in that decade, nearly one out of four.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S7\", \"text\": \"Along with the popular films in Polish directed to a wide local audience, he directed an important film in Yiddish\\\" The Dybbuk\\\", today a monument of the rich cultural life of East European Jewry before the Holocaust.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S8\", \"text\": \"At the beginning of World War II Waszyński escaped from Warsaw, which was being bombed by German planes, to Białystok.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S9\", \"text\": \"That city was taken in mid-September 1939 by the Germans, but within weeks, as a result of the Molotov- Ribbentrop pact, the city was given to the Soviet Union and occupied by its army.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S10\", \"text\": \"Waszyński began a new career as a theater director, first in Białystok and later in Moscow.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S11\", \"text\": \"In the summer of 1941, after Germany invaded the Soviet Union, Waszyński joined the newly formed Polish Army of general Władysław Anders( loyal to the Polish government in Exile in London) and subsequently was relocated to Persia( Iran), and later as a soldier of the 2nd Corps of the Polish Army to Egypt and Italy.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S12\", \"text\": \"As a member of the army film unit, he filmed the Battle of Monte Cassino, where the Polish Army suffered great losses, but helped to win the day.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S13\", \"text\": \"After World War II, he stayed in Italy, where he directed a Polish- language feature film about the Battle of Monte Cassino, and then three Italian films.\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S14\", \"text\": \"Later in his career, Waszyński worked as a producer for the major American studios in Italy and( primarily) Spain, credited as\\\" Michael Waszynski\\\".\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S15\", \"text\": \"His credits include\\\" The Quiet American\\\"( 1958)( associate producer),\\\" El Cid\\\"( 1961), and\\\" The Fall of the Roman Empire( film)\\\"( 1964)( executive producer and associate producer).\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S16\", \"text\": \"He died of a heart attack on 20 February 1965 in Madrid, and was buried in a ceremonious Catholic funeral in Rome.\", \"title\": \"Michał Waszyński\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who was born earlier, Pod Banderą Miłości or World In My Corner?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of birth of Michał Waszyński. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,139 @@
+{
+  "key": "5151e90ff1cb0a46c1afc494324597a35f6496d7708108287247cd43de23f457",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Lassie Come Home",
+        "relation": "director is",
+        "object": "Fred M. Wilcox",
+        "source_ids": [
+          "D1S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Fred M. Wilcox",
+        "relation": "date of death",
+        "object": "September 23, 1964",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Prairie Thunder",
+        "relation": "director is",
+        "object": "B. Reeves Eason",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "B. Reeves Eason",
+        "relation": "date of death",
+        "object": "June 9, 1956",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "B. Reeves Eason",
+        "relation": "died earlier than",
+        "object": "Fred M. Wilcox",
+        "source_ids": [
+          "D9S0",
+          "D8S0"
+        ],
+        "depends_on": [
+          "V2",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Prairie Thunder",
+    "answer_claim_ids": [
+      "V3",
+      "V5"
+    ],
+    "retract_ids": [],
+    "note": "Eason (Prairie Thunder director) died 1956; Wilcox (Lassie Come Home director) died 1964. Peer claims DC2, DC4, DC5, R1 match sources.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 10252,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1126,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 6407,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1126,
+      "output_tokens_details": {
+        "thinking_tokens": 503
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 6407,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1126,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 6407,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 6407
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0018830300000000004
+  },
+  "elapsed_seconds": 6.149072885513306,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "ff0d8ed9-4ff4-4149-b8cf-92ee3036c851",
+  "model": "claude-haiku-5-5"
+}

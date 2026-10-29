@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director died earlier, Told In The Hills or Love, Live And Laugh?",
+    "documents": [
+      {
+        "source_id": "D5S0",
+        "title": "William K. Howard",
+        "text": "William K. Howard (June 16, 1899 – February 21, 1954) was an American film director, writer, and producer."
+      },
+      {
+        "source_id": "D5S1",
+        "title": "William K. Howard",
+        "text": "Considered one of Hollywood's leading directors, he directed over 50 films from 1921 to 1946, including \"The Thundering Herd\" (1925), \"The Power and the Glory\" (1933), \"Fire Over England\" (1937), and \"Johnny Come Lately\" (1943)."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Told in the Hills",
+      "Love, Live and Laugh"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of William K. Howard. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1954",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D5S0"
+        ],
+        "status": "asserted",
+        "subject": "William K. Howard"
+      }
+    ],
+    "note": "D5S0 gives William K. Howard's death date as February 21, 1954. No film comparison attempted.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "1e433960158d5c5de03874298791a25cb9b73b9bf0e27af1b44a4dd1dde6c0f7",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5540,
+        "cached_input_tokens": 3843,
+        "output_tokens": 436,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1695,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 436,
+          "output_tokens_details": {
+            "thinking_tokens": 155
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1695,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 436,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1695,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1695
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00059563
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

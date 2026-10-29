@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who died first, Karin Daughter Of Ingmar or The Man In The Trunk?",
+    "documents": [
+      {
+        "source_id": "D8S0",
+        "title": "Malcolm St. Clair (filmmaker)",
+        "text": "Malcolm St. Clair( May 17, 1897 – June 1, 1952) was a Hollywood film director, writer, producer and actor."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Karin Daughter of Ingmar",
+      "The Man in the Trunk"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Malcolm St. Clair (filmmaker). Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1952",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D8S0"
+        ],
+        "status": "asserted",
+        "subject": "Malcolm St. Clair (filmmaker)"
+      }
+    ],
+    "note": "D8S0 gives Malcolm St. Clair's lifespan as May 17, 1897 – June 1, 1952. Film comparison not attempted.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "42f7e30f708c2493d97a30943d7ac8612ac4c951681fc322ce424c3cf7e1f45e",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5424,
+        "cached_input_tokens": 3843,
+        "output_tokens": 467,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1579,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 467,
+          "output_tokens_details": {
+            "thinking_tokens": 165
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1579,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 467,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1579,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1579
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0005879300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

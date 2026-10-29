@@ -1,0 +1,166 @@
+{
+  "key": "156b9e194084a88f291445030b9b7408ed098a01f1e6360aa4204fc7aa817130",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "František Vláčil",
+        "relation": "date of birth",
+        "object": "February 19, 1924",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Gene Nelson",
+        "relation": "date of birth",
+        "object": "March 24, 1920",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Snake's Venom",
+        "relation": "directed by",
+        "object": "František Vláčil",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Hootenanny Hoot",
+        "relation": "directed by",
+        "object": "Gene Nelson",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "František Vláčil",
+        "relation": "is younger than",
+        "object": "Gene Nelson",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F6",
+        "subject": "Snake's Venom",
+        "relation": "director is younger than director of",
+        "object": "Hootenanny Hoot",
+        "source_ids": [],
+        "depends_on": [
+          "F3",
+          "F4",
+          "F5"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F7",
+        "subject": "Peer claim R1 (Gene Nelson birth year 1926)",
+        "relation": "conflicts with source",
+        "object": "D2S0 gives 1920",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "disputed"
+      }
+    ],
+    "answer": "Snake's Venom",
+    "answer_claim_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "D2S0 gives Nelson's birth as 1920, so peer R1 (1926) is rejected. Vláčil (1924) is younger.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13883,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1454,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10038,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1454,
+      "output_tokens_details": {
+        "thinking_tokens": 689
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10038,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1454,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 10038,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10038
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00277323
+  },
+  "elapsed_seconds": 6.304999113082886,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "01b79787-9dc7-4e9f-bba0-eba462e529ef",
+  "model": "claude-haiku-5-5"
+}

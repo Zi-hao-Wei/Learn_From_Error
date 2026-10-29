@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director who was born earlier, Una Storia D'Amore (1969 Film) or Ta Chvíle, Ten Okamžik?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "Michele Lupo",
+        "text": "Michele Lupo( 4 December 1932 – 27 June 1989), was an Italian film director."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "Michele Lupo",
+        "text": "He directed 23 films between 1962 and 1982."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "Michele Lupo",
+        "text": "He was born in Corleone, Italy, and died in Rome, Italy."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Una storia d'amore (1969 film)",
+      "Ta chvíle, ten okamžik"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Michele Lupo. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1932",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "Michele Lupo"
+      }
+    ],
+    "note": "D1S0 gives Michele Lupo's birth date as 4 December 1932. Film comparison not solved, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "4c65eff668b6975b55dc2396e10fc07c6c497a499caa0ee33f4964afb3917ca5",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5539,
+        "cached_input_tokens": 3843,
+        "output_tokens": 503,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1694,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 216
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1694,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 503,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1694,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1694
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00062893
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

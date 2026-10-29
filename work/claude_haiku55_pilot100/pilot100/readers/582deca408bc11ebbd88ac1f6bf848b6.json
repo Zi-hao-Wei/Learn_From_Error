@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director who died first, The Ghost Breakers or Two On The Steppes?",
+    "documents": [
+      {
+        "source_id": "D0S0",
+        "title": "Anatoly Efros",
+        "text": "Anatoly Vasilievich Efros( July 3, 1925, Kharkiv — January 13, 1987, Moscow) was a Russian and Soviet theatre director."
+      },
+      {
+        "source_id": "D0S1",
+        "title": "Anatoly Efros",
+        "text": "He was a leading interpreter of Russian classics during the Era of Stagnation and\" received numerous awards for creative excellence\"."
+      },
+      {
+        "source_id": "D0S2",
+        "title": "Anatoly Efros",
+        "text": "His writings on theatre were published in English under the titles\" The Joy of Rehearsal: Reflections on Interpretation and Practice\" and\" The Craft of Rehearsal: Further Reflections on Interpretation and Practice\"."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Ghost Breakers",
+      "Two on the Steppes"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Anatoly Efros. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1987",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D0S0"
+        ],
+        "status": "asserted",
+        "subject": "Anatoly Efros"
+      }
+    ],
+    "note": "D0S0 gives Efros's death date as January 13, 1987; the year is 1987.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "4db973b15acb92ff64c91cb00cd7d6a9effe32a8f88d8b530155ab4e9844ca5f",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5627,
+        "cached_input_tokens": 3843,
+        "output_tokens": 435,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1782,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 435,
+          "output_tokens_details": {
+            "thinking_tokens": 158
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1782,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 435,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1782,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1782
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00061253
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Flying Pat\", \"Pension Mimosas\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Drew Esocoff( born c. 1957) is an American television sports director, who as of 2006 has been the director of NBC Sunday Night Football.\", \"title\": \"Drew Esocoff\"}, {\"source_id\": \"D1S0\", \"text\": \"Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S1\", \"text\": \"He is currently the director of the Peabody Essex Museum.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S2\", \"text\": \"He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S3\", \"text\": \"He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D2S0\", \"text\": \"Pension Mimosas is a 1935 French drama film directed by Jacques Feyder.\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S1\", \"text\": \"Based on an original scenario by Feyder and Charles Spaak, it is a psychological drama set largely in a small hotel on the Côte d' Azur, and it provided Françoise Rosay with one of the most substantial acting roles of her career.\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S2\", \"text\": \"It was produced by the French subsidiary of the German company Tobis Film.\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D3S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D5S0\", \"text\": \"Jacques Feyder( 21 July 1885 – 24 May 1948) was a Belgian actor, screenwriter and film director who worked principally in France, but also in the US, Britain and Germany.\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S1\", \"text\": \"He was a director of silent films during the 1920s, and in the 1930s he became associated with the style of poetic realism in French cinema.\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S2\", \"text\": \"He adopted French nationality in 1928.\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D6S0\", \"text\": \"Flying Pat is a 1920 American silent comedy film starring Dorothy Gish and her then husband James Rennie that was directed by F. Richard Jones.\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S1\", \"text\": \"It was produced by Famous Players- Lasky and distributed by Paramount Pictures.\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S2\", \"text\": \"The film is preserved in the Cinémathèque Française.\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D8S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1950\", \"relation\": \"date of death (year)\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"F. Richard Jones\"}], \"note\": \"D7S0 states Frank Richard Jones died December 14, 1950. Film comparison not solved here, per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Pension Mimosas\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Jacques Feyder\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Pension Mimosas\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"24 May 1948\", \"relation\": \"death date\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Jacques Feyder\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"F. Richard Jones\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Flying Pat\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1950\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"F. Richard Jones\"}, {\"depends_on\": [\"DC2\", \"DC4\"], \"id\": \"DC5\", \"object\": \"F. Richard Jones\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Jacques Feyder\"}], \"note\": \"Feyder (Pension Mimosas) died 1948 per D5S0; Jones (Flying Pat) died 1950 per Reader's R1, which my sources do not cover.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Flying Pat or Pension Mimosas?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Drew Esocoff\"}, {\"source_id\": \"D1S0\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S1\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S2\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S3\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D2S0\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S1\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S2\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D3S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D5S0\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S1\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S2\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D6S0\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S1\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S2\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D7S0\", \"title\": \"F. Richard Jones\"}, {\"source_id\": \"D8S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S0\", \"title\": \"G. Marthandan\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Pension Mimosas\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"24 May 1948\", \"relation\": \"death date\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Jacques Feyder\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Jacques Feyder\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Pension Mimosas\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"F. Richard Jones\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Flying Pat\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1950\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"F. Richard Jones\"}, {\"depends_on\": [\"V1\", \"V4\"], \"id\": \"V5\", \"object\": \"F. Richard Jones\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Jacques Feyder\"}], \"note\": \"Feyder died 1948 per D5S0. Jones's 1950 death year rests on Reader's R1; D7S0 text was not supplied to me.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Flying Pat\", \"Pension Mimosas\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1930\", \"relation\": \"date of death (year)\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"F. Richard Jones\"}, \"verified_source\": {\"source_id\": \"D7S0\", \"text\": \"Frank Richard Jones( September 7, 1893 – December 14, 1930) was an American director, screenwriter, and producer.\", \"title\": \"F. Richard Jones\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Drew Esocoff( born c. 1957) is an American television sports director, who as of 2006 has been the director of NBC Sunday Night Football.\", \"title\": \"Drew Esocoff\"}, {\"source_id\": \"D1S0\", \"text\": \"Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S1\", \"text\": \"He is currently the director of the Peabody Essex Museum.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S2\", \"text\": \"He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S3\", \"text\": \"He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D2S0\", \"text\": \"Pension Mimosas is a 1935 French drama film directed by Jacques Feyder.\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S1\", \"text\": \"Based on an original scenario by Feyder and Charles Spaak, it is a psychological drama set largely in a small hotel on the Côte d' Azur, and it provided Françoise Rosay with one of the most substantial acting roles of her career.\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S2\", \"text\": \"It was produced by the French subsidiary of the German company Tobis Film.\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D3S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D5S0\", \"text\": \"Jacques Feyder( 21 July 1885 – 24 May 1948) was a Belgian actor, screenwriter and film director who worked principally in France, but also in the US, Britain and Germany.\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S1\", \"text\": \"He was a director of silent films during the 1920s, and in the 1930s he became associated with the style of poetic realism in French cinema.\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S2\", \"text\": \"He adopted French nationality in 1928.\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D6S0\", \"text\": \"Flying Pat is a 1920 American silent comedy film starring Dorothy Gish and her then husband James Rennie that was directed by F. Richard Jones.\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S1\", \"text\": \"It was produced by Famous Players- Lasky and distributed by Paramount Pictures.\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S2\", \"text\": \"The film is preserved in the Cinémathèque Française.\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D8S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Pension Mimosas\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"Jacques Feyder\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Pension Mimosas\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"24 May 1948\", \"relation\": \"death date\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Jacques Feyder\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"F. Richard Jones\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Flying Pat\"}, {\"depends_on\": [\"R1\"], \"id\": \"U4\", \"object\": \"1950\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"F. Richard Jones\"}, {\"depends_on\": [\"U2\", \"U4\"], \"id\": \"U5\", \"object\": \"F. Richard Jones\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Jacques Feyder\"}], \"note\": \"Feyder died 24 May 1948 (D5S0). Jones's 1950 death year comes only from peer R1; my sources don't cover it.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Flying Pat or Pension Mimosas?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Drew Esocoff\"}, {\"source_id\": \"D1S0\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S1\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S2\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D1S3\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D2S0\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S1\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D2S2\", \"title\": \"Pension Mimosas\"}, {\"source_id\": \"D3S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D4S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D5S0\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S1\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D5S2\", \"title\": \"Jacques Feyder\"}, {\"source_id\": \"D6S0\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S1\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D6S2\", \"title\": \"Flying Pat\"}, {\"source_id\": \"D7S0\", \"title\": \"F. Richard Jones\"}, {\"source_id\": \"D8S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S0\", \"title\": \"G. Marthandan\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

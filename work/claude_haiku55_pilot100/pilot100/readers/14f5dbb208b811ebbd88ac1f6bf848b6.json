@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who died earlier, Agitated Women or An Even Break?",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "Lambert Hillyer",
+        "text": "Lambert Harwood Hillyer( July 8, 1893 – July 5, 1969) was an American film director and screenwriter."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Agitated Women",
+      "An Even Break"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Lambert Hillyer. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1969",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "Lambert Hillyer"
+      }
+    ],
+    "note": "D4S0 gives Lambert Hillyer's death date as July 5, 1969; extracted the year only.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "202708325b0994455823f5f0f42499329ea7166353508120be49d08b34720b97",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5384,
+        "cached_input_tokens": 3843,
+        "output_tokens": 497,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1539,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 497,
+          "output_tokens_details": {
+            "thinking_tokens": 212
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1539,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 497,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1539,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1539
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00059493
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

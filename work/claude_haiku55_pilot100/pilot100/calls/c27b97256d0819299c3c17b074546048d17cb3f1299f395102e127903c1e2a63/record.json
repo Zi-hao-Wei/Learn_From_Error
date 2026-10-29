@@ -1,0 +1,140 @@
+{
+  "key": "c27b97256d0819299c3c17b074546048d17cb3f1299f395102e127903c1e2a63",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Zdeněk Troška",
+        "relation": "year of date of birth",
+        "object": "1953",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Charles Burnett",
+        "relation": "date of birth",
+        "object": "April 13, 1944",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Slunce, seno, jahody",
+        "relation": "director",
+        "object": "Zdeněk Troška",
+        "source_ids": [
+          "D4S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "To Sleep with Anger",
+        "relation": "director",
+        "object": "Charles Burnett",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Charles Burnett",
+        "relation": "born before Zdeněk Troška",
+        "object": "true (1944 vs. 1953)",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "To Sleep with Anger",
+    "answer_claim_ids": [
+      "F2",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [
+      "V3",
+      "V4"
+    ],
+    "note": "Corrected D0S0 gives Troška born 1953; Burnett (1944) is earlier, so To Sleep with Anger.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13679,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1228,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9834,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1228,
+      "output_tokens_details": {
+        "thinking_tokens": 625
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9834,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1228,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 9834,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9834
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0026194300000000003
+  },
+  "elapsed_seconds": 5.504714012145996,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "e8c2f372-3a5c-4655-9519-5506df75061e",
+  "model": "claude-haiku-5-5"
+}

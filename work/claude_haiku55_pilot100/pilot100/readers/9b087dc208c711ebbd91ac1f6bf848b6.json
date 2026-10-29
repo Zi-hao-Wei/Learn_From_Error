@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who is older than the other, Angélique, Marquise Des Anges or Smokey And The Bandit? ",
+    "documents": [
+      {
+        "source_id": "D7S0",
+        "title": "Bernard Borderie",
+        "text": "Bernard Borderie( 10 June 1924 in Paris – 28 May 1978 in Paris), son of Raymond Borderie, one of the producers of\" Les Enfants du ParadisChildren of Paradise\", 1945), was a French film director and screenwriter."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Angélique, Marquise des Anges",
+      "Smokey and the Bandit"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Bernard Borderie. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1924",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D7S0"
+        ],
+        "status": "asserted",
+        "subject": "Bernard Borderie"
+      }
+    ],
+    "note": "Source D7S0 states Bernard Borderie was born 10 June 1924 in Paris.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "bbea3638d5d398ca36192fcfd3f49d5427fc2b39c8cf09c344b635e51246378b",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5461,
+        "cached_input_tokens": 3843,
+        "output_tokens": 455,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1616,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 455,
+          "output_tokens_details": {
+            "thinking_tokens": 174
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1616,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 455,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1616,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1616
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0005893300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

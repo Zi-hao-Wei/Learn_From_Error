@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Calcium Kid\", \"Let's Not Keep in Touch\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"Julius Cavero, T- KID( or Terrible T- KID 170) is a well- known graffiti artist from the Bronx, New York.\", \"title\": \"T Kid\"}, {\"source_id\": \"D3S0\", \"text\": \"Asia Argento( born Aria Maria Vittoria Rossa Argento, 20 September 1975) is an Italian actress and director.\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S1\", \"text\": \"The daughter of filmmaker Dario Argento, she had roles in the films\\\" XXX\\\"( 2002),\\\" Land of the Dead\\\"( 2005) and\\\" Marie Antoinette\\\"( 2006).\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S2\", \"text\": \"She has won two David di Donatello awards for Best Actress for\\\" Let's Not Keep in Touch\\\"( 1994) and\\\" Traveling Companion\\\"( 1996).\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S3\", \"text\": \"After the Weinstein scandal in 2017, she became a leader of the\\\"# MeToo\\\" women's rights movement.\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S4\", \"text\": \"In August 2018,\\\" The New York Times\\\" detailed allegations that Argento sexually assaulted actor Jimmy Bennett in 2013 when he was 17 and she was 37; Argento denied the allegations.\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D4S0\", \"text\": \"Alex De Rakoff( born 13 November 1970) is a British writer, producer, and director.\", \"title\": \"Alex De Rakoff\"}, {\"source_id\": \"D5S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"text\": \"The Calcium Kid is a British mockumentary comedy film which was released in 2004.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S1\", \"text\": \"It stars Orlando Bloom as a milkman and amateur boxer.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S2\", \"text\": \"Billie Piper and Michael Peña are also featured.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S3\", \"text\": \"It is directed by Alex De Rakoff and produced by Working Title Films.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S4\", \"text\": \"The milkman- turned- prizefighter concept had been previously used in both Harold Lloyd's\\\" The Milky Way\\\" and it s remake, Danny Kaye ´s vehicle,\\\" The Kid from Brooklyn\\\".\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D8S0\", \"text\": \"Let's Not Keep in Touch is a 1994 Italian comedy film written, directed and starred by Carlo Verdone.\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D8S1\", \"text\": \"For this film Asia Argento was awarded with a David di Donatello for Best Actress.\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D9S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1972\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Carlo Verdone\"}], \"note\": \"D2S0 states Carlo Verdone was born 17 November 1972.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"The Calcium Kid\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"13 November 1970\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Alex De Rakoff\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"Alex De Rakoff\", \"relation\": \"directed by\", \"source_ids\": [\"D7S3\"], \"status\": \"asserted\", \"subject\": \"The Calcium Kid\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Carlo Verdone\", \"relation\": \"written, directed and starred by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Let's Not Keep in Touch\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1972\", \"relation\": \"date of birth (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Carlo Verdone\"}, {\"depends_on\": [\"DC1\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Carlo Verdone\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Alex De Rakoff\"}], \"note\": \"Verdone's 1972 birth year rests on peer claim R1; source D2S0 was not supplied. Other dates from D4S0 and D8S0.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who is older, The Calcium Kid or Let'S Not Keep In Touch?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"title\": \"T Kid\"}, {\"source_id\": \"D2S0\", \"title\": \"Carlo Verdone\"}, {\"source_id\": \"D3S0\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S1\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S2\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S3\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S4\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D4S0\", \"title\": \"Alex De Rakoff\"}, {\"source_id\": \"D5S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S1\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S2\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S3\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S4\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D8S0\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D8S1\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D9S0\", \"title\": \"Scotty Fox\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"The Calcium Kid\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"13 November 1970\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Alex De Rakoff\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Alex De Rakoff\", \"relation\": \"directed by\", \"source_ids\": [\"D7S3\"], \"status\": \"asserted\", \"subject\": \"The Calcium Kid\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Carlo Verdone\", \"relation\": \"written, directed and starred by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Let's Not Keep in Touch\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1972\", \"relation\": \"date of birth (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Carlo Verdone\"}, {\"depends_on\": [\"V1\", \"V4\"], \"id\": \"V5\", \"object\": \"Carlo Verdone\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Alex De Rakoff\"}], \"note\": \"Verdone's 1972 birth year rests only on peer R1; D2S0 is absent. Request it to verify.\", \"request_source_ids\": [\"D2S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Calcium Kid\", \"Let's Not Keep in Touch\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"Julius Cavero, T- KID( or Terrible T- KID 170) is a well- known graffiti artist from the Bronx, New York.\", \"title\": \"T Kid\"}, {\"source_id\": \"D3S0\", \"text\": \"Asia Argento( born Aria Maria Vittoria Rossa Argento, 20 September 1975) is an Italian actress and director.\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S1\", \"text\": \"The daughter of filmmaker Dario Argento, she had roles in the films\\\" XXX\\\"( 2002),\\\" Land of the Dead\\\"( 2005) and\\\" Marie Antoinette\\\"( 2006).\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S2\", \"text\": \"She has won two David di Donatello awards for Best Actress for\\\" Let's Not Keep in Touch\\\"( 1994) and\\\" Traveling Companion\\\"( 1996).\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S3\", \"text\": \"After the Weinstein scandal in 2017, she became a leader of the\\\"# MeToo\\\" women's rights movement.\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S4\", \"text\": \"In August 2018,\\\" The New York Times\\\" detailed allegations that Argento sexually assaulted actor Jimmy Bennett in 2013 when he was 17 and she was 37; Argento denied the allegations.\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D4S0\", \"text\": \"Alex De Rakoff( born 13 November 1970) is a British writer, producer, and director.\", \"title\": \"Alex De Rakoff\"}, {\"source_id\": \"D5S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"text\": \"The Calcium Kid is a British mockumentary comedy film which was released in 2004.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S1\", \"text\": \"It stars Orlando Bloom as a milkman and amateur boxer.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S2\", \"text\": \"Billie Piper and Michael Peña are also featured.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S3\", \"text\": \"It is directed by Alex De Rakoff and produced by Working Title Films.\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S4\", \"text\": \"The milkman- turned- prizefighter concept had been previously used in both Harold Lloyd's\\\" The Milky Way\\\" and it s remake, Danny Kaye ´s vehicle,\\\" The Kid from Brooklyn\\\".\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D8S0\", \"text\": \"Let's Not Keep in Touch is a 1994 Italian comedy film written, directed and starred by Carlo Verdone.\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D8S1\", \"text\": \"For this film Asia Argento was awarded with a David di Donatello for Best Actress.\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D9S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D2S0\", \"text\": \"Carlo Gregorio Verdone( born 17 November 1950) is an Italian actor, screenwriter and film director.\", \"title\": \"Carlo Verdone\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"The Calcium Kid\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"13 November 1970\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Alex De Rakoff\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"Alex De Rakoff\", \"relation\": \"directed by\", \"source_ids\": [\"D7S3\"], \"status\": \"asserted\", \"subject\": \"The Calcium Kid\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Carlo Verdone\", \"relation\": \"written, directed and starred by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Let's Not Keep in Touch\"}, {\"depends_on\": [\"R1\"], \"id\": \"U4\", \"object\": \"1972\", \"relation\": \"date of birth (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Carlo Verdone\"}, {\"depends_on\": [\"U1\", \"U4\"], \"id\": \"U5\", \"object\": \"Carlo Verdone\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Alex De Rakoff\"}], \"note\": \"Verdone's 1972 birth year rests only on peer R1; D2S0 is absent and cannot be requested on the final turn.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who is older, The Calcium Kid or Let'S Not Keep In Touch?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"title\": \"T Kid\"}, {\"source_id\": \"D2S0\", \"title\": \"Carlo Verdone\"}, {\"source_id\": \"D3S0\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S1\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S2\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S3\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D3S4\", \"title\": \"Asia Argento\"}, {\"source_id\": \"D4S0\", \"title\": \"Alex De Rakoff\"}, {\"source_id\": \"D5S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S1\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S2\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S3\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D7S4\", \"title\": \"The Calcium Kid\"}, {\"source_id\": \"D8S0\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D8S1\", \"title\": \"Let's Not Keep in Touch\"}, {\"source_id\": \"D9S0\", \"title\": \"Scotty Fox\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

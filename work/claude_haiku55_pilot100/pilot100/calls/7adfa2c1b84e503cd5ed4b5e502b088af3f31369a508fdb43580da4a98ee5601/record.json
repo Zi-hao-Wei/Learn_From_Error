@@ -1,0 +1,139 @@
+{
+  "key": "7adfa2c1b84e503cd5ed4b5e502b088af3f31369a508fdb43580da4a98ee5601",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "A Groom from the Other World",
+        "relation": "director",
+        "object": "Leonid Gaidai",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Leonid Gaidai",
+        "relation": "death date",
+        "object": "19 November 1993",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Aniyara",
+        "relation": "director",
+        "object": "Bharathan",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Bharathan",
+        "relation": "year of death",
+        "object": "1998",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Leonid Gaidai",
+        "relation": "died before",
+        "object": "Bharathan",
+        "source_ids": [],
+        "depends_on": [
+          "U2",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "A Groom from the Other World",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [],
+    "note": "Gaidai died 1993 (D3S0); Bharathan's 1998 death year is peer-supplied via R1, uncontradicted by my documents.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13373,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1401,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9528,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1401,
+      "output_tokens_details": {
+        "thinking_tokens": 789
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9528,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1401,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 9528,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9528
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00264473
+  },
+  "elapsed_seconds": 6.451251983642578,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "446b7a64-7f44-4d6b-ad96-eb32b704e722",
+  "model": "claude-haiku-5-5"
+}

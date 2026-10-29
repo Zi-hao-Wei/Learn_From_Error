@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Condannato a nozze\", \"All My Lenins\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D1S0\", \"text\": \"Hartley W Lobban (9 May 1926 – 15 October 2004) was a Jamaican-born first-class cricketer who played 17 matches for Worcestershire in the early 1950s.\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D2S0\", \"text\": \"John William Joseph McMahon( 28 December 1917 – 8 May 2001) was an Australian- born first- class cricketer who played for Surrey and Somerset in England from 1947 to 1957.\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D3S0\", \"text\": \"Hardi Volmer( born 8 November 1957 in Pärnu) is an Estonian film director, puppet theatre set decorator and musician.\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D3S1\", \"text\": \"Volmer is the singer in the Estonian punk rock band Singer Vinger.\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D5S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D6S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D7S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D8S0\", \"text\": \"All My Lenins, is a historical 1997 comedy film by Hardi Volmer.\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D8S1\", \"text\": \"The topics are Russian Bolsheviks' coup d'etat plans, World War I and Russian Revolution( 1917).\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D9S0\", \"text\": \"Condannato a nozze( also known as\\\" Diary of a Man Condemned to Marriage\\\") is a 1993 Italian comedy film directed by Giuseppe Piccioni.\", \"title\": \"Condannato a nozze\"}, {\"source_id\": \"D9S1\", \"text\": \"It entered the Panorama section at the 50th Venice International Film Festival.\", \"title\": \"Condannato a nozze\"}, {\"source_id\": \"D4S0\", \"text\": \"Giuseppe Piccioni( born 2 July 1953) is an Italian film director and screenwriter.\", \"title\": \"Giuseppe Piccioni\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1959\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Giuseppe Piccioni\"}], \"note\": \"D4S0 states Giuseppe Piccioni was born 2 July 1959. Film comparison not attempted, per task.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born first, Condannato A Nozze or All My Lenins?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D1S0\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D2S0\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D3S0\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D3S1\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D4S0\", \"title\": \"Giuseppe Piccioni\"}, {\"source_id\": \"D4S1\", \"title\": \"Giuseppe Piccioni\"}, {\"source_id\": \"D4S2\", \"title\": \"Giuseppe Piccioni\"}, {\"source_id\": \"D5S0\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D6S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D7S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D8S0\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D8S1\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D9S0\", \"title\": \"Condannato a nozze\"}, {\"source_id\": \"D9S1\", \"title\": \"Condannato a nozze\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Condannato a nozze\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"2 July 1953\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Giuseppe Piccioni\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"8 November 1957\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Hardi Volmer\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Giuseppe Piccioni\", \"relation\": \"directed by\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Condannato a nozze\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"Hardi Volmer\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"All My Lenins\"}, {\"depends_on\": [\"D1\", \"D2\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"All My Lenins director\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Condannato a nozze director\"}], \"note\": \"Source D4S0 gives Piccioni's birth year as 1953, not 1959 as Reader stated. Volmer was born 1957.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Condannato a nozze\", \"All My Lenins\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D1S0\", \"text\": \"Hartley W Lobban (9 May 1926 – 15 October 2004) was a Jamaican-born first-class cricketer who played 17 matches for Worcestershire in the early 1950s.\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D2S0\", \"text\": \"John William Joseph McMahon( 28 December 1917 – 8 May 2001) was an Australian- born first- class cricketer who played for Surrey and Somerset in England from 1947 to 1957.\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D3S0\", \"text\": \"Hardi Volmer( born 8 November 1957 in Pärnu) is an Estonian film director, puppet theatre set decorator and musician.\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D3S1\", \"text\": \"Volmer is the singer in the Estonian punk rock band Singer Vinger.\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D5S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D6S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D7S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D8S0\", \"text\": \"All My Lenins, is a historical 1997 comedy film by Hardi Volmer.\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D8S1\", \"text\": \"The topics are Russian Bolsheviks' coup d'etat plans, World War I and Russian Revolution( 1917).\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D9S0\", \"text\": \"Condannato a nozze( also known as\\\" Diary of a Man Condemned to Marriage\\\") is a 1993 Italian comedy film directed by Giuseppe Piccioni.\", \"title\": \"Condannato a nozze\"}, {\"source_id\": \"D9S1\", \"text\": \"It entered the Panorama section at the 50th Venice International Film Festival.\", \"title\": \"Condannato a nozze\"}, {\"source_id\": \"D4S0\", \"text\": \"Giuseppe Piccioni( born 2 July 1953) is an Italian film director and screenwriter.\", \"title\": \"Giuseppe Piccioni\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"Condannato a nozze\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"2 July 1953\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Giuseppe Piccioni\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"8 November 1957\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Hardi Volmer\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Giuseppe Piccioni\", \"relation\": \"directed by\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Condannato a nozze\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Hardi Volmer\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"All My Lenins\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V5\", \"object\": \"Hardi Volmer\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Giuseppe Piccioni\"}], \"note\": \"D4S0 gives Piccioni's birth as 2 July 1953, not 1959 as peer R1 stated; Volmer born 1957, so Condannato a nozze director is older.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director born first, Condannato A Nozze or All My Lenins?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D1S0\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D2S0\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D3S0\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D3S1\", \"title\": \"Hardi Volmer\"}, {\"source_id\": \"D4S0\", \"title\": \"Giuseppe Piccioni\"}, {\"source_id\": \"D4S1\", \"title\": \"Giuseppe Piccioni\"}, {\"source_id\": \"D4S2\", \"title\": \"Giuseppe Piccioni\"}, {\"source_id\": \"D5S0\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D6S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D7S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D8S0\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D8S1\", \"title\": \"All My Lenins\"}, {\"source_id\": \"D9S0\", \"title\": \"Condannato a nozze\"}, {\"source_id\": \"D9S1\", \"title\": \"Condannato a nozze\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

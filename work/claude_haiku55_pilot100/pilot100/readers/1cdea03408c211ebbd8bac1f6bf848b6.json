@@ -1,0 +1,106 @@
+{
+  "input": {
+    "question": "Which film has the director who was born later, Spies Strike Silently or The Raindrop?",
+    "documents": [
+      {
+        "source_id": "D3S0",
+        "title": "Mario Caiano",
+        "text": "Mario Caiano (February 13, 1933 – September 20, 2015) was an Italian film director, screenwriter, producer and second unit director."
+      },
+      {
+        "source_id": "D3S1",
+        "title": "Mario Caiano",
+        "text": "Born in Rome, he has directed nearly 50 films between 1961 and 2001 and wrote some 27 films and TV scripts since 1954."
+      },
+      {
+        "source_id": "D3S2",
+        "title": "Mario Caiano",
+        "text": "He is primarily known for his work on Spaghetti Westerns, Peplums, Euro Crime and to a slightly lesser degree on horror films."
+      },
+      {
+        "source_id": "D3S3",
+        "title": "Mario Caiano",
+        "text": "Caiano directed (as Allen Grünewald) and wrote the script for \"Nightmare CastleAmanti d'oltretomba\", 1965), which stars Barbara Steele. \""
+      },
+      {
+        "source_id": "D3S4",
+        "title": "Mario Caiano",
+        "text": "Eye in the Labyrinth\" (1972) is a later film in the genre that he directed."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Spies Strike Silently",
+      "The Raindrop"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Mario Caiano. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1933",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D3S0"
+        ],
+        "status": "asserted",
+        "subject": "Mario Caiano"
+      }
+    ],
+    "note": "D3S0 gives Mario Caiano's birth date as February 13, 1933.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "ebb20ecf3b2230e1132d9df7ef2d11fb33132e1a196bf11a4ae1f8ab7728dc4a",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5762,
+        "cached_input_tokens": 3843,
+        "output_tokens": 274,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1917,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 274,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1917,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 274,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1917,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1917
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0005590300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

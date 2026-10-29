@@ -1,0 +1,128 @@
+{
+  "key": "8b3dade2081316b7b306fe7b3d8f900f0ca4170b012cba39b3fa010d4cb9856b",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "To Mary – with Love",
+        "relation": "directed by",
+        "object": "John Cromwell",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "John Cromwell",
+        "relation": "year of death",
+        "object": "1979",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Charles Barton (director of Five Little Peppers and How They Grew)",
+        "relation": "year of death",
+        "object": "1981",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "John Cromwell",
+        "relation": "died earlier than",
+        "object": "Charles Barton",
+        "source_ids": [],
+        "depends_on": [
+          "V2",
+          "V3"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "To Mary – with Love",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V4"
+    ],
+    "retract_ids": [],
+    "note": "Cromwell's 1979 death is source-backed. Barton's 1981 death rests on peer R1 (source D1S0 not supplied). Verify D1S0.",
+    "request_source_ids": [
+      "D1S0"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8838,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1433,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4993,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1433,
+      "output_tokens_details": {
+        "thinking_tokens": 877
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4993,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1433,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 4993,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4993
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0017537300000000002
+  },
+  "elapsed_seconds": 6.835907936096191,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "48e09a21-81ac-48f4-8528-47700758a9ee",
+  "model": "claude-haiku-5-5"
+}

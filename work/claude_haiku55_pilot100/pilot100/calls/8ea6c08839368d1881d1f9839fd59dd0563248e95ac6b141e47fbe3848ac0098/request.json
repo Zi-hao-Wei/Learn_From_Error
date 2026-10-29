@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"A Medal for Benny\", \"King of Chinatown\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Nick Grindé( January 12, 1893 – June 19, 1979) was an American film director and screenwriter.\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D0S1\", \"text\": \"He directed 57 films between 1928 and 1945.\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D1S0\", \"text\": \"Donaldina Cameron( July 26, 1869 – January 4, 1968) was a pioneer in the fight against slavery as a Presbyterian missionary in San Francisco's Chinatown, who helped more than 2,000 Chinese immigrant girls and women escape from forced prostitution and indentured servitude.\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D1S1\", \"text\": \"She was known as\\\" Fahn Quai,\\\" or the “ White Devil ” of Chinatown, as well as the\\\" Angry Angel of Chinatown.\\\"\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D3S0\", \"text\": \"A Medal for Benny is a 1945 American film directed by Irving Pichel.\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S1\", \"text\": \"The story was conceived by writer Jack Wagner, who enlisted his long- time friend John Steinbeck to help him put it into script form.\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S2\", \"text\": \"The film was released by Paramount Pictures.\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S3\", \"text\": \"The film is also known as\\\" Benny's Medal\\\".\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D4S0\", \"text\": \"King of Chinatown is a 1939 American crime film directed by Nick Grinde and written by Lillie Hayward and Irving Reis.\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S1\", \"text\": \"The film stars Anna May Wong, Akim Tamiroff, J. Carrol Naish, Sidney Toler, Philip Ahn, Anthony Quinn and Bernadene Hayes.\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S2\", \"text\": \"The film was released on March 17, 1939, by Paramount Pictures.\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D5S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"text\": \"Kakaalaneo was the Moi of Maui.\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D8S1\", \"text\": \"He was the titular chieftain or king of the island of Maui.\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D9S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D2S0\", \"text\": \"Irving Pichel( June 24, 1891 – July 13, 1954) was an American actor and film director, who won acclaim both as an actor and director in his Hollywood career.\", \"title\": \"Irving Pichel\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1895\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}], \"note\": \"Extracted birth year from D2S0 only; film comparison intentionally not solved.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"A Medal for Benny\", \"answer_claim_ids\": [\"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"June 24, 1891\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"January 12, 1893\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Nick Grinde\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Irving Pichel\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"A Medal for Benny\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"Nick Grinde\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"King of Chinatown\"}, {\"depends_on\": [\"DC1\", \"DC2\"], \"id\": \"DC5\", \"object\": \"Nick Grinde\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}], \"note\": \"Peer R1's 1895 birth year conflicts with D2S0 (1891); source prevails. Pichel is older than Grinde.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who is older, A Medal For Benny or King Of Chinatown?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D0S1\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D1S0\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D1S1\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D2S0\", \"title\": \"Irving Pichel\"}, {\"source_id\": \"D3S0\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S1\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S2\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S3\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D4S0\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S1\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S2\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D5S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D8S1\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D9S0\", \"title\": \"Scotty Fox\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"A Medal for Benny\", \"answer_claim_ids\": [\"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"June 24, 1891\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"January 12, 1893\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Nick Grinde\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Irving Pichel\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"A Medal for Benny\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Nick Grinde\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"King of Chinatown\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V5\", \"object\": \"Nick Grinde\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}], \"note\": \"Peer R1's 1895 birth year conflicts with D2S0 (June 24, 1891); retracted. Pichel is older than Grinde.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"A Medal for Benny\", \"King of Chinatown\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1891\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}, \"verified_source\": {\"source_id\": \"D2S0\", \"text\": \"Irving Pichel( June 24, 1891 – July 13, 1954) was an American actor and film director, who won acclaim both as an actor and director in his Hollywood career.\", \"title\": \"Irving Pichel\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Nick Grindé( January 12, 1893 – June 19, 1979) was an American film director and screenwriter.\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D0S1\", \"text\": \"He directed 57 films between 1928 and 1945.\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D1S0\", \"text\": \"Donaldina Cameron( July 26, 1869 – January 4, 1968) was a pioneer in the fight against slavery as a Presbyterian missionary in San Francisco's Chinatown, who helped more than 2,000 Chinese immigrant girls and women escape from forced prostitution and indentured servitude.\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D1S1\", \"text\": \"She was known as\\\" Fahn Quai,\\\" or the “ White Devil ” of Chinatown, as well as the\\\" Angry Angel of Chinatown.\\\"\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D3S0\", \"text\": \"A Medal for Benny is a 1945 American film directed by Irving Pichel.\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S1\", \"text\": \"The story was conceived by writer Jack Wagner, who enlisted his long- time friend John Steinbeck to help him put it into script form.\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S2\", \"text\": \"The film was released by Paramount Pictures.\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S3\", \"text\": \"The film is also known as\\\" Benny's Medal\\\".\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D4S0\", \"text\": \"King of Chinatown is a 1939 American crime film directed by Nick Grinde and written by Lillie Hayward and Irving Reis.\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S1\", \"text\": \"The film stars Anna May Wong, Akim Tamiroff, J. Carrol Naish, Sidney Toler, Philip Ahn, Anthony Quinn and Bernadene Hayes.\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S2\", \"text\": \"The film was released on March 17, 1939, by Paramount Pictures.\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D5S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"text\": \"Kakaalaneo was the Moi of Maui.\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D8S1\", \"text\": \"He was the titular chieftain or king of the island of Maui.\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D9S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D2S0\", \"text\": \"Irving Pichel( June 24, 1891 – July 13, 1954) was an American actor and film director, who won acclaim both as an actor and director in his Hollywood career.\", \"title\": \"Irving Pichel\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"A Medal for Benny\", \"answer_claim_ids\": [\"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"June 24, 1891\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"January 12, 1893\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Nick Grinde\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Irving Pichel\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"A Medal for Benny\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"Nick Grinde\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"King of Chinatown\"}, {\"depends_on\": [\"U1\", \"U2\"], \"id\": \"U5\", \"object\": \"Nick Grinde\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Irving Pichel\"}], \"note\": \"Peer R1's 1895 birth year conflicts with D2S0 (1891); retracted. Pichel (1891) is older than Grinde (1893).\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who is older, A Medal For Benny or King Of Chinatown?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D0S1\", \"title\": \"Nick Grinde\"}, {\"source_id\": \"D1S0\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D1S1\", \"title\": \"Donaldina Cameron\"}, {\"source_id\": \"D2S0\", \"title\": \"Irving Pichel\"}, {\"source_id\": \"D3S0\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S1\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S2\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D3S3\", \"title\": \"A Medal for Benny\"}, {\"source_id\": \"D4S0\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S1\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D4S2\", \"title\": \"King of Chinatown\"}, {\"source_id\": \"D5S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D7S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D8S1\", \"title\": \"Kakaalaneo\"}, {\"source_id\": \"D9S0\", \"title\": \"Scotty Fox\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

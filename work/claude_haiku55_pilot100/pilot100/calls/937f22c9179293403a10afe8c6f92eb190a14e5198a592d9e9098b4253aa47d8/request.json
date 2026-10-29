@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"A Groom from the Other World\", \"Aniyara\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Hovhannes Azoyan( born on September 28, 1982), is a famous Armenian actor and presenter.\", \"title\": \"Hovhannes Azoyan\"}, {\"source_id\": \"D0S1\", \"text\": \"He is known for his roles as Manouk on\\\" Tnpesa( Armenian TV series)\\\", Narek on\\\" Groom from the circus\\\" and Tigran on A Millionaire Wanted.\", \"title\": \"Hovhannes Azoyan\"}, {\"source_id\": \"D1S0\", \"text\": \"Thulasi is a 1987 Tamil romantic drama film directed by Ameerjan.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D1S1\", \"text\": \"The film features Murali and Seetha in lead roles.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D1S2\", \"text\": \"The film, produced by P. S. V. Hariharan, had musical score by Sampath Selvam and was released on 27 November 1987.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D1S3\", \"text\": \"The music director died before the release of the film.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D2S0\", \"text\": \"Aniyara is a 1978 Indian Malayalam film, directed by Bharathan and produced by M. O. Joseph.\", \"title\": \"Aniyara\"}, {\"source_id\": \"D2S1\", \"text\": \"The film stars Kaviyoor Ponnamma, Sankaradi, Bahadoor and M. G. Soman in the lead roles.\", \"title\": \"Aniyara\"}, {\"source_id\": \"D2S2\", \"text\": \"The film has musical score by G. Devarajan.\", \"title\": \"Aniyara\"}, {\"source_id\": \"D3S0\", \"text\": \"Leonid Iovich Gaidai( 30 January 1923, Svobodny, Amur Oblast – 19 November 1993, Moscow) was a Soviet and Russian comedy film director who enjoyed immense popularity and broad public recognition in the former Soviet Union.\", \"title\": \"Leonid Gaidai\"}, {\"source_id\": \"D3S1\", \"text\": \"His films broke theatre attendance records and are still some of the top- selling DVDs in Russia.\", \"title\": \"Leonid Gaidai\"}, {\"source_id\": \"D3S2\", \"text\": \"He has been described as\\\" the king of Soviet comedy\\\".\", \"title\": \"Leonid Gaidai\"}, {\"source_id\": \"D4S0\", \"text\": \"A Groom from the Other World or is a 1958 Soviet comedy film directed by Leonid Gaidai.\", \"title\": \"A Groom from the Other World\"}, {\"source_id\": \"D6S0\", \"text\": \"Mohsen Eslamzadeh is an Iranian documentary filmmaker.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S1\", \"text\": \"He is the director of\\\" Alone Among The Taliban\\\".\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S2\", \"text\": \"This film has won the best documentary award at the 44th Athens International Film and Video Festival in the United States.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S3\", \"text\": \"This film has won the best documentary award at the 12th Marbella International Film Festival in Spain.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S4\", \"text\": \"This film has won the Shahid Avini Award offers.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S0\", \"text\": \"Le masque de la Méduse is a 2009 fantasy horror film directed by Jean Rollin.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D7S1\", \"text\": \"The film is a modern-day telling of the Greek mythological tale of the Gorgon and was inspired by the 1964 classic Hammer Horror film of the same name and the 1981 cult classic\\\" Clash of the Titans\\\".\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D7S2\", \"text\": \"It was Rollin's final film, as the director died in 2010.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D8S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D8S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D9S0\", \"text\": \"Vacations in the Other World or Vacaciones en el otro mundo is a 1942 Argentine film directed by Mario Soffici.\", \"title\": \"Vacations in the Other World\"}, {\"source_id\": \"D9S1\", \"text\": \"The film, a seriocomedy, explores the gap between the high- pressure world of business and the ambience of domestic living.\", \"title\": \"Vacations in the Other World\"}, {\"source_id\": \"D5S0\", \"text\": \"Bharathan( 14 November 1946 – 30 July 1998) was an Indian film maker, artist, and art director.\", \"title\": \"Bharathan\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1991\", \"relation\": \"year of death\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Bharathan\"}], \"note\": \"D5S0 gives Bharathan's dates as 14 November 1946 – 30 July 1991, so the death year is 1991.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director died first, A Groom From The Other World or Aniyara?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Hovhannes Azoyan\"}, {\"source_id\": \"D0S1\", \"title\": \"Hovhannes Azoyan\"}, {\"source_id\": \"D1S0\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D1S1\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D1S2\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D1S3\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D2S0\", \"title\": \"Aniyara\"}, {\"source_id\": \"D2S1\", \"title\": \"Aniyara\"}, {\"source_id\": \"D2S2\", \"title\": \"Aniyara\"}, {\"source_id\": \"D3S0\", \"title\": \"Leonid Gaidai\"}, {\"source_id\": \"D3S1\", \"title\": \"Leonid Gaidai\"}, {\"source_id\": \"D3S2\", \"title\": \"Leonid Gaidai\"}, {\"source_id\": \"D4S0\", \"title\": \"A Groom from the Other World\"}, {\"source_id\": \"D5S0\", \"title\": \"Bharathan\"}, {\"source_id\": \"D5S1\", \"title\": \"Bharathan\"}, {\"source_id\": \"D5S2\", \"title\": \"Bharathan\"}, {\"source_id\": \"D5S3\", \"title\": \"Bharathan\"}, {\"source_id\": \"D5S4\", \"title\": \"Bharathan\"}, {\"source_id\": \"D5S5\", \"title\": \"Bharathan\"}, {\"source_id\": \"D6S0\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S1\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S2\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S3\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D6S4\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S0\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D7S1\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D7S2\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D8S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D8S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D9S0\", \"title\": \"Vacations in the Other World\"}, {\"source_id\": \"D9S1\", \"title\": \"Vacations in the Other World\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

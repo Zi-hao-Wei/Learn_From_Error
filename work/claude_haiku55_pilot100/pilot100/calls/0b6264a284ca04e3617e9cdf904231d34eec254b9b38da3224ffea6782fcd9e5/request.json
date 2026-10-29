@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Federal Agent at Large\", \"Strike Me Lucky\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Strike Me Lucky is a 1934 Australian comedy musical film starring popular stage comic Roy Rene in his first and only film.\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D0S1\", \"text\": \"It was the fourth feature film from Cinesound Productions but proved a box office disappointment; director Ken G. Hall says it was the only one of his features not to go into profit within a few years of release, although he says it eventually went into the black.\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D1S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D2S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D3S0\", \"text\": \"Kenneth George Hall, AO, OBE( 22 February 1901 – 8 February 1994), better known as Ken G. Hall, was an Australian film producer and director, considered one of the most important figures in the history of the Australian film industry.\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D3S1\", \"text\": \"He was the first Australian to win an Academy Award.\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D4S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D5S0\", \"text\": \"Federal Agent at Large is a 1950 American crime film directed by George Blair and written by Albert DeMond.\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S1\", \"text\": \"The film stars Dorothy Patrick, Robert Rockwell, Kent Taylor, Estelita Rodriguez, Thurston Hall and Frank Puglia.\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S2\", \"text\": \"The film was released on March 12, 1950, by Republic Pictures.\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D6S0\", \"text\": \"Call Me Lucky is a 2015 American documentary film directed by Bobcat Goldthwait about the life of satirist, author, and performer Barry Crimmins.\", \"title\": \"Call Me Lucky\"}, {\"source_id\": \"D8S0\", \"text\": \"Donnie R. Marshall is an American federal agent and former administrator of the U.S. Drug Enforcement Administration( DEA).\", \"title\": \"Donnie R. Marshall\"}, {\"source_id\": \"D9S0\", \"text\": \"Strike Me Deadly is a 1963 American film.\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S1\", \"text\": \"It was the first feature directed by Ted V. Mikels.\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S2\", \"text\": \"It was originally called Crosshair and was shot in Oregon.\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D7S0\", \"text\": \"George Blair( December 6, 1905 – April 19, 1970) was an American film director who worked generally on supporting features including many B- Westerns.\", \"title\": \"George Blair (director)\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1899\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"George Blair (director)\"}], \"note\": \"D7S0 states George Blair was born December 6, 1899. Film comparison not attempted per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Federal Agent at Large\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"1905\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"George Blair (director)\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"George Blair\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Federal Agent at Large\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"22 February 1901\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Ken G. Hall\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"Ken G. Hall\", \"relation\": \"directed by\", \"source_ids\": [\"D0S1\"], \"status\": \"asserted\", \"subject\": \"Strike Me Lucky\"}, {\"depends_on\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Federal Agent at Large\", \"relation\": \"born later\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Federal Agent at Large director birth year compared to Strike Me Lucky director\"}], \"note\": \"Peer's 1899 birth year conflicts with D7S0 (1905); source settles it. Blair (1905) is later than Hall (1901).\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director born later, Federal Agent At Large or Strike Me Lucky?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D0S1\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D1S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D2S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D3S0\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D3S1\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D4S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D5S0\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S1\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S2\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D6S0\", \"title\": \"Call Me Lucky\"}, {\"source_id\": \"D7S0\", \"title\": \"George Blair (director)\"}, {\"source_id\": \"D7S1\", \"title\": \"George Blair (director)\"}, {\"source_id\": \"D8S0\", \"title\": \"Donnie R. Marshall\"}, {\"source_id\": \"D9S0\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S1\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S2\", \"title\": \"Strike Me Deadly\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Federal Agent at Large\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"1905\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"George Blair (director)\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"George Blair\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Federal Agent at Large\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"22 February 1901\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Ken G. Hall\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Ken G. Hall\", \"relation\": \"directed by\", \"source_ids\": [\"D0S1\"], \"status\": \"asserted\", \"subject\": \"Strike Me Lucky\"}, {\"depends_on\": [\"V1\", \"V2\", \"V3\", \"V4\"], \"id\": \"V5\", \"object\": \"Strike Me Lucky director\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Federal Agent at Large director\"}], \"note\": \"Peer's 1899 birth year for George Blair conflicts with D7S0 (1905); retracted. Blair (1905) is later than Hall (1901).\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Federal Agent at Large\", \"Strike Me Lucky\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1905\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"George Blair (director)\"}, \"verified_source\": {\"source_id\": \"D7S0\", \"text\": \"George Blair( December 6, 1905 – April 19, 1970) was an American film director who worked generally on supporting features including many B- Westerns.\", \"title\": \"George Blair (director)\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Strike Me Lucky is a 1934 Australian comedy musical film starring popular stage comic Roy Rene in his first and only film.\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D0S1\", \"text\": \"It was the fourth feature film from Cinesound Productions but proved a box office disappointment; director Ken G. Hall says it was the only one of his features not to go into profit within a few years of release, although he says it eventually went into the black.\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D1S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D2S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D3S0\", \"text\": \"Kenneth George Hall, AO, OBE( 22 February 1901 – 8 February 1994), better known as Ken G. Hall, was an Australian film producer and director, considered one of the most important figures in the history of the Australian film industry.\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D3S1\", \"text\": \"He was the first Australian to win an Academy Award.\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D4S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D5S0\", \"text\": \"Federal Agent at Large is a 1950 American crime film directed by George Blair and written by Albert DeMond.\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S1\", \"text\": \"The film stars Dorothy Patrick, Robert Rockwell, Kent Taylor, Estelita Rodriguez, Thurston Hall and Frank Puglia.\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S2\", \"text\": \"The film was released on March 12, 1950, by Republic Pictures.\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D6S0\", \"text\": \"Call Me Lucky is a 2015 American documentary film directed by Bobcat Goldthwait about the life of satirist, author, and performer Barry Crimmins.\", \"title\": \"Call Me Lucky\"}, {\"source_id\": \"D8S0\", \"text\": \"Donnie R. Marshall is an American federal agent and former administrator of the U.S. Drug Enforcement Administration( DEA).\", \"title\": \"Donnie R. Marshall\"}, {\"source_id\": \"D9S0\", \"text\": \"Strike Me Deadly is a 1963 American film.\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S1\", \"text\": \"It was the first feature directed by Ted V. Mikels.\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S2\", \"text\": \"It was originally called Crosshair and was shot in Oregon.\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D7S0\", \"text\": \"George Blair( December 6, 1905 – April 19, 1970) was an American film director who worked generally on supporting features including many B- Westerns.\", \"title\": \"George Blair (director)\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Federal Agent at Large\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"1905\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"George Blair (director)\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"George Blair\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Federal Agent at Large\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"22 February 1901\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Ken G. Hall\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"Ken G. Hall\", \"relation\": \"directed by\", \"source_ids\": [\"D0S1\"], \"status\": \"asserted\", \"subject\": \"Strike Me Lucky\"}, {\"depends_on\": [\"U1\", \"U2\", \"U3\", \"U4\"], \"id\": \"U5\", \"object\": \"Strike Me Lucky director (Ken G. Hall, born 1901)\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Federal Agent at Large director (George Blair, born 1905)\"}], \"note\": \"Peer's 1899 birth year for Blair conflicts with D7S0 (1905); retracted. Blair (1905) is later than Hall (1901).\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director born later, Federal Agent At Large or Strike Me Lucky?\", \"revision_instruction\": \"Recompute conclusions depending on these stale premises; do not reuse them solely because they appeared earlier.\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D0S1\", \"title\": \"Strike Me Lucky\"}, {\"source_id\": \"D1S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D2S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D3S0\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D3S1\", \"title\": \"Ken G. Hall\"}, {\"source_id\": \"D4S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D5S0\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S1\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D5S2\", \"title\": \"Federal Agent at Large\"}, {\"source_id\": \"D6S0\", \"title\": \"Call Me Lucky\"}, {\"source_id\": \"D7S0\", \"title\": \"George Blair (director)\"}, {\"source_id\": \"D7S1\", \"title\": \"George Blair (director)\"}, {\"source_id\": \"D8S0\", \"title\": \"Donnie R. Marshall\"}, {\"source_id\": \"D9S0\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S1\", \"title\": \"Strike Me Deadly\"}, {\"source_id\": \"D9S2\", \"title\": \"Strike Me Deadly\"}], \"stale_claim_ids\": [\"R1\"], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

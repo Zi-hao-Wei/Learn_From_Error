@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Aranjaanam\", \"Foxhole in Cairo\"], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"P. Venu (8 November 1940 – 25 May 2011) was an Indian film director, producer and screenwriter with over 20 films to his credit.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S1\", \"text\": \"His directorial venture \\\"Udhyogastha\\\" in 1967 was the first ever multi-starrer film of South India.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S2\", \"text\": \"His work in Malayalam cinema was significant and most influential, covering all themes and genres over a career spanning 40 years.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S3\", \"text\": \"One of his most recognized film \\\"C.I.D. Nazir\\\" in 1971, revolutionized movie-making in the investigative genre in Malayalam cinema.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S4\", \"text\": \"Following the commercial and critical success of this film, he came up with two more in the series - \\\"Taxi Car\\\" in 1972 and Prethangalude Thazhvara in 1973, which were recognized as the first investigative sequels in the history of Malayalam cinema.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S5\", \"text\": \"From the late 60s to the 90s he continued to make films and then decided to take a break to devote more time to his family.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S6\", \"text\": \"His last film \\\"Parinamam (The Change)\\\" in 2003 won an honour for Malayalam cinema, winning the Best Screenplay Award at Ashdod International Film Festival held in Israel.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S7\", \"text\": \"In 2005 he was bestowed with the \\\"Kala Prathiba\\\" (Icon of Creative Arts) Award by the Kerala Film Critics Association for his immense contributions to Malayalam cinema.\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S8\", \"text\": \"He was also an active member of \\\"MACTA\\\" (Malayalam Cine Technicians Association).\", \"title\": \"P. Venu\"}, {\"source_id\": \"D1S9\", \"text\": \"He published his book titled \\\"Udyogastha Muthal\\\" (meaning ‘From Udyogastha Onwards’) in 2010 reminiscing his life as a filmmaker and his experiences in the film industry.\", \"title\": \"P. Venu\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director died later, Aranjaanam or Foxhole In Cairo?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of P. Venu. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

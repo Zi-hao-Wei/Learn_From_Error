@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"He Comes Up Smiling\", \"The Christine Jorgensen Story\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D1S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D3S0\", \"text\": \"Irving Rapper (16 January 1898 - 20 December 1999) was an English-born American film director.\", \"title\": \"Irving Rapper\"}, {\"source_id\": \"D4S0\", \"text\": \"The Christine Keeler Story is a 1963 film about the Profumo affair.\", \"title\": \"The Christine Keeler Story\"}, {\"source_id\": \"D4S1\", \"text\": \"The film was also known as The Keeler Affair.\", \"title\": \"The Christine Keeler Story\"}, {\"source_id\": \"D5S0\", \"text\": \"He Comes Up Smiling is a 1918 American comedy film produced by and starring Douglas Fairbanks and directed by Allan Dwan.\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D5S1\", \"text\": \"This film was based on a novel of the same title by Charles Sherman, which was adapted into a 1914 play of the same name by Byron Ongley and Emil Nyitray.\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D5S2\", \"text\": \"Fairbanks starred in the play with Patricia Collinge as the female lead.\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D5S3\", \"text\": \"This film\\\" survives incomplete\\\".\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D6S0\", \"text\": \"The Christine Jorgensen Story is a 1970 American drama film and a fictionalized biographical film about trans woman Christine Jorgensen.\", \"title\": \"The Christine Jorgensen Story\"}, {\"source_id\": \"D6S1\", \"text\": \"While the overall premise of the film is accurate, many of the details are fictionalized for the continuity of the film.\", \"title\": \"The Christine Jorgensen Story\"}, {\"source_id\": \"D6S2\", \"text\": \"It was directed by Irving Rapper and based on Christine Jorgensen's autobiography.\", \"title\": \"The Christine Jorgensen Story\"}, {\"source_id\": \"D7S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"text\": \"Trenton Lawson\\\" Trent\\\" Lehman( February 23, 1961 – January 18, 1982) was an American child actor best known for his role as Butch Everett on\\\" Nanny and the Professor\\\".\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S1\", \"text\": \"He also played a young Christine Jorgensen in\\\" The Christine Jorgensen Story\\\", and appeared in episodes of\\\" Gunsmoke\\\" and\\\" Emergency!\\\".\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S2\", \"text\": \"On January 18, 1982, Lehman died after he hanged himself on a chain link fence outside of Vena Avenue Elementary School in Pacoima, California.\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S3\", \"text\": \"He had attended the school before being withdrawn to become an actor.\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S4\", \"text\": \"Lehman's death, along with those of two other former child actors, Rusty Hamer and Tim Hovey, inspired Paul Petersen to found A Minor Consideration, an advocacy group for child stars.\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D2S0\", \"text\": \"Allan Dwan (3 April 1885 – 28 December 1981) was a pioneering Canadian-born American motion picture director, producer, and screenwriter.\", \"title\": \"Allan Dwan\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1885\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Allan Dwan\"}], \"note\": \"D2S0 states Allan Dwan was born 3 April 1885. Film comparison not solved, per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"The Christine Jorgensen Story\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"3 April 1885\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Allan Dwan\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Allan Dwan\", \"relation\": \"director\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"He Comes Up Smiling\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"16 January 1898\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Irving Rapper\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"Irving Rapper\", \"relation\": \"director\", \"source_ids\": [\"D6S2\"], \"status\": \"asserted\", \"subject\": \"The Christine Jorgensen Story\"}, {\"depends_on\": [\"D1\", \"D3\"], \"id\": \"D5\", \"object\": \"Yes, 1898 is after 1885\", \"relation\": \"born later than director of He Comes Up Smiling\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Irving Rapper\"}], \"note\": \"Dwan (b. 1885) directed He Comes Up Smiling; Rapper (b. 1898) directed The Christine Jorgensen Story. Peer R1 verified against D2S0.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born later, He Comes Up Smiling or The Christine Jorgensen Story?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D1S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D2S0\", \"title\": \"Allan Dwan\"}, {\"source_id\": \"D3S0\", \"title\": \"Irving Rapper\"}, {\"source_id\": \"D4S0\", \"title\": \"The Christine Keeler Story\"}, {\"source_id\": \"D4S1\", \"title\": \"The Christine Keeler Story\"}, {\"source_id\": \"D5S0\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D5S1\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D5S2\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D5S3\", \"title\": \"He Comes Up Smiling\"}, {\"source_id\": \"D6S0\", \"title\": \"The Christine Jorgensen Story\"}, {\"source_id\": \"D6S1\", \"title\": \"The Christine Jorgensen Story\"}, {\"source_id\": \"D6S2\", \"title\": \"The Christine Jorgensen Story\"}, {\"source_id\": \"D7S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S1\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S2\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S3\", \"title\": \"Trent Lehman\"}, {\"source_id\": \"D9S4\", \"title\": \"Trent Lehman\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

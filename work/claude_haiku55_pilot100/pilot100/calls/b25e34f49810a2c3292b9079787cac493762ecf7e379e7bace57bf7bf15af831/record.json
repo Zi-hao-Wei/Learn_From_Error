@@ -1,0 +1,137 @@
+{
+  "key": "b25e34f49810a2c3292b9079787cac493762ecf7e379e7bace57bf7bf15af831",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Gunther von Fritsch",
+        "relation": "date of death",
+        "object": "27 August 1988",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Gordon Douglas (director)",
+        "relation": "date of death",
+        "object": "29 September 1993",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Stolen Identity",
+        "relation": "directed by",
+        "object": "Gunther von Fritsch",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Them!",
+        "relation": "directed by",
+        "object": "Gordon Douglas",
+        "source_ids": [
+          "D5S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "Gordon Douglas (director)",
+        "relation": "died later than",
+        "object": "Gunther von Fritsch",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Them!",
+    "answer_claim_ids": [
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "retract_ids": [],
+    "note": "Source D3S0 gives Fritsch's death in 1988; D4S0 gives Douglas's in 1993. Peer claims DC1–DC4 match the sources.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 9126,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1223,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5281,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1223,
+      "output_tokens_details": {
+        "thinking_tokens": 625
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5281,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1223,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 5281,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5281
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0017063299999999998
+  },
+  "elapsed_seconds": 5.956240177154541,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "c22188c4-4185-4d2b-adca-84647ab9544f",
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Bhavesh Joshi Superhero\", \"Hellboy II: The Golden Army\"], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Guillermo del Toro Gómez( born October 9, 1964) is a Mexican filmmaker, author, actor, and former special effects makeup artist.\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S1\", \"text\": \"He is best known for the Academy Award- winning fantasy films\\\" Pan's Labyrinth\\\"( 2006) and\\\" The Shape of Water\\\"( 2017), winning the Oscars for Best Director and Best Picture for the latter.\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S2\", \"text\": \"Throughout his career, del Toro has shifted between personal, lower- budget Spanish language films, such as\\\" Cronos\\\"( 1993) and\\\" The Devil's Backbone\\\"( 2001), and Hollywood tentpoles, including\\\" Mimic\\\"( 1997),\\\" Blade II\\\"( 2002),\\\" Hellboy\\\"( 2004),( 2008), and\\\" Pacific Rim\\\"( 2013).\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S3\", \"text\": \"He also directed the gothic romance film\\\" Crimson Peak\\\"( 2015).\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S4\", \"text\": \"As a producer, he worked on the films\\\" The Orphanage\\\"( 2007),\\\" Do n't Be Afraid of the Dark\\\"( 2010),\\\" The Hobbit\\\" film series( 2012 – 14),\\\" Mama\\\"( 2013),\\\" The Book of Life\\\"( 2014),( 2018), and\\\" Scary Stories to Tell in the Dark\\\"( 2019).\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S5\", \"text\": \"With Chuck Hogan, he co-authored\\\" The Strain\\\" trilogy of novels( 2009 – 2011), later adapted into a comic- book series( 2011 – 15) and a live- action television series( 2014 – 17).\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S6\", \"text\": \"With DreamWorks Animation, he created the Netflix animated series( 2016 – 18) and( 2018 –19), the first two installments of the\\\" Tales of Arcadia\\\" trilogy, based on the 2015 novel he co-wrote with Daniel Kraus.\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S7\", \"text\": \"Working with DreamWorks, he also executive produced\\\" Puss in Boots\\\"( 2011),\\\" Rise of the Guardians\\\"( 2012), and\\\" Kung Fu Panda 3\\\"( 2016).\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S8\", \"text\": \"Del Toro's work has been characterized by a strong connection to fairy tales and horror, with an effort to infuse visual or poetic beauty in the grotesque.\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S9\", \"text\": \"He has had a lifelong fascination with monsters, which he considers symbols of great power.\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S10\", \"text\": \"He is also known for his use of insectile and religious imagery, the themes of Catholicism and celebrating imperfection, underworld and clockwork motifs, practical special effects, dominant amber lighting and his frequent collaborations with actors Ron Perlman and Doug Jones.\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S11\", \"text\": \"He is good friends with fellow Mexican filmmakers Alfonso Cuarón and Alejandro G. Iñárritu, and they are collectively known as\\\" The Three Amigos of Cinema\\\".\", \"title\": \"Guillermo del Toro\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who was born first, Bhavesh Joshi Superhero or Hellboy Ii: The Golden Army?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of birth of Guillermo del Toro. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

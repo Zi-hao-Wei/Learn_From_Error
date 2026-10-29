@@ -1,0 +1,140 @@
+{
+  "key": "0c5267c5a4b9820c908ea86e40b9205dbc4bcc2579feb13f6b8b27480560b588",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Flying Pat",
+        "relation": "director",
+        "object": "F. Richard Jones",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Pension Mimosas",
+        "relation": "director",
+        "object": "Jacques Feyder",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Jacques Feyder",
+        "relation": "date of death",
+        "object": "24 May 1948",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "F. Richard Jones",
+        "relation": "date of death (year)",
+        "object": "1930",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Flying Pat's director",
+        "relation": "died earlier than director of Pension Mimosas",
+        "object": "yes (1930 vs 1948)",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2",
+          "F3",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Flying Pat",
+    "answer_claim_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4"
+    ],
+    "retract_ids": [],
+    "note": "Feyder died 1948 (D5S0); Jones died 1930 per peer R1, source D7S0 unsupplied; answer Flying Pat.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12719,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1382,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8874,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1382,
+      "output_tokens_details": {
+        "thinking_tokens": 777
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8874,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1382,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 8874,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8874
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00250443
+  },
+  "elapsed_seconds": 6.6281561851501465,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "3aabe2ad-79d1-40fc-b4de-b9e070bb31a4",
+  "model": "claude-haiku-5-5"
+}

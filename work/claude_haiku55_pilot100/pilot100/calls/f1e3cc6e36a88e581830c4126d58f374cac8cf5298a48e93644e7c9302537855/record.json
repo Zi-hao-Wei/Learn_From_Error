@@ -1,0 +1,156 @@
+{
+  "key": "f1e3cc6e36a88e581830c4126d58f374cac8cf5298a48e93644e7c9302537855",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Lamont Johnson",
+        "relation": "date of birth",
+        "object": "September 30, 1922",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Fear on Trial",
+        "relation": "directed by",
+        "object": "Lamont Johnson",
+        "source_ids": [
+          "D0S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "I Enjoy the World with You",
+        "relation": "directed by",
+        "object": "Marie Poledňáková",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Marie Poledňáková",
+        "relation": "date of birth",
+        "object": "7 September 1941",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Marie Poledňáková",
+        "relation": "is younger than",
+        "object": "Lamont Johnson",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F4"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F6",
+        "subject": "I Enjoy the World with You",
+        "relation": "has the director who is younger",
+        "object": "Marie Poledňáková",
+        "source_ids": [],
+        "depends_on": [
+          "F3",
+          "F5"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "I Enjoy the World with You",
+    "answer_claim_ids": [
+      "F1",
+      "F3",
+      "F4",
+      "F5",
+      "F6"
+    ],
+    "retract_ids": [
+      "R1",
+      "V4",
+      "V5",
+      "U5"
+    ],
+    "note": "Authoritative D3S0 gives Johnson born 1922, so Poledňáková (1941) is younger. Prior 1943 claims retracted.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 10914,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1388,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 7069,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1388,
+      "output_tokens_details": {
+        "thinking_tokens": 692
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7069,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1388,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 7069,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7069
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00214643
+  },
+  "elapsed_seconds": 6.134217023849487,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "c16dfd79-7027-4397-92ac-d1954c1cc707",
+  "model": "claude-haiku-5-5"
+}

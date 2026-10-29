@@ -1,0 +1,127 @@
+{
+  "key": "6470d008c3719f7a415f117fd3974c8903349e6091c33d44f372f3a012b81c44",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Martin Frič",
+        "relation": "died in year",
+        "object": "1968",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Valentin the Good",
+        "relation": "directed by",
+        "object": "Martin Frič",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "A Daughter of Two Worlds",
+        "relation": "directed by",
+        "object": "James Young",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "James Young (director)",
+        "relation": "death year",
+        "object": "1948 (peer-reported, source text not supplied)",
+        "source_ids": [],
+        "depends_on": [],
+        "status": "disputed"
+      }
+    ],
+    "answer": "Valentin the Good",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V3"
+    ],
+    "retract_ids": [
+      "D4"
+    ],
+    "note": "Draft's D4 cites no source; its 1948 date is unverified. Frič's 1968 death is source-backed. Verify D1S0.",
+    "request_source_ids": [
+      "D1S0"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8226,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1335,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4381,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1335,
+      "output_tokens_details": {
+        "thinking_tokens": 795
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4381,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1335,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 4381,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4381
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0015823300000000003
+  },
+  "elapsed_seconds": 6.946649789810181,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "f925ff81-8e82-4ad5-a92b-5e654207bfa9",
+  "model": "claude-haiku-5-5"
+}

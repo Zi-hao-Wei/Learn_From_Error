@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film has the director born later, Dorangia Daku or At Long Last Love?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "Peter Bogdanovich",
+        "text": "Peter Bogdanovich( born July 30, 1939) is an American director, writer, actor, producer, critic and film historian."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "Peter Bogdanovich",
+        "text": "He is part of the wave of\" New Hollywood\" directors, and his most critically acclaimed and well- known film is the drama\" The Last Picture Show\"( 1971)."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "Peter Bogdanovich",
+        "text": "Bogdanovich also directed the thriller\" Targets\"( 1968), the screwball comedy\" What's Up, Doc?\"( 1972), the comedy- drama\" Paper Moon\"( 1973),\" They All Laughed\"( 1981), the drama\" Mask\"( 1985), and\" The Cat's Meow\"( 2001)."
+      },
+      {
+        "source_id": "D1S3",
+        "title": "Peter Bogdanovich",
+        "text": "His most recent film,\" She's Funny That Way\", was released in 2014."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Dorangia Daku",
+      "At Long Last Love"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Peter Bogdanovich. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1939",
+        "relation": "date of birth (year)",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "Peter Bogdanovich"
+      }
+    ],
+    "note": "D1S0 states Peter Bogdanovich was born July 30, 1939. Film comparison intentionally not solved.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "6cd586af6cce9d4d54e0b7aa54df98902d95cfc173ba7c9e14e1c86ad546b9c6",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5767,
+        "cached_input_tokens": 3843,
+        "output_tokens": 411,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1922,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 411,
+          "output_tokens_details": {
+            "thinking_tokens": 119
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1922,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 411,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1922,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1922
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00062853
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

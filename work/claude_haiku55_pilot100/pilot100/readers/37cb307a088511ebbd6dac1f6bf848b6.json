@@ -1,0 +1,111 @@
+{
+  "input": {
+    "question": "Which film has the director who is older, Somewhere I'Ll Find You or A Dream Of Happiness?",
+    "documents": [
+      {
+        "source_id": "D0S0",
+        "title": "Paul L. Stein",
+        "text": "Paul Ludwig Stein( 4 February 1892 – 2 May 1951) was an Austrian- born film director with 67 films to his credit."
+      },
+      {
+        "source_id": "D0S1",
+        "title": "Paul L. Stein",
+        "text": "Stein began his career in Berlin in 1918 and worked exclusively in the German silent film industry until 1926, when he first went to Hollywood, and spent the next five years commuting between Germany and the U.S., where he worked with stars such as Jeanette MacDonald, Lillian Gish and Constance Bennett."
+      },
+      {
+        "source_id": "D0S2",
+        "title": "Paul L. Stein",
+        "text": "In 1931, Stein relocated to England after gaining a contract with British International Pictures, where he was assigned a number of big- name prestige productions, including some of the popular operetta films of the mid-1930s."
+      },
+      {
+        "source_id": "D0S3",
+        "title": "Paul L. Stein",
+        "text": "These included\" Blossom Time\" and\" Heart's Desire\" starring his boyhood friend Richard Tauber, who also made cameo appearances in two of his post-war films\" Waltz Time\" and\" Lisbon Story\"."
+      },
+      {
+        "source_id": "D0S4",
+        "title": "Paul L. Stein",
+        "text": "For most his career, Stein's credits tended to be films primarily aimed at female audiences, although later he also directed crime and spy thrillers."
+      },
+      {
+        "source_id": "D0S5",
+        "title": "Paul L. Stein",
+        "text": "Stein remained in England for the rest of his life and career, becoming a British citizen in 1938."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Somewhere I'll Find You",
+      "A Dream of Happiness"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Paul L. Stein. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1892",
+        "relation": "year of birth",
+        "source_ids": [
+          "D0S0"
+        ],
+        "status": "asserted",
+        "subject": "Paul L. Stein"
+      }
+    ],
+    "note": "D0S0 gives Paul Ludwig Stein's birth date as 4 February 1892. Film comparison not attempted per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "1433d284b0d13b79f83e799d02457afb88892efbade56b001378b0f7361c9b43",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5966,
+        "cached_input_tokens": 3843,
+        "output_tokens": 449,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2121,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 449,
+          "output_tokens_details": {
+            "thinking_tokens": 159
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2121,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 449,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 2121,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2121
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0006873300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

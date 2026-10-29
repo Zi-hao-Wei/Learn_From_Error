@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"His Wife's Friend\", \"The Empty Saddle\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"The Empty Saddle is a 1925 American silent western film directed by Harry S. Webb and starring Pete Morrison, Betty Goodwin and Bud Osborne.\", \"title\": \"The Empty Saddle\"}, {\"source_id\": \"D2S0\", \"text\": \"Hartley W Lobban (9 May 1926 – 15 October 2004) was a Jamaican-born first-class cricketer who played 17 matches for Worcestershire in the early 1950s.\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D3S0\", \"text\": \"Deepak Sareen is a Bollywood film director and assistant director.\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D3S1\", \"text\": \"His first film as director was\\\" Ranbhoomi\\\" and last film as director was\\\" Albela\\\".\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D4S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D5S0\", \"text\": \"John William Joseph McMahon( 28 December 1917 – 8 May 2001) was an Australian- born first- class cricketer who played for Surrey and Somerset in England from 1947 to 1957.\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D6S0\", \"text\": \"The art director was Tomoo Shimogawara.\", \"title\": \"Ringo-en no shōjo\"}, {\"source_id\": \"D7S0\", \"text\": \"His Wife's Friend is a lost 1919 American silent mystery film directed by Joe De Grasse and written by John Burland Harris- Burland and R. Cecil Smith.\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S1\", \"text\": \"The film stars Dorothy Dalton, Warren Cook, Henry Mortimer, Richard Neill, S. Barrett, and William A. Williams.\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S2\", \"text\": \"The film was released on December 21, 1919, by Paramount Pictures.\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D8S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D9S0\", \"text\": \"Joseph Louis De Grasse( May 4, 1873 – May 25, 1940) was a Canadian film director.\", \"title\": \"Joseph De Grasse\"}, {\"source_id\": \"D9S1\", \"text\": \"Born in Bathurst, New Brunswick, he was the elder brother of actor Sam De Grasse.\", \"title\": \"Joseph De Grasse\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1871\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Harry S. Webb\"}], \"note\": \"D0S0 gives Harry S. Webb's birth date as October 15, 1871; the year is 1871.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"The Empty Saddle\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Joe De Grasse\", \"relation\": \"director\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"His Wife's Friend\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"May 4, 1873\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Joe De Grasse\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Harry S. Webb\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"The Empty Saddle\"}, {\"depends_on\": [\"R1\"], \"id\": \"D4\", \"object\": \"1871\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Harry S. Webb\"}, {\"depends_on\": [\"D2\", \"D4\"], \"id\": \"D5\", \"object\": \"yes, 1871 precedes 1873\", \"relation\": \"was born before the director of His Wife's Friend\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"The Empty Saddle's director\"}], \"note\": \"Answer relies on peer premise R1 (Webb born 1871), absent from my sources; requested D0S0 to verify.\", \"request_source_ids\": [\"D0S0\"], \"retract_ids\": []}], \"question\": \"Which film whose director was born first, His Wife'S Friend or The Empty Saddle?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S1\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S2\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S3\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S4\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S5\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S6\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S7\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S8\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S9\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D1S0\", \"title\": \"The Empty Saddle\"}, {\"source_id\": \"D2S0\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D3S0\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D3S1\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D4S0\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D5S0\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D6S0\", \"title\": \"Ringo-en no shōjo\"}, {\"source_id\": \"D7S0\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S1\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S2\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D8S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D9S0\", \"title\": \"Joseph De Grasse\"}, {\"source_id\": \"D9S1\", \"title\": \"Joseph De Grasse\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Joe De Grasse\", \"relation\": \"director\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"His Wife's Friend\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"May 4, 1873\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Joe De Grasse\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Harry S. Webb\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"The Empty Saddle\"}], \"note\": \"My sources lack Harry S. Webb's birth year. Peer R1 (1871) and D4/D5 are unverified; I request D0S0 to settle it.\", \"request_source_ids\": [\"D0S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"His Wife's Friend\", \"The Empty Saddle\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"The Empty Saddle is a 1925 American silent western film directed by Harry S. Webb and starring Pete Morrison, Betty Goodwin and Bud Osborne.\", \"title\": \"The Empty Saddle\"}, {\"source_id\": \"D2S0\", \"text\": \"Hartley W Lobban (9 May 1926 – 15 October 2004) was a Jamaican-born first-class cricketer who played 17 matches for Worcestershire in the early 1950s.\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D3S0\", \"text\": \"Deepak Sareen is a Bollywood film director and assistant director.\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D3S1\", \"text\": \"His first film as director was\\\" Ranbhoomi\\\" and last film as director was\\\" Albela\\\".\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D4S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D5S0\", \"text\": \"John William Joseph McMahon( 28 December 1917 – 8 May 2001) was an Australian- born first- class cricketer who played for Surrey and Somerset in England from 1947 to 1957.\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D6S0\", \"text\": \"The art director was Tomoo Shimogawara.\", \"title\": \"Ringo-en no shōjo\"}, {\"source_id\": \"D7S0\", \"text\": \"His Wife's Friend is a lost 1919 American silent mystery film directed by Joe De Grasse and written by John Burland Harris- Burland and R. Cecil Smith.\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S1\", \"text\": \"The film stars Dorothy Dalton, Warren Cook, Henry Mortimer, Richard Neill, S. Barrett, and William A. Williams.\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S2\", \"text\": \"The film was released on December 21, 1919, by Paramount Pictures.\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D8S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D9S0\", \"text\": \"Joseph Louis De Grasse( May 4, 1873 – May 25, 1940) was a Canadian film director.\", \"title\": \"Joseph De Grasse\"}, {\"source_id\": \"D9S1\", \"text\": \"Born in Bathurst, New Brunswick, he was the elder brother of actor Sam De Grasse.\", \"title\": \"Joseph De Grasse\"}, {\"source_id\": \"D0S0\", \"text\": \"Harry S. Webb( October 15, 1892 – July 4, 1959) was an American film producer, director and screenwriter.\", \"title\": \"Harry S. Webb\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"His Wife's Friend\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"Joe De Grasse\", \"relation\": \"director\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"His Wife's Friend\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"May 4, 1873\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Joe De Grasse\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Harry S. Webb\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"The Empty Saddle\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"October 15, 1892\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Harry S. Webb\"}, {\"depends_on\": [\"U2\", \"U4\"], \"id\": \"U5\", \"object\": \"yes, 1873 precedes 1892\", \"relation\": \"was born before director of The Empty Saddle, Harry S. Webb\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Joe De Grasse\"}], \"note\": \"Authoritative D0S0 gives Webb's birth as 1892, contradicting peer R1 (1871). Revised answer follows from De Grasse's 1873 birth.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\", \"D4\", \"D5\"]}], \"question\": \"Which film whose director was born first, His Wife'S Friend or The Empty Saddle?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S1\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S2\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S3\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S4\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S5\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S6\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S7\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S8\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D0S9\", \"title\": \"Harry S. Webb\"}, {\"source_id\": \"D1S0\", \"title\": \"The Empty Saddle\"}, {\"source_id\": \"D2S0\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D3S0\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D3S1\", \"title\": \"Deepak Sareen\"}, {\"source_id\": \"D4S0\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D5S0\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D6S0\", \"title\": \"Ringo-en no shōjo\"}, {\"source_id\": \"D7S0\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S1\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D7S2\", \"title\": \"His Wife's Friend\"}, {\"source_id\": \"D8S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D9S0\", \"title\": \"Joseph De Grasse\"}, {\"source_id\": \"D9S1\", \"title\": \"Joseph De Grasse\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,154 @@
+{
+  "key": "777106e8b0abf75e175808375f12febdb5bcc6ff3f81e206c4c4f65b2cddc195",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Ted Post",
+        "relation": "death year",
+        "object": "2013",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Whiffs",
+        "relation": "director",
+        "object": "Ted Post",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Deven Verma",
+        "relation": "death date",
+        "object": "2 December 2014",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Bada Kabutar",
+        "relation": "director",
+        "object": "Deven Verma",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Ted Post",
+        "relation": "died earlier than",
+        "object": "Deven Verma",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U3"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U6",
+        "subject": "Peer claim R1 (Ted Post death year 2016)",
+        "relation": "conflicts with",
+        "object": "D8S0 (2013)",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [
+          "U1"
+        ],
+        "status": "disputed"
+      }
+    ],
+    "answer": "Whiffs",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Ted Post (d. 2013) died before Deven Verma (d. 2014). Peer R1's 2016 date is rejected per D8S0.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12588,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1297,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8743,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1297,
+      "output_tokens_details": {
+        "thinking_tokens": 640
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8743,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1297,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 8743,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8743
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0024357300000000005
+  },
+  "elapsed_seconds": 6.284600019454956,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "d4f53bf4-2814-4f77-831b-2496c48a582b",
+  "model": "claude-haiku-5-5"
+}

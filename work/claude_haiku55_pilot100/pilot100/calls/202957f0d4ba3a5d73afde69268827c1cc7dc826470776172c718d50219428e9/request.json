@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Bhavesh Joshi Superhero\", \"Hellboy II: The Golden Army\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Hartley W Lobban (9 May 1926 – 15 October 2004) was a Jamaican-born first-class cricketer who played 17 matches for Worcestershire in the early 1950s.\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D2S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D3S0\", \"text\": \"Vikramaditya Motwane( born 6 December 1976) is an Indian film director, producer and screenwriter for films like\\\" Dev.D\\\"( 2009) and\\\" Dhan Dhana Dhan Goal\\\"( 2007).\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S1\", \"text\": \"His directorial debut\\\" Udaan\\\"( 2010) was selected to compete in the' Un Certain Regard ’ category at the 2010 Cannes Film Festival and also won seven Filmfare awards.\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S2\", \"text\": \"His second film was\\\" Lootera\\\", a big- budget Bollywood period romance, released on 5 July 2013.\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S3\", \"text\": \"His third film was\\\" Trapped\\\", a survival drama starring Rajkummar Rao, released theatrically on 17 March 2017.\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S4\", \"text\": \"His fourth film was Bhavesh Joshi, released theatrically on 1 June 2018.\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S5\", \"text\": \"Motwane is the creator of Netflix's first Indian series Sacred Games.\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D4S0\", \"text\": \"Justin Pierre is a British actor working in theatre, film and television.\", \"title\": \"Justin Pierre (actor)\"}, {\"source_id\": \"D4S1\", \"text\": \"His numerous roles have included Prince Ivar in Saban's \\\"The Mystic Knights of Tir Na Nog\\\", Mike in World Productions series Attachments (BBC), Dave Summers in the series Burnside (ITV) and Guillermo del Toro's Hellboy II: The Golden Army.\", \"title\": \"Justin Pierre (actor)\"}, {\"source_id\": \"D5S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D6S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D7S0\", \"text\": \"Hellboy II: The Golden Army is a 2008 American superhero film based on the fictional character Hellboy created by Mike Mignola.\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S1\", \"text\": \"The film was written and directed by Guillermo del Toro and is a sequel to the 2004 film\\\" Hellboy\\\", which del Toro also directed.\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S2\", \"text\": \"Ron Perlman reprises his starring role as the eponymous character.\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S3\", \"text\": \"\\\" Hellboy II: The Golden Army\\\" was released by Universal Pictures.\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S4\", \"text\": \"The film grossed over$ 160 million, against a budget of$ 85 million.\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S5\", \"text\": \"It received positive reviews from critics, which praised the fantasy atmosphere in the film, as well as Perlman and the other cast's acting performances.\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S6\", \"text\": \"The film received an Oscar nomination for Best Makeup.\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D8S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D9S0\", \"text\": \"Bhavesh Joshi Superhero is a 2018 Indian Hindi- language vigilante action film directed by Vikramaditya Motwane under Phantom Films banner and co-written by Motwane along with Anurag Kashyap and Abhay Koranne.\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S1\", \"text\": \"It stars Harshvardhan Kapoor in the lead role along with Priyanshu Painyuli, Ashish Verma and Nishikant Kamat in the supporting roles.\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S2\", \"text\": \"The film revolves around a successful vigilante group that fades away with time but resurfaces when one of its members discovers the theft of water by a local politician and his henchmen.\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S3\", \"text\": \"\\\" Bhavesh Joshi Superhero\\\" released theatrically on 1 June 2018.\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S4\", \"text\": \"Later on, it was also screened at Neuchatel Film Festival.\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S5\", \"text\": \"Despite receiving moderately positive reviews, the film was a commercial failure grossing only 1.5 Cr on a 21 Cr budget.\", \"title\": \"Bhavesh Joshi Superhero\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1964\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Guillermo del Toro\"}], \"note\": \"D1S0 states Guillermo del Toro was born October 9, 1964. The film comparison was not solved, per the task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Hellboy II: The Golden Army\", \"answer_claim_ids\": [\"D101\", \"D102\", \"D103\", \"D104\", \"D105\"], \"claims\": [{\"depends_on\": [], \"id\": \"D101\", \"object\": \"6 December 1976\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Vikramaditya Motwane\"}, {\"depends_on\": [], \"id\": \"D102\", \"object\": \"Vikramaditya Motwane\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Bhavesh Joshi Superhero\"}, {\"depends_on\": [], \"id\": \"D103\", \"object\": \"Guillermo del Toro\", \"relation\": \"director\", \"source_ids\": [\"D7S1\"], \"status\": \"asserted\", \"subject\": \"Hellboy II: The Golden Army\"}, {\"depends_on\": [\"R1\"], \"id\": \"D104\", \"object\": \"1964\", \"relation\": \"date of birth (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Guillermo del Toro\"}, {\"depends_on\": [\"D101\", \"D102\", \"D103\", \"D104\"], \"id\": \"D105\", \"object\": \"Hellboy II: The Golden Army\", \"relation\": \"director born first among the two films' directors\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Hellboy II: The Golden Army\"}], \"note\": \"Motwane (1976) directs Bhavesh Joshi; del Toro (1964, peer R1, source not in my documents) directs Hellboy II. Del Toro is older.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born first, Bhavesh Joshi Superhero or Hellboy Ii: The Golden Army?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D1S0\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S1\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S2\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S3\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S4\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S5\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S6\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S7\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S8\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S9\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S10\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D1S11\", \"title\": \"Guillermo del Toro\"}, {\"source_id\": \"D2S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D3S0\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S1\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S2\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S3\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S4\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D3S5\", \"title\": \"Vikramaditya Motwane\"}, {\"source_id\": \"D4S0\", \"title\": \"Justin Pierre (actor)\"}, {\"source_id\": \"D4S1\", \"title\": \"Justin Pierre (actor)\"}, {\"source_id\": \"D5S0\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D6S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D7S0\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S1\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S2\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S3\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S4\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S5\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D7S6\", \"title\": \"Hellboy II: The Golden Army\"}, {\"source_id\": \"D8S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D9S0\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S1\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S2\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S3\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S4\", \"title\": \"Bhavesh Joshi Superhero\"}, {\"source_id\": \"D9S5\", \"title\": \"Bhavesh Joshi Superhero\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

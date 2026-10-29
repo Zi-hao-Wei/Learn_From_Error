@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director born later, Chi Lavora È Perduto or Arangetram (Film)?",
+    "documents": [
+      {
+        "source_id": "D2S0",
+        "title": "Tinto Brass",
+        "text": "Giovanni\" Tinto\" Brass( born 26 March 1933) is an Italian filmmaker."
+      },
+      {
+        "source_id": "D2S1",
+        "title": "Tinto Brass",
+        "text": "In the 1960s and 1970s, he directed many critically acclaimed avant- garde films of various genres."
+      },
+      {
+        "source_id": "D2S2",
+        "title": "Tinto Brass",
+        "text": "Today, he is mainly known for his later work in the erotic genre, with films such as\" CaligulaCosì fan tutte\"( released under the English title\" All Ladies Do ItPaprikaMonellaFrivolous Lola\") and\" Trasgredire\"."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Chi lavora è perduto",
+      "Arangetram (film)"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Tinto Brass. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1933",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D2S0"
+        ],
+        "status": "asserted",
+        "subject": "Tinto Brass"
+      }
+    ],
+    "note": "Source D2S0 states Tinto Brass was born 26 March 1933. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "1b3cfa2ba3965d8e81001e4cb39caf6e8aa9f4d624d497b3fa5274d351910eee",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5614,
+        "cached_input_tokens": 3843,
+        "output_tokens": 493,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1769,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 493,
+          "output_tokens_details": {
+            "thinking_tokens": 212
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1769,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 493,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1769,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1769
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00063893
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

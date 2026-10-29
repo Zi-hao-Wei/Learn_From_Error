@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"To See or Not to See\", \"Prince (1969 film)\"], \"documents\": [{\"source_id\": \"D5S0\", \"text\": \"Lekh Tandon( 13 February 1929 – 15 October 2017) was an Indian filmmaker and actor.\", \"title\": \"Lekh Tandon\"}, {\"source_id\": \"D5S1\", \"text\": \"He had directed numerous Bollywood movies and Indian TV Serials.\", \"title\": \"Lekh Tandon\"}, {\"source_id\": \"D5S2\", \"text\": \"He gained national fame due to success of his directorial ventures Professor( 1962 film), Prince( 1969 film), Ek Baar Kaho and Agar Tum Na Hote.\", \"title\": \"Lekh Tandon\"}, {\"source_id\": \"D5S3\", \"text\": \"His films Amrapali starring Vyjanthimala and Agar Tum Na Hote with Rajesh Khanna in the lead role are considered as classics.\", \"title\": \"Lekh Tandon\"}, {\"source_id\": \"D5S4\", \"text\": \"Later after 2000, he had acted in movies such as Swades, Rang De Basanti, Chennai Express and Chaarfutiya Chhokare.\", \"title\": \"Lekh Tandon\"}, {\"source_id\": \"D5S5\", \"text\": \"He was the brother of Urdu playwright Yograj Tandon.\", \"title\": \"Lekh Tandon\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who died earlier, To See Or Not To See or Prince (1969 Film)?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of Lekh Tandon. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

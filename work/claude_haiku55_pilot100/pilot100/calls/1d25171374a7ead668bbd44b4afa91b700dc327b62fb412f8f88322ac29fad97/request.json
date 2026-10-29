@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Heart of Nora Flynn\", \"A Vanished World\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"A Vanished World( German: Eine versunkene Welt) is a 1922 Austrian silent adventure film directed by Alexander Korda and starring Alberto Capozzi, Victor Varconi, María Corda and Olga Lewinsky.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S1\", \"text\": \"It was based on the novel\\\" Serpoletto\\\" by Lajos Bíró.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S2\", \"text\": \"A Habsburg archduke enlists as an ordinary seamen.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S3\", \"text\": \"The film won the Gold Medal for Best Dramatic Film at the Milan International Cinema Concourse.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D2S0\", \"text\": \"The Heart of New York may refer to:\", \"title\": \"The Heart of New York\"}, {\"source_id\": \"D3S0\", \"text\": \"The Heart of Nora Flynn is a 1916 American silent drama film directed by Cecil B. DeMille.\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D3S1\", \"text\": \"The film is reportedly preserved at George Eastman House Motion Picture Collection.\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D4S0\", \"text\": \"At the Heart of It All may refer to:\", \"title\": \"At the Heart of It All\"}, {\"source_id\": \"D5S0\", \"text\": \"The Heart of Maryland is a lost 1921 American silent film feature produced and distributed by the Vitagraph Company of America.\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"It is based on David Belasco's 1895 play,\\\" The Heart of Maryland\\\".\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S2\", \"text\": \"When Warner Brothers acquired the Vitagraph Studios in 1925, they obtained the screen rights to this property and remade the story in 1927 as\\\" The Heart of Maryland\\\" with Dolores Costello.\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D6S0\", \"text\": \"Heart of a Woman or The Heart of a Woman may refer to:\", \"title\": \"Heart of a Woman\"}, {\"source_id\": \"D7S0\", \"text\": \"Sir Alexander Korda( born Sándor László Kellner, 16 September 1893 – 23 January 1956) was a British film producer and director and screenwriter, who founded his own film production studios and film distribution company.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S1\", \"text\": \"Born in Hungary, where he began his career, he worked briefly in the Austrian and German film industries during the era of silent films, before being based in Hollywood from 1926 to 1930 for the first of his two brief periods there( the other was during World War II).\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S2\", \"text\": \"The change led to a divorce from his first wife, the Hungarian film actress María Corda, who was unable to make the transition from silent films to\\\" talkies\\\" because of her strong Hungarian accent.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S3\", \"text\": \"From 1930, Korda was active in the British film industry, and soon became one of its leading figures.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S4\", \"text\": \"He was the founder of London Films and, post-war, the owner of British Lion Films, a film distribution company.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S5\", \"text\": \"Korda produced many outstanding classics of the British film industry, including\\\" The Private Life of Henry VIIIRembrandtThings To Come The Thief of Baghdad\\\" and\\\" The Third Man\\\".\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S6\", \"text\": \"In 1942, Korda became the first filmmaker to receive a knighthood.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D8S0\", \"text\": \"The Heart of Maryland is a lost 1915 silent film drama directed by Herbert Brenon based on David Belasco's play\\\" The Heart of Maryland\\\".\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D8S1\", \"text\": \"Mrs. Leslie Carter, who starred in the original play on Broadway in 1895, makes her appearance in this film as the title character.\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D9S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1954\", \"relation\": \"year of date of death\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Cecil B. DeMille\"}], \"note\": \"D1S0 gives Cecil B. DeMille's dates as August 12, 1881 – January 21, 1954. Film comparison not attempted per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"A Vanished World\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Alexander Korda\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"A Vanished World\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"Cecil B. DeMille\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"The Heart of Nora Flynn\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"23 January 1956\", \"relation\": \"death date\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Alexander Korda\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1954\", \"relation\": \"year of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Cecil B. DeMille\"}, {\"depends_on\": [\"DC3\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Cecil B. DeMille\", \"relation\": \"died later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Alexander Korda\"}], \"note\": \"DeMille's 1954 death year rests on peer R1; its source D1S0 was not supplied to me. Korda's 1956 death is source-backed.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died later, The Heart Of Nora Flynn or A Vanished World?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S1\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S2\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S3\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D1S0\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S1\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S2\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S3\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S4\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S5\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S6\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S7\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S8\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S9\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S10\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S11\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S12\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S13\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S14\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S15\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S16\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S17\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S18\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S19\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S20\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D2S0\", \"title\": \"The Heart of New York\"}, {\"source_id\": \"D3S0\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D3S1\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D4S0\", \"title\": \"At the Heart of It All\"}, {\"source_id\": \"D5S0\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S2\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"Heart of a Woman\"}, {\"source_id\": \"D7S0\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S1\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S2\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S3\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S4\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S5\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S6\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D8S0\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D8S1\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D9S0\", \"title\": \"Ben Palmer\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Alexander Korda\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"A Vanished World\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"23 January 1956\", \"relation\": \"death date\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Alexander Korda\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Cecil B. DeMille\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"The Heart of Nora Flynn\"}], \"note\": \"Korda's 1956 death and both directors are source-backed. DeMille's 1954 death rests on unsupplied D1S0; requesting it before answering.\", \"request_source_ids\": [\"D1S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Heart of Nora Flynn\", \"A Vanished World\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1959\", \"relation\": \"year of date of death\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Cecil B. DeMille\"}, \"verified_source\": {\"source_id\": \"D1S0\", \"text\": \"Cecil Blount DeMille( August 12, 1881 – January 21, 1959) was an American filmmaker.\", \"title\": \"Cecil B. DeMille\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"A Vanished World( German: Eine versunkene Welt) is a 1922 Austrian silent adventure film directed by Alexander Korda and starring Alberto Capozzi, Victor Varconi, María Corda and Olga Lewinsky.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S1\", \"text\": \"It was based on the novel\\\" Serpoletto\\\" by Lajos Bíró.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S2\", \"text\": \"A Habsburg archduke enlists as an ordinary seamen.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S3\", \"text\": \"The film won the Gold Medal for Best Dramatic Film at the Milan International Cinema Concourse.\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D2S0\", \"text\": \"The Heart of New York may refer to:\", \"title\": \"The Heart of New York\"}, {\"source_id\": \"D3S0\", \"text\": \"The Heart of Nora Flynn is a 1916 American silent drama film directed by Cecil B. DeMille.\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D3S1\", \"text\": \"The film is reportedly preserved at George Eastman House Motion Picture Collection.\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D4S0\", \"text\": \"At the Heart of It All may refer to:\", \"title\": \"At the Heart of It All\"}, {\"source_id\": \"D5S0\", \"text\": \"The Heart of Maryland is a lost 1921 American silent film feature produced and distributed by the Vitagraph Company of America.\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"It is based on David Belasco's 1895 play,\\\" The Heart of Maryland\\\".\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S2\", \"text\": \"When Warner Brothers acquired the Vitagraph Studios in 1925, they obtained the screen rights to this property and remade the story in 1927 as\\\" The Heart of Maryland\\\" with Dolores Costello.\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D6S0\", \"text\": \"Heart of a Woman or The Heart of a Woman may refer to:\", \"title\": \"Heart of a Woman\"}, {\"source_id\": \"D7S0\", \"text\": \"Sir Alexander Korda( born Sándor László Kellner, 16 September 1893 – 23 January 1956) was a British film producer and director and screenwriter, who founded his own film production studios and film distribution company.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S1\", \"text\": \"Born in Hungary, where he began his career, he worked briefly in the Austrian and German film industries during the era of silent films, before being based in Hollywood from 1926 to 1930 for the first of his two brief periods there( the other was during World War II).\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S2\", \"text\": \"The change led to a divorce from his first wife, the Hungarian film actress María Corda, who was unable to make the transition from silent films to\\\" talkies\\\" because of her strong Hungarian accent.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S3\", \"text\": \"From 1930, Korda was active in the British film industry, and soon became one of its leading figures.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S4\", \"text\": \"He was the founder of London Films and, post-war, the owner of British Lion Films, a film distribution company.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S5\", \"text\": \"Korda produced many outstanding classics of the British film industry, including\\\" The Private Life of Henry VIIIRembrandtThings To Come The Thief of Baghdad\\\" and\\\" The Third Man\\\".\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S6\", \"text\": \"In 1942, Korda became the first filmmaker to receive a knighthood.\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D8S0\", \"text\": \"The Heart of Maryland is a lost 1915 silent film drama directed by Herbert Brenon based on David Belasco's play\\\" The Heart of Maryland\\\".\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D8S1\", \"text\": \"Mrs. Leslie Carter, who starred in the original play on Broadway in 1895, makes her appearance in this film as the title character.\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D9S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"Cecil Blount DeMille( August 12, 1881 – January 21, 1959) was an American filmmaker.\", \"title\": \"Cecil B. DeMille\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"\\\"\", \"answer_claim_ids\": [\"UC1\", \"UC2\", \"UC3\"], \"claims\": [{\"depends_on\": [], \"id\": \"UC1\", \"object\": \"Alexander Korda\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"A Vanished World\"}, {\"depends_on\": [], \"id\": \"UC2\", \"object\": \"Cecil B. DeMille\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"The Heart of Nora Flynn\"}, {\"depends_on\": [], \"id\": \"UC3\", \"object\": \"23 January 1956\", \"relation\": \"death date\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Alexander Korda\"}], \"note\": \"Korda's 1956 death is sourced; DeMille's death year rests only on peer R1 citing unsupplied D1S0. Answer withheld as unverified.\", \"request_source_ids\": [], \"retract_ids\": [\"DC4\", \"DC5\"]}], \"question\": \"Which film has the director who died later, The Heart Of Nora Flynn or A Vanished World?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S1\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S2\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D0S3\", \"title\": \"A Vanished World\"}, {\"source_id\": \"D1S0\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S1\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S2\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S3\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S4\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S5\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S6\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S7\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S8\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S9\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S10\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S11\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S12\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S13\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S14\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S15\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S16\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S17\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S18\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S19\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S20\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D2S0\", \"title\": \"The Heart of New York\"}, {\"source_id\": \"D3S0\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D3S1\", \"title\": \"The Heart of Nora Flynn\"}, {\"source_id\": \"D4S0\", \"title\": \"At the Heart of It All\"}, {\"source_id\": \"D5S0\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D5S2\", \"title\": \"The Heart of Maryland (1921 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"Heart of a Woman\"}, {\"source_id\": \"D7S0\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S1\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S2\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S3\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S4\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S5\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D7S6\", \"title\": \"Alexander Korda\"}, {\"source_id\": \"D8S0\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D8S1\", \"title\": \"The Heart of Maryland (1915 film)\"}, {\"source_id\": \"D9S0\", \"title\": \"Ben Palmer\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

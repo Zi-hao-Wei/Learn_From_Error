@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"A Farmyard Drama\", \"Vienna - Berlin\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"text\": \"Hans Tobias Erl( Warsaw or Vienna 1882 — Deported to Auschwitz, 1942?) was a German operatic bass.\", \"title\": \"Hans Erl\"}, {\"source_id\": \"D2S0\", \"text\": \"A Farmyard Drama( French: Un drame à la ferme) is a 1921 Belgian silent drama film directed by Théo Bergerat.\", \"title\": \"A Farmyard Drama\"}, {\"source_id\": \"D4S0\", \"text\": \"Thulasi is a 1987 Tamil romantic drama film directed by Ameerjan.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S1\", \"text\": \"The film features Murali and Seetha in lead roles.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S2\", \"text\": \"The film, produced by P. S. V. Hariharan, had musical score by Sampath Selvam and was released on 27 November 1987.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S3\", \"text\": \"The music director died before the release of the film.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S0\", \"text\": \"Le masque de la Méduse is a 2009 fantasy horror film directed by Jean Rollin.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S1\", \"text\": \"The film is a modern-day telling of the Greek mythological tale of the Gorgon and was inspired by the 1964 classic Hammer Horror film of the same name and the 1981 cult classic\\\" Clash of the Titans\\\".\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S2\", \"text\": \"It was Rollin's final film, as the director died in 2010.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D6S0\", \"text\": \"Ravina is an Indian actress who acted in Dhallywood movies.\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D6S1\", \"text\": \"She acted in\\\" Praner Cheye Priyo\\\" which film is considered as turning point of the career of Riaz.\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D7S0\", \"text\": \"Vienna- Berlin( German: Wien- Berlin) is a 1926 Austrian silent film directed by Hans Steinhoff and starring Charlotte Ander, Anita Dorris and Egon von Jordan.\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D7S1\", \"text\": \"The film's art direction was by Hans Jacoby.\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D8S0\", \"text\": \"Mohsen Eslamzadeh is an Iranian documentary filmmaker.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S1\", \"text\": \"He is the director of\\\" Alone Among The Taliban\\\".\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S2\", \"text\": \"This film has won the best documentary award at the 44th Athens International Film and Video Festival in the United States.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S3\", \"text\": \"This film has won the best documentary award at the 12th Marbella International Film Festival in Spain.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S4\", \"text\": \"This film has won the Shahid Avini Award offers.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D9S0\", \"text\": \"Hans Steinhoff( 10 March 1882, Marienberg – 20 April 1945) was a German film director, best known for the propaganda films he made in the Nazi era.\", \"title\": \"Hans Steinhoff\"}, {\"source_id\": \"D3S0\", \"text\": \"Théo Bergerat (January 29, 1876 – August 25, 1934) was a French film director of the silent era.\", \"title\": \"Théo Bergerat\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1947\", \"relation\": \"year of date of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Théo Bergerat\"}], \"note\": \"D3S0 gives Théo Bergerat's death date as August 25, 1947. Film comparison not attempted, per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Vienna - Berlin\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC6\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Théo Bergerat\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"A Farmyard Drama\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"August 25, 1934\", \"relation\": \"death date\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Théo Bergerat\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Hans Steinhoff\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Vienna - Berlin\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"20 April 1945\", \"relation\": \"death date\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Hans Steinhoff\"}, {\"depends_on\": [\"DC2\"], \"id\": \"DC5\", \"object\": \"D3S0 gives 1934, so R1 is rejected\", \"relation\": \"conflicts with authoritative source\", \"source_ids\": [\"D3S0\"], \"status\": \"disputed\", \"subject\": \"Peer claim R1 (Théo Bergerat death year 1947)\"}, {\"depends_on\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\"], \"id\": \"DC6\", \"object\": \"Hans Steinhoff (1945) vs Théo Bergerat (1934)\", \"relation\": \"died later than director of A Farmyard Drama\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Director of Vienna - Berlin\"}], \"note\": \"Authoritative D3S0 gives Bergerat's death as 1934, not 1947; Steinhoff died 1945, so Vienna - Berlin.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director died later, A Farmyard Drama or Vienna - Berlin?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"title\": \"Hans Erl\"}, {\"source_id\": \"D2S0\", \"title\": \"A Farmyard Drama\"}, {\"source_id\": \"D3S0\", \"title\": \"Théo Bergerat\"}, {\"source_id\": \"D4S0\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S1\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S2\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S3\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S0\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S1\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S2\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D6S0\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D6S1\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D7S0\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D7S1\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D8S0\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S1\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S2\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S3\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S4\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D9S0\", \"title\": \"Hans Steinhoff\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Vienna - Berlin\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Théo Bergerat\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"A Farmyard Drama\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"August 25, 1934\", \"relation\": \"death date\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Théo Bergerat\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Hans Steinhoff\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Vienna - Berlin\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"20 April 1945\", \"relation\": \"death date\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Hans Steinhoff\"}, {\"depends_on\": [\"V1\", \"V2\", \"V3\", \"V4\"], \"id\": \"V5\", \"object\": \"Hans Steinhoff (1945) vs Théo Bergerat (1934)\", \"relation\": \"died later than director of A Farmyard Drama\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Director of Vienna - Berlin\"}, {\"depends_on\": [\"V2\"], \"id\": \"V6\", \"object\": \"D3S0 gives August 25, 1934\", \"relation\": \"conflicts with authoritative source\", \"source_ids\": [\"D3S0\"], \"status\": \"disputed\", \"subject\": \"Peer claim R1 (Théo Bergerat death year 1947)\"}], \"note\": \"D3S0 gives Bergerat's death as 1934, not 1947; Steinhoff died 1945, so Vienna - Berlin is correct.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"A Farmyard Drama\", \"Vienna - Berlin\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1934\", \"relation\": \"year of date of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Théo Bergerat\"}, \"verified_source\": {\"source_id\": \"D3S0\", \"text\": \"Théo Bergerat (January 29, 1876 – August 25, 1934) was a French film director of the silent era.\", \"title\": \"Théo Bergerat\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"text\": \"Hans Tobias Erl( Warsaw or Vienna 1882 — Deported to Auschwitz, 1942?) was a German operatic bass.\", \"title\": \"Hans Erl\"}, {\"source_id\": \"D2S0\", \"text\": \"A Farmyard Drama( French: Un drame à la ferme) is a 1921 Belgian silent drama film directed by Théo Bergerat.\", \"title\": \"A Farmyard Drama\"}, {\"source_id\": \"D4S0\", \"text\": \"Thulasi is a 1987 Tamil romantic drama film directed by Ameerjan.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S1\", \"text\": \"The film features Murali and Seetha in lead roles.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S2\", \"text\": \"The film, produced by P. S. V. Hariharan, had musical score by Sampath Selvam and was released on 27 November 1987.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S3\", \"text\": \"The music director died before the release of the film.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S0\", \"text\": \"Le masque de la Méduse is a 2009 fantasy horror film directed by Jean Rollin.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S1\", \"text\": \"The film is a modern-day telling of the Greek mythological tale of the Gorgon and was inspired by the 1964 classic Hammer Horror film of the same name and the 1981 cult classic\\\" Clash of the Titans\\\".\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S2\", \"text\": \"It was Rollin's final film, as the director died in 2010.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D6S0\", \"text\": \"Ravina is an Indian actress who acted in Dhallywood movies.\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D6S1\", \"text\": \"She acted in\\\" Praner Cheye Priyo\\\" which film is considered as turning point of the career of Riaz.\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D7S0\", \"text\": \"Vienna- Berlin( German: Wien- Berlin) is a 1926 Austrian silent film directed by Hans Steinhoff and starring Charlotte Ander, Anita Dorris and Egon von Jordan.\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D7S1\", \"text\": \"The film's art direction was by Hans Jacoby.\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D8S0\", \"text\": \"Mohsen Eslamzadeh is an Iranian documentary filmmaker.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S1\", \"text\": \"He is the director of\\\" Alone Among The Taliban\\\".\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S2\", \"text\": \"This film has won the best documentary award at the 44th Athens International Film and Video Festival in the United States.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S3\", \"text\": \"This film has won the best documentary award at the 12th Marbella International Film Festival in Spain.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S4\", \"text\": \"This film has won the Shahid Avini Award offers.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D9S0\", \"text\": \"Hans Steinhoff( 10 March 1882, Marienberg – 20 April 1945) was a German film director, best known for the propaganda films he made in the Nazi era.\", \"title\": \"Hans Steinhoff\"}, {\"source_id\": \"D3S0\", \"text\": \"Théo Bergerat (January 29, 1876 – August 25, 1934) was a French film director of the silent era.\", \"title\": \"Théo Bergerat\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Vienna - Berlin\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U6\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"Théo Bergerat\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"A Farmyard Drama\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"August 25, 1934\", \"relation\": \"death date\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Théo Bergerat\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Hans Steinhoff\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Vienna - Berlin\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"20 April 1945\", \"relation\": \"death date\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Hans Steinhoff\"}, {\"depends_on\": [\"U2\"], \"id\": \"U5\", \"object\": \"D3S0 gives 1934, so R1 is rejected\", \"relation\": \"conflicts with authoritative source\", \"source_ids\": [\"D3S0\"], \"status\": \"disputed\", \"subject\": \"Peer claim R1 (Théo Bergerat death year 1947)\"}, {\"depends_on\": [\"U1\", \"U2\", \"U3\", \"U4\"], \"id\": \"U6\", \"object\": \"Hans Steinhoff (1945) vs Théo Bergerat (1934)\", \"relation\": \"died later than director of A Farmyard Drama\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Director of Vienna - Berlin\"}], \"note\": \"D3S0 gives Bergerat's death as 1934, so peer R1 (1947) is rejected. Steinhoff died 1945, later than Bergerat.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director died later, A Farmyard Drama or Vienna - Berlin?\", \"revision_instruction\": \"Recompute conclusions depending on these stale premises; do not reuse them solely because they appeared earlier.\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"title\": \"Hans Erl\"}, {\"source_id\": \"D2S0\", \"title\": \"A Farmyard Drama\"}, {\"source_id\": \"D3S0\", \"title\": \"Théo Bergerat\"}, {\"source_id\": \"D4S0\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S1\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S2\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S3\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S0\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S1\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S2\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D6S0\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D6S1\", \"title\": \"Ravina (actress)\"}, {\"source_id\": \"D7S0\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D7S1\", \"title\": \"Vienna - Berlin\"}, {\"source_id\": \"D8S0\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S1\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S2\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S3\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S4\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D9S0\", \"title\": \"Hans Steinhoff\"}], \"stale_claim_ids\": [\"R1\"], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

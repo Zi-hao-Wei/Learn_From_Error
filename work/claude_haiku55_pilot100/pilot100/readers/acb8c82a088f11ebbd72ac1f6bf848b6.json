@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director died later, Gharabaher or Escándalo De Estrellas?",
+    "documents": [
+      {
+        "source_id": "D6S0",
+        "title": "Sanjay Surkar",
+        "text": "Sanjay Surkar( 19 August 1959 27 September 2012) was a Marathi film director."
+      },
+      {
+        "source_id": "D6S1",
+        "title": "Sanjay Surkar",
+        "text": "He won three National Film Awards for the films\" Rao Saheb\"( 1996),\" Tu Tithe Mee\"( 1998) and\" Gharabaher\"( 1999) in Best Feature Film in Marathi category."
+      },
+      {
+        "source_id": "D6S2",
+        "title": "Sanjay Surkar",
+        "text": "Along with films, Surkar had also worked in television and theatre."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Gharabaher",
+      "Escándalo de estrellas"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Sanjay Surkar. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "2012",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D6S0"
+        ],
+        "status": "asserted",
+        "subject": "Sanjay Surkar"
+      }
+    ],
+    "note": "Source D6S0 gives Sanjay Surkar's death date as 27 September 2012, so the year is 2012.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "876bea305cc352ac27f48466d15f21dbbea068d1bea400920c7584ae87e3bdf7",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5583,
+        "cached_input_tokens": 3843,
+        "output_tokens": 441,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1738,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 441,
+          "output_tokens_details": {
+            "thinking_tokens": 153
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1738,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 441,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1738,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1738
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00060673
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

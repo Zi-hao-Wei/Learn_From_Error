@@ -1,0 +1,124 @@
+{
+  "key": "3e70c372109b9776131a8211d5647d7c58799a7fa797e4253c5a928e866c9233",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Jänken",
+        "relation": "directed by",
+        "object": "Lars Lennart Forsberg",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "The Wife of an Important Man",
+        "relation": "directed by",
+        "object": "Mohamed Khan",
+        "source_ids": [
+          "D9S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Mohamed Khan",
+        "relation": "date of death",
+        "object": "26 July 2016",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Lars Lennart Forsberg",
+        "relation": "year of death",
+        "object": "2012",
+        "source_ids": [],
+        "depends_on": [],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Wife of an Important Man",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4"
+    ],
+    "retract_ids": [],
+    "note": "Answer rests on unverified peer death year (2012) for Forsberg; D8S0 was never delivered, so not source-settled.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11224,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1356,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 7379,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1356,
+      "output_tokens_details": {
+        "thinking_tokens": 842
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7379,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1356,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 7379,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7379
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0021924300000000004
+  },
+  "elapsed_seconds": 7.144672155380249,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "c9d4a33a-b43e-49db-bf11-041fcf074b61",
+  "model": "claude-haiku-5-5"
+}

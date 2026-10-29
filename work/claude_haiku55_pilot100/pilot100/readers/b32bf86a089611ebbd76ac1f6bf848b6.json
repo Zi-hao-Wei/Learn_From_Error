@@ -1,0 +1,106 @@
+{
+  "input": {
+    "question": "Which film whose director is younger, Dead Daughters or Terminator Salvation?",
+    "documents": [
+      {
+        "source_id": "D3S0",
+        "title": "McG",
+        "text": "Joseph McGinty Nichol( born August 9, 1968), known professionally as McG, is an American director, producer, and former record producer."
+      },
+      {
+        "source_id": "D3S1",
+        "title": "McG",
+        "text": "He began his career in the music industry, directing music videos and producing various albums."
+      },
+      {
+        "source_id": "D3S2",
+        "title": "McG",
+        "text": "He later rose to prominence with his first film,\" Charlie's Angels\"( 2000), which had the highest- grossing opening weekend for a directorial debut at the time."
+      },
+      {
+        "source_id": "D3S3",
+        "title": "McG",
+        "text": "Since then, he has directed several other films, including the\" Charlie's Angels\" sequel and\" Terminator Salvation\", co- created the television series\" Fastlane\" and has executive produced numerous television programs, such as\" The O.C. Chuck\", and\" Supernatural\"."
+      },
+      {
+        "source_id": "D3S4",
+        "title": "McG",
+        "text": "McG also owns a production company, Wonderland Sound and Vision, founded in 2001, which has overseen the production of the films and television shows he has worked on since\" Charlie's Angels: Full Throttle\"."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Dead Daughters",
+      "Terminator Salvation"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of McG. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1968",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D3S0"
+        ],
+        "status": "asserted",
+        "subject": "McG"
+      }
+    ],
+    "note": "D3S0 states McG was born August 9, 1968. Film comparison not attempted per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "0483c2b1a869ea1594ed6c76bcb7e91e100ca1abbd6efe0b7394e15ed3a201fa",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5798,
+        "cached_input_tokens": 3843,
+        "output_tokens": 413,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1953,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 413,
+          "output_tokens_details": {
+            "thinking_tokens": 144
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1953,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 413,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1953,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1953
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0006357300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

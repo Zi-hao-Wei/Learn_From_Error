@@ -1,0 +1,106 @@
+{
+  "input": {
+    "question": "Which film has the director who died later, Invasion Of The Bee Girls or Children, Mother, And The General?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "Denis Sanders",
+        "text": "Denis Sanders( January 21, 1929 – December 10, 1987) was an American film director, screenwriter and producer who directed the debut performances of Robert Redford, George Hamilton, Sydney Pollack and Tom Skerritt in the 1962 film\" War Hunt\"."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "Denis Sanders",
+        "text": "He won two Academy Awards, the first for Best Short Subject in 1955 for\" A Time Out of War\" that had served as his master's degree thesis at UCLA and which he co-scripted with his brother Terry Sanders; and the second for Best Documentary in 1970 for\" Czechoslovakia 1968\"."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "Denis Sanders",
+        "text": "In 1958, he teamed up again with Terry Sanders to adapt Norman Mailer's World War II novel\" The Naked and the Dead\"."
+      },
+      {
+        "source_id": "D1S3",
+        "title": "Denis Sanders",
+        "text": "He was born in New York City and died from a heart attack in San Diego, California, where he was professor and film maker in residence at San Diego State University."
+      },
+      {
+        "source_id": "D1S4",
+        "title": "Denis Sanders",
+        "text": "His daughter, Victoria Sanders, is a literary agent and film producer."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Invasion of the Bee Girls",
+      "Children, Mother, and the General"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Denis Sanders. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1987",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "Denis Sanders"
+      }
+    ],
+    "note": "D1S0 gives the lifespan \"(January 21, 1929 – December 10, 1987)\", so the death year is 1987.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "63ad96be7dde06f91f659a50fcd38610eec74d10a0a9d495a766548c25c5b4c5",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5863,
+        "cached_input_tokens": 3843,
+        "output_tokens": 537,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2018,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 537,
+          "output_tokens_details": {
+            "thinking_tokens": 248
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2018,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 537,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 2018,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2018
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00071073
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

@@ -1,0 +1,141 @@
+{
+  "key": "f2a4896afc8ab4911d5c5638db87bf85c683c082171401e413da08eca218b17e",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "František Vláčil",
+        "relation": "date of birth",
+        "object": "February 19, 1924",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Snake's Venom",
+        "relation": "directed by",
+        "object": "František Vláčil",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Hootenanny Hoot",
+        "relation": "directed by",
+        "object": "Gene Nelson",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Gene Nelson",
+        "relation": "date of birth (year)",
+        "object": "1920",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "František Vláčil",
+        "relation": "is younger than",
+        "object": "Gene Nelson",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Snake's Venom",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "retract_ids": [],
+    "note": "Vláčil (1924) is younger than Nelson (1920). Nelson's year rests on peer R1; source D2S0 was not in my documents.",
+    "request_source_ids": [
+      "D2S0"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8855,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1449,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5010,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1449,
+      "output_tokens_details": {
+        "thinking_tokens": 857
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5010,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1449,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 5010,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5010
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0017651300000000002
+  },
+  "elapsed_seconds": 7.097307920455933,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "c414b14c-1efe-4368-a3ee-cc5783d3d126",
+  "model": "claude-haiku-5-5"
+}

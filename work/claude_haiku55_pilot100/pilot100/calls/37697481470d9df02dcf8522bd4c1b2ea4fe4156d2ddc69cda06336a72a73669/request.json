@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"It Grows on Trees\", \"Royal Children\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Dendrobium linguiforme, commonly known as the thumbnail orchid, tick orchid or tongue orchid, is a plant in the orchid family Orchidaceae and is endemic to eastern Australia.\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D1S1\", \"text\": \"It grows on trees or on rocks, with wiry, prostrate stems, prostrate, fleshy leaves and spikes of up to twenty white to cream- coloured flowers in early spring.\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D2S0\", \"text\": \"Royal Institute or Royal Institution may refer to:\", \"title\": \"Royal institute\"}, {\"source_id\": \"D3S0\", \"text\": \"It Grows on Trees is a 1952 fantasy comedy film directed by Arthur Lubin starring Irene Dunne in her final screen role.\", \"title\": \"It Grows on Trees\"}, {\"source_id\": \"D4S0\", \"text\": \"Helmut Käutner( born 25 March 1908 in Düsseldorf, Germany; died 20 April 1980 in Castellina in Chianti, Italy) was a German film director active mainly in the 1940s and 1950s.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S1\", \"text\": \"He began his career at the end of the Weimar Republic and had released his first major films in Nazi Germany.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S2\", \"text\": \"His 1956 film\\\" Der Hauptmann von Köpenick\\\" was nominated for the Best Foreign Language Film at the 29th Academy Awards.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S3\", \"text\": \"Three years later, his film\\\" The Rest Is Silence\\\" was entered into the 9th Berlin International Film Festival.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D5S0\", \"text\": \"Bulbophyllum schillerianum, commonly known as the red rope orchid, is a species of epiphytic or lithophytic orchid.\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S1\", \"text\": \"It has well- spaced pseudobulbs each with a single grooved leaf and cluster of small, red or orange flowers with a hairy labellum.\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S2\", \"text\": \"It grows on trees and rocks sometimes in rainforest but also on trees in cleared paddocks, and is endemic to eastern Australia.\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D6S0\", \"text\": \"Lomatia hirsuta, known as radal, is a tree native to Argentina, Chile, and Peru. In Chile it grows from Coquimbo to Chiloe( 36 to 42 ° S).\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S1\", \"text\": \"It grows on a variety of soils and humidity.\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S2\", \"text\": \"It grows on poor soils near ravines.\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D7S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Royal Children is a 1950 West German comedy film directed by Helmut Käutner and starring Jenny Jugo, Peter van Eyck and Hedwig Wangel.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S1\", \"text\": \"It was shot at the Bavaria Studios in Munich and on location in Bad Wimpfen and at Hornberg Castle.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S2\", \"text\": \"The film's sets were designed by the art director Bruno Monden and Hermann Warm.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S3\", \"text\": \"It was a major commercial failure on release.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D0S0\", \"text\": \"Arthur Lubin( July 25, 1898 – May 12, 1995) was an American film director and producer who directed several\\\" Abbott& Costello\\\" films,\\\" Phantom of the Opera\\\"( 1943), the\\\" Francis the Talking Mule\\\" series and created the talking- horse TV series\\\" Mister Ed\\\".\", \"title\": \"Arthur Lubin\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1978\", \"relation\": \"year of death\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Arthur Lubin\"}], \"note\": \"D0S0 gives Arthur Lubin's dates as July 25, 1898 – May 12, 1978, so the death year is 1978.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Royal Children\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"1995\", \"relation\": \"year of death\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Arthur Lubin\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"1980\", \"relation\": \"year of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Helmut Käutner\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Arthur Lubin\", \"relation\": \"director\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"It Grows on Trees\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"Helmut Käutner\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Royal Children\"}, {\"depends_on\": [\"D1\", \"D2\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"It Grows on Trees director Arthur Lubin\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Royal Children director Helmut Käutner\"}], \"note\": \"Peer's 1978 death year contradicts D0S0, which gives 1995. Käutner died 1980 per D4S0, so Royal Children's director died earlier.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who died earlier, It Grows On Trees or Royal Children?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Arthur Lubin\"}, {\"source_id\": \"D0S1\", \"title\": \"Arthur Lubin\"}, {\"source_id\": \"D1S0\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D1S1\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D2S0\", \"title\": \"Royal institute\"}, {\"source_id\": \"D3S0\", \"title\": \"It Grows on Trees\"}, {\"source_id\": \"D4S0\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S1\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S2\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S3\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D5S0\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S1\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S2\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D6S0\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S1\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S2\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D7S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S1\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S2\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S3\", \"title\": \"Royal Children\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Royal Children\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"1995\", \"relation\": \"year of death\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Arthur Lubin\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"1980\", \"relation\": \"year of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Helmut Käutner\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Arthur Lubin\", \"relation\": \"director\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"It Grows on Trees\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Helmut Käutner\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Royal Children\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V5\", \"object\": \"Arthur Lubin\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Helmut Käutner\"}], \"note\": \"D0S0 gives Lubin's death as 1995, so peer's 1978 is wrong. Käutner died 1980 (D4S0), earlier than Lubin.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"It Grows on Trees\", \"Royal Children\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1995\", \"relation\": \"year of death\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Arthur Lubin\"}, \"verified_source\": {\"source_id\": \"D0S0\", \"text\": \"Arthur Lubin( July 25, 1898 – May 12, 1995) was an American film director and producer who directed several\\\" Abbott& Costello\\\" films,\\\" Phantom of the Opera\\\"( 1943), the\\\" Francis the Talking Mule\\\" series and created the talking- horse TV series\\\" Mister Ed\\\".\", \"title\": \"Arthur Lubin\"}}], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Dendrobium linguiforme, commonly known as the thumbnail orchid, tick orchid or tongue orchid, is a plant in the orchid family Orchidaceae and is endemic to eastern Australia.\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D1S1\", \"text\": \"It grows on trees or on rocks, with wiry, prostrate stems, prostrate, fleshy leaves and spikes of up to twenty white to cream- coloured flowers in early spring.\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D2S0\", \"text\": \"Royal Institute or Royal Institution may refer to:\", \"title\": \"Royal institute\"}, {\"source_id\": \"D3S0\", \"text\": \"It Grows on Trees is a 1952 fantasy comedy film directed by Arthur Lubin starring Irene Dunne in her final screen role.\", \"title\": \"It Grows on Trees\"}, {\"source_id\": \"D4S0\", \"text\": \"Helmut Käutner( born 25 March 1908 in Düsseldorf, Germany; died 20 April 1980 in Castellina in Chianti, Italy) was a German film director active mainly in the 1940s and 1950s.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S1\", \"text\": \"He began his career at the end of the Weimar Republic and had released his first major films in Nazi Germany.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S2\", \"text\": \"His 1956 film\\\" Der Hauptmann von Köpenick\\\" was nominated for the Best Foreign Language Film at the 29th Academy Awards.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S3\", \"text\": \"Three years later, his film\\\" The Rest Is Silence\\\" was entered into the 9th Berlin International Film Festival.\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D5S0\", \"text\": \"Bulbophyllum schillerianum, commonly known as the red rope orchid, is a species of epiphytic or lithophytic orchid.\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S1\", \"text\": \"It has well- spaced pseudobulbs each with a single grooved leaf and cluster of small, red or orange flowers with a hairy labellum.\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S2\", \"text\": \"It grows on trees and rocks sometimes in rainforest but also on trees in cleared paddocks, and is endemic to eastern Australia.\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D6S0\", \"text\": \"Lomatia hirsuta, known as radal, is a tree native to Argentina, Chile, and Peru. In Chile it grows from Coquimbo to Chiloe( 36 to 42 ° S).\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S1\", \"text\": \"It grows on a variety of soils and humidity.\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S2\", \"text\": \"It grows on poor soils near ravines.\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D7S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Royal Children is a 1950 West German comedy film directed by Helmut Käutner and starring Jenny Jugo, Peter van Eyck and Hedwig Wangel.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S1\", \"text\": \"It was shot at the Bavaria Studios in Munich and on location in Bad Wimpfen and at Hornberg Castle.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S2\", \"text\": \"The film's sets were designed by the art director Bruno Monden and Hermann Warm.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S3\", \"text\": \"It was a major commercial failure on release.\", \"title\": \"Royal Children\"}, {\"source_id\": \"D0S0\", \"text\": \"Arthur Lubin( July 25, 1898 – May 12, 1995) was an American film director and producer who directed several\\\" Abbott& Costello\\\" films,\\\" Phantom of the Opera\\\"( 1943), the\\\" Francis the Talking Mule\\\" series and created the talking- horse TV series\\\" Mister Ed\\\".\", \"title\": \"Arthur Lubin\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Royal Children\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"1995\", \"relation\": \"year of death\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Arthur Lubin\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"1980\", \"relation\": \"year of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Helmut Käutner\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Arthur Lubin\", \"relation\": \"director\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"It Grows on Trees\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"Helmut Käutner\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Royal Children\"}, {\"depends_on\": [\"U1\", \"U2\"], \"id\": \"U5\", \"object\": \"Arthur Lubin\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Helmut Käutner\"}], \"note\": \"D0S0 gives Lubin's death as 1995, correcting R1. Käutner died 1980 (D4S0), so Royal Children's director died earlier.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who died earlier, It Grows On Trees or Royal Children?\", \"revision_instruction\": \"Recompute conclusions depending on these stale premises; do not reuse them solely because they appeared earlier.\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Arthur Lubin\"}, {\"source_id\": \"D0S1\", \"title\": \"Arthur Lubin\"}, {\"source_id\": \"D1S0\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D1S1\", \"title\": \"Dendrobium linguiforme\"}, {\"source_id\": \"D2S0\", \"title\": \"Royal institute\"}, {\"source_id\": \"D3S0\", \"title\": \"It Grows on Trees\"}, {\"source_id\": \"D4S0\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S1\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S2\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D4S3\", \"title\": \"Helmut Käutner\"}, {\"source_id\": \"D5S0\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S1\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D5S2\", \"title\": \"Bulbophyllum schillerianum\"}, {\"source_id\": \"D6S0\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S1\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D6S2\", \"title\": \"Lomatia hirsuta\"}, {\"source_id\": \"D7S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S1\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S2\", \"title\": \"Royal Children\"}, {\"source_id\": \"D9S3\", \"title\": \"Royal Children\"}], \"stale_claim_ids\": [\"R1\"], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who is older, The Woman In The Fifth or End Of Winter?",
+    "documents": [
+      {
+        "source_id": "D0S0",
+        "title": "Kim Dae-hwan",
+        "text": "Kim Dae-Hwan (born January 1, 1976) is a South Korean football player who since 1998 has played for Suwon Samsung Bluewings."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Woman in the Fifth",
+      "End of Winter"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Kim Dae-hwan. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1976",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D0S0"
+        ],
+        "status": "asserted",
+        "subject": "Kim Dae-hwan"
+      }
+    ],
+    "note": "Source D0S0 states Kim Dae-hwan was born January 1, 1976. Film comparison not attempted.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "665e51c79b74991f8e7bd11a13a23b311bce45ededceb28e325ef30b0d8a28cc",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5403,
+        "cached_input_tokens": 3843,
+        "output_tokens": 518,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1558,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 518,
+          "output_tokens_details": {
+            "thinking_tokens": 229
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1558,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 518,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1558,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1558
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00060923
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

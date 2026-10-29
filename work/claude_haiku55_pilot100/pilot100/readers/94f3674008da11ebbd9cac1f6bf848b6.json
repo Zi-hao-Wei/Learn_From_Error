@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director who died first, The Amsterdam Kill or A Boy From Calabria?",
+    "documents": [
+      {
+        "source_id": "D3S0",
+        "title": "Luigi Comencini",
+        "text": "Luigi Comencini( 8 June 1916 – 6 April 2007) was an Italian film director."
+      },
+      {
+        "source_id": "D3S1",
+        "title": "Luigi Comencini",
+        "text": "Together with Dino Risi, Ettore Scola and Mario Monicelli, he was considered among the masters of the\" commedia all'italiana\" genre."
+      },
+      {
+        "source_id": "D3S2",
+        "title": "Luigi Comencini",
+        "text": "His daughters Cristina and Francesca are both film directors."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Amsterdam Kill",
+      "A Boy from Calabria"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Luigi Comencini. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "2007",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D3S0"
+        ],
+        "status": "asserted",
+        "subject": "Luigi Comencini"
+      }
+    ],
+    "note": "Source D3S0 gives Luigi Comencini's dates as 8 June 1916 – 6 April 2007.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "158dabd09e176a400f2efcbd4f031320fbb0e2b1a174b34a2ff0935ac6d08508",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5550,
+        "cached_input_tokens": 3843,
+        "output_tokens": 431,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1705,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 431,
+          "output_tokens_details": {
+            "thinking_tokens": 145
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1705,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 431,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1705,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1705
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00059513
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

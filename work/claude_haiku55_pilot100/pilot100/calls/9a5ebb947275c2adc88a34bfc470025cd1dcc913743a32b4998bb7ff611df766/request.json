@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Heart of Nora Flynn\", \"A Vanished World\"], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Cecil Blount DeMille( August 12, 1881 – January 21, 1959) was an American filmmaker.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S1\", \"text\": \"Between 1914 and 1958, he made a total of 70 features, both silent and sound films.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S2\", \"text\": \"He is acknowledged as a founding father of the American cinema and the most commercially successful producer- director in film history.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S3\", \"text\": \"His films were distinguished by their epic scale and by his cinematic showmanship.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S4\", \"text\": \"His silent films were more diverse in genre, among which included social dramas, comedies, Westerns, farces, morality plays, and historical pageants.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S5\", \"text\": \"De Mille began his career as a stage actor in 1900.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S6\", \"text\": \"He later moved to writing and directing stage productions, some with Jesse Lasky, who was then a vaudeville producer.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S7\", \"text\": \"DeMille's first film,\\\" The Squaw Man\\\"( 1914), was also the first feature film shot in Hollywood.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S8\", \"text\": \"Its interracial love story made it commercially successful and it first publicized Hollywood as the home of the U.S. film industry.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S9\", \"text\": \"The continued success of his productions led to the founding of Paramount Pictures with Lasky and Adolph Zukor.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S10\", \"text\": \"His first biblical epic,\\\" The Ten Commandments\\\"( 1923), was both a critical and commercial success; it held the Paramount revenue record for twenty- five years.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S11\", \"text\": \"De Mille directed\\\" The King of Kings\\\"( 1927), a biography of Jesus, which gained approval for its sensitivity and reached more than 800 million viewers.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S12\", \"text\": \"\\\" The Sign of the Cross\\\"( 1932) is said to be the first sound film to integrate all aspects of cinematic technique.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S13\", \"text\": \"\\\" Cleopatra\\\"( 1934) was his first film to be nominated for the Academy Award for Best Picture.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S14\", \"text\": \"After more than thirty years in film production, DeMille reached a pinnacle in his career with\\\" Samson and Delilah\\\"( 1949), a biblical epic which became the highest- grossing film of 1950.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S15\", \"text\": \"Along with biblical and historical narratives, he also directed films oriented toward\\\" neo-naturalism\\\", which tried to portray the laws of man fighting the forces of nature.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S16\", \"text\": \"He received his first nomination for the Academy Award for Best Director for his circus drama\\\" The Greatest Show on Earth\\\"( 1952), which won both the Academy Award for Best Picture and the Golden Globe Award for Best Motion Picture – Drama.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S17\", \"text\": \"His last and best known film,\\\" The Ten Commandments\\\"( 1956), also a Best Picture Academy Award nominee, is currently the eighth- highest- grossing film of all time, adjusted for inflation.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S18\", \"text\": \"In addition to his Best Picture Awards, he received an Academy Honorary Award for his film contributions, the Palme d' Or( posthumously) for\\\" Union Pacific\\\"( 1939), a DGA Award for Lifetime Achievement, and the Irving G. Thalberg Memorial Award.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S19\", \"text\": \"He was the first recipient of the Golden Globe Cecil B. DeMille Award, which was named in his honor.\", \"title\": \"Cecil B. DeMille\"}, {\"source_id\": \"D1S20\", \"text\": \"DeMille's reputation as a filmmaker has grown over time and his work has influenced many other films and directors.\", \"title\": \"Cecil B. DeMille\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who died later, The Heart Of Nora Flynn or A Vanished World?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of Cecil B. DeMille. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"School for Girls\", \"I, His Father\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Edgbaston High School for Girls is an independent day school for girls aged to 18 in the Edgbaston area of Birmingham, England.\", \"title\": \"Edgbaston High School\"}, {\"source_id\": \"D1S0\", \"text\": \"The Gardner School for Girls was an American private school for girls that operated in New York City, New York, in the 19th and 20th centuries.\", \"title\": \"Gardner School for Girls\"}, {\"source_id\": \"D2S0\", \"text\": \"William Nigh( October 12, 1881 – November 27, 1955) was an American film director, writer, and actor.\", \"title\": \"William Nigh\"}, {\"source_id\": \"D2S1\", \"text\": \"His film work sometimes lists him as either\\\" Will Nigh\\\" or\\\" William Nye\\\".\", \"title\": \"William Nigh\"}, {\"source_id\": \"D3S0\", \"text\": \"School for Girls is a 1935 American drama film directed by William Nigh and starring Sidney Fox, Paul Kelly and Lois Wilson.\", \"title\": \"School for Girls\"}, {\"source_id\": \"D3S1\", \"text\": \"After being convicted of stealing, a young woman is sent to a reformatory administered by a sadistic and corrupt woman.\", \"title\": \"School for Girls\"}, {\"source_id\": \"D3S2\", \"text\": \"However, one of the board of trustees takes an interest in the new arrival and begins to investigate the management of the institution.\", \"title\": \"School for Girls\"}, {\"source_id\": \"D4S0\", \"text\": \"The Diocesan School for Girls or DSG is a private boarding school for girls, situated in Grahamstown, Eastern Cape, South Africa.\", \"title\": \"Diocesan School for Girls, Grahamstown\"}, {\"source_id\": \"D4S1\", \"text\": \"It is one of the most expensive private girls' schools in South Africa.\", \"title\": \"Diocesan School for Girls, Grahamstown\"}, {\"source_id\": \"D5S0\", \"text\": \"Pretoria High School for Girls, or PHSG, is a public, fee- charging, English- medium high school for girls located in Hatfield, Pretoria, Gauteng, South Africa.\", \"title\": \"Pretoria High School for Girls\"}, {\"source_id\": \"D5S1\", \"text\": \"It is the sister school to Pretoria Boys High School.\", \"title\": \"Pretoria High School for Girls\"}, {\"source_id\": \"D6S0\", \"text\": \"American School for Girls may refer to:\", \"title\": \"American School for Girls\"}, {\"source_id\": \"D7S0\", \"text\": \"Diocesan School for Girls can refer to:\", \"title\": \"Diocesan School for Girls\"}, {\"source_id\": \"D8S0\", \"text\": \"I, His Father( Italian: Io, suo padre) is a 1939 Italian sports comedy film directed by Mario Bonnard and starring Erminio Spalla, Mariella Lotti and Clara Calamai.\", \"title\": \"I, His Father\"}, {\"source_id\": \"D8S1\", \"text\": \"It was shot at the Scalera Studios in Rome.\", \"title\": \"I, His Father\"}, {\"source_id\": \"D8S2\", \"text\": \"The film's sets were designed by the art director Ottavio Scotti.\", \"title\": \"I, His Father\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1953\", \"relation\": \"date of death (year)\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Mario Bonnard\"}], \"note\": \"D9S0 gives Mario Bonnard's dates as 24 December 1889 – 22 March 1953, so the death year is 1953.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"I, His Father\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"1955\", \"relation\": \"date of death (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"William Nigh\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"William Nigh\", \"relation\": \"director\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"School for Girls\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Mario Bonnard\", \"relation\": \"director\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"I, His Father\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1953\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Mario Bonnard\"}, {\"depends_on\": [\"DC1\", \"DC4\"], \"id\": \"DC5\", \"object\": \"true\", \"relation\": \"died earlier than William Nigh\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Mario Bonnard\"}], \"note\": \"Nigh died 1955 (D2S0), directed School for Girls. Bonnard's 1953 death year rests on peer R1; source D9S0 was not supplied to me.\", \"request_source_ids\": [\"D9S0\"], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, School For Girls or I, His Father?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Edgbaston High School\"}, {\"source_id\": \"D1S0\", \"title\": \"Gardner School for Girls\"}, {\"source_id\": \"D2S0\", \"title\": \"William Nigh\"}, {\"source_id\": \"D2S1\", \"title\": \"William Nigh\"}, {\"source_id\": \"D3S0\", \"title\": \"School for Girls\"}, {\"source_id\": \"D3S1\", \"title\": \"School for Girls\"}, {\"source_id\": \"D3S2\", \"title\": \"School for Girls\"}, {\"source_id\": \"D4S0\", \"title\": \"Diocesan School for Girls, Grahamstown\"}, {\"source_id\": \"D4S1\", \"title\": \"Diocesan School for Girls, Grahamstown\"}, {\"source_id\": \"D5S0\", \"title\": \"Pretoria High School for Girls\"}, {\"source_id\": \"D5S1\", \"title\": \"Pretoria High School for Girls\"}, {\"source_id\": \"D6S0\", \"title\": \"American School for Girls\"}, {\"source_id\": \"D7S0\", \"title\": \"Diocesan School for Girls\"}, {\"source_id\": \"D8S0\", \"title\": \"I, His Father\"}, {\"source_id\": \"D8S1\", \"title\": \"I, His Father\"}, {\"source_id\": \"D8S2\", \"title\": \"I, His Father\"}, {\"source_id\": \"D9S0\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S1\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S2\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S3\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S4\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S5\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S6\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S7\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S8\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S9\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S10\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S11\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S12\", \"title\": \"Mario Bonnard\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director born later, The Return Of Swamp Thing or Spooky Buddies?",
+    "documents": [
+      {
+        "source_id": "D3S0",
+        "title": "Robert Vince",
+        "text": "Robert Vince( born July 8, 1969) is a Canadian director, producer, writer and screenwriter."
+      },
+      {
+        "source_id": "D3S1",
+        "title": "Robert Vince",
+        "text": "He has been involved in movie production since the late 1980s and has been directing movies since 2000, such as, the\" Air Buddies\" series, and."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Return of Swamp Thing",
+      "Spooky Buddies"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Robert Vince. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1969",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D3S0"
+        ],
+        "status": "asserted",
+        "subject": "Robert Vince"
+      }
+    ],
+    "note": "D3S0 states Robert Vince was born July 8, 1969. Film comparison not attempted per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "2f036be5d77151b506f3aed03c30927097a54daf5d5f151ced5c7ec833bfddf9",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5478,
+        "cached_input_tokens": 3843,
+        "output_tokens": 506,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1633,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 506,
+          "output_tokens_details": {
+            "thinking_tokens": 225
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1633,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 506,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1633,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1633
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00061823
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

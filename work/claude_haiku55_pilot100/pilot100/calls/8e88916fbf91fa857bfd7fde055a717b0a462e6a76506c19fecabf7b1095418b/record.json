@@ -1,0 +1,143 @@
+{
+  "key": "8e88916fbf91fa857bfd7fde055a717b0a462e6a76506c19fecabf7b1095418b",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "DC1",
+        "subject": "P. Venu",
+        "relation": "year of death",
+        "object": "2011",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC2",
+        "subject": "John Llewellyn Moxey",
+        "relation": "date of death",
+        "object": "29 April 2019",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC3",
+        "subject": "Aranjaanam",
+        "relation": "director",
+        "object": "P. Venu",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC4",
+        "subject": "Foxhole in Cairo",
+        "relation": "director",
+        "object": "John Llewellyn Moxey",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC5",
+        "subject": "John Llewellyn Moxey's death",
+        "relation": "occurred later than",
+        "object": "P. Venu's death",
+        "source_ids": [],
+        "depends_on": [
+          "DC1",
+          "DC2",
+          "DC3",
+          "DC4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Foxhole in Cairo",
+    "answer_claim_ids": [
+      "DC1",
+      "DC2",
+      "DC3",
+      "DC4",
+      "DC5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Peer R1 gives Venu's death as 2021, but authoritative D1S0 says 25 May 2011. Moxey died 2019, later.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 9407,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1379,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5562,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1379,
+      "output_tokens_details": {
+        "thinking_tokens": 760
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5562,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1379,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 5562,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5562
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0018405300000000002
+  },
+  "elapsed_seconds": 6.362076044082642,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "5225ba7a-7b94-4a28-9e62-53d611eb058a",
+  "model": "claude-haiku-5-5"
+}

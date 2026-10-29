@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who died first, The Crime Doctor'S Courage or Vasantha Sena (1967 Film)?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "George Sherman",
+        "text": "George Sherman( July 14, 1908 – March 15, 1991) was an American film director and producer of low- budget Western films."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Crime Doctor's Courage",
+      "Vasantha Sena (1967 film)"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of George Sherman. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1991",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "George Sherman"
+      }
+    ],
+    "note": "Source D1S0 gives George Sherman's death date as March 15, 1991.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "5f503714cb9c33cb1b7569e2e60e63fa9d7dfc12616a1bac62a9a493a75464bf",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5403,
+        "cached_input_tokens": 3843,
+        "output_tokens": 409,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1558,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 409,
+          "output_tokens_details": {
+            "thinking_tokens": 137
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1558,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 409,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1558,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1558
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00055473
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

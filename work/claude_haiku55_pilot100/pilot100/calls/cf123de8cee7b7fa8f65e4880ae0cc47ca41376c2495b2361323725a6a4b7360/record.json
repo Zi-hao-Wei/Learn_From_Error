@@ -1,0 +1,126 @@
+{
+  "key": "cf123de8cee7b7fa8f65e4880ae0cc47ca41376c2495b2361323725a6a4b7360",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V6",
+        "subject": "Anatoly Efros",
+        "relation": "date of death",
+        "object": "January 13, 1987",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V7",
+        "subject": "Anatoly Efros",
+        "relation": "died after George Marshall",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V6"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "V8",
+        "subject": "George Marshall (director)",
+        "relation": "died before Anatoly Efros",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V7"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Ghost Breakers",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V6",
+      "V7",
+      "V8"
+    ],
+    "retract_ids": [
+      "V4",
+      "V5",
+      "R1",
+      "U4",
+      "U5",
+      "DC4",
+      "DC5"
+    ],
+    "note": "Supplied D0S0 gives Efros's death as 1987, not 1973. Marshall (1975) died first, so The Ghost Breakers.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 16706,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1284,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 12861,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1284,
+      "output_tokens_details": {
+        "thinking_tokens": 804
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 12861,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1284,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 12861,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 12861
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00325283
+  },
+  "elapsed_seconds": 6.902789831161499,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "72d8597f-08d9-43ed-8551-67388f54c7c0",
+  "model": "claude-haiku-5-5"
+}

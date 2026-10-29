@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film has the director who was born first, Slunce, Seno, Jahody or To Sleep With Anger?",
+    "documents": [
+      {
+        "source_id": "D0S0",
+        "title": "Zdeněk Troška",
+        "text": "Zdeněk Troška( born May 18, 1953) is a Czech film director."
+      },
+      {
+        "source_id": "D0S1",
+        "title": "Zdeněk Troška",
+        "text": "He made several fairy tale films, often following patterns where a young man ventures from a rural area to find love and defeat corrupt enemies."
+      },
+      {
+        "source_id": "D0S2",
+        "title": "Zdeněk Troška",
+        "text": "Films in this vein include\" Princess Jasnenka and the Flying Shoemaker The Loveliest RiddlePrincess from the Mill\" and its sequel."
+      },
+      {
+        "source_id": "D0S3",
+        "title": "Zdeněk Troška",
+        "text": "Other films he has directed are\" Slunce, seno, erotika\"( 1991) and\" Doktor od jezera hrochů\"( 2010)."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Slunce, seno, jahody",
+      "To Sleep with Anger"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Zdeněk Troška. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1953",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D0S0"
+        ],
+        "status": "asserted",
+        "subject": "Zdeněk Troška"
+      }
+    ],
+    "note": "D0S0 states Zdeněk Troška was born May 18, 1953. Film comparison intentionally not solved.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "9e67f85213e76af9f4afb26fc27e1af18dad4ee66a28a3b66a3ce479a2ed2a76",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5683,
+        "cached_input_tokens": 3843,
+        "output_tokens": 526,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1838,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 526,
+          "output_tokens_details": {
+            "thinking_tokens": 242
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1838,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 526,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1838,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1838
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00066923
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

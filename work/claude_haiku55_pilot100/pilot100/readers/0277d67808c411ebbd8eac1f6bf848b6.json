@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director born first, Toto And Cleopatra or Land Of Peace?",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "Fernando Cerchio",
+        "text": "Fernando Cerchio (7 August 1914 – 19 August 1974) was an Italian film director and screenwriter."
+      },
+      {
+        "source_id": "D4S1",
+        "title": "Fernando Cerchio",
+        "text": "He directed 32 films between 1940 and 1972."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Toto and Cleopatra",
+      "Land of Peace"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Fernando Cerchio. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1914",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "Fernando Cerchio"
+      }
+    ],
+    "note": "D4S0 states Fernando Cerchio was born 7 August 1914. Film comparison not solved, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "83e82c92d98d19ef1760dbd72e129b6c83279abdf06493fcf877f1fdfc00763e",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5452,
+        "cached_input_tokens": 3843,
+        "output_tokens": 427,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1607,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 427,
+          "output_tokens_details": {
+            "thinking_tokens": 140
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1607,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 427,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1607,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1607
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00057353
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

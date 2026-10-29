@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Lassie Come Home\", \"Prairie Thunder\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Gypsy Colt is a 1954 Ansco Color film about an eponymous horse.\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S1\", \"text\": \"The films basic plot was taken from\\\" Lassie Come Home\\\".\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S2\", \"text\": \"A 60- minute version of\\\" Gypsy Colt\\\" was made available in 1967 as part of the weekly TV anthology\\\" Off to See the Wizard\\\".\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D1S0\", \"text\": \"Lassie Come Home is a 1943 Metro- Goldwyn- Mayer Technicolor feature film starring Roddy McDowall and canine actor, Pal, in a story about the profound bond between Yorkshire boy Joe Carraclough and his rough collie, Lassie.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S1\", \"text\": \"The film was directed by Fred M. Wilcox from a screenplay by Hugo Butler based upon the 1940 novel\\\" Lassie Come- Home\\\" by Eric Knight.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S2\", \"text\": \"The film was the first in a series of seven MGM films starring\\\" Lassie.\\\"\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S3\", \"text\": \"The original film saw a sequel,\\\" Son of Lassie\\\" in 1945 with five other films following at intervals through the 1940s.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S4\", \"text\": \"A British remake of the 1943 movie was released in 2005 as\\\" Lassie\\\" to moderate success.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S5\", \"text\": \"The film has been released to VHS and DVD.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D2S0\", \"text\": \"Prairie Thunder is a 1937 American Western film directed by B. Reeves Eason and written by Ed Earl Repp.\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S1\", \"text\": \"The film stars Dick Foran, Janet Shaw, Frank Orth, Wilfred Lucas, Albert J. Smith and Yakima Canutt.\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S2\", \"text\": \"The film was released by Warner Bros. on September 11, 1937.\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D3S0\", \"text\": \"Eric Mowbray Knight( April 10, 1897 – January 15, 1943) was an English novelist and screenwriter, who is mainly known for his 1940 novel\\\" Lassie Come- Home\\\", which introduced the fictional collie Lassie.\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D3S1\", \"text\": \"He took American citizenship in 1942 shortly before his death.\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D4S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D6S0\", \"text\": \"Dan Rhodes( born 1972) is an English writer, possibly best known for the novel\\\" Timoleon Vieta Come Home\\\"( 2003), a subversion of the popular\\\" Lassie Come Home\\\" movie.\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S1\", \"text\": \"He is also the author of( 2000), a collection of 101 stories, each consisting of exactly 101 words.\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S2\", \"text\": \"In 2010 he was awarded the E. M. Forster Award.\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D7S0\", \"text\": \"Richmond\\\" Rich\\\" Gosselin( born April 25, 1956) is a Canadian retired professional ice hockey player who played in the World Hockey Association( WHA) and the Swiss- A League.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S1\", \"text\": \"He was drafted in the seventh round of the 1976 NHL Amateur Draft by the Montreal Canadiens.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S2\", \"text\": \"Gosselin played three games with the Winnipeg Jets during the 1978 – 79 WHA season, after which he went overseas to play in Switzerland.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S3\", \"text\": \"Gosselin served as a head coach in various European leagues after his playing career ended.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S4\", \"text\": \"In Manitoba, he has coached the Eastman Midget' AAA' Selects, South East Prairie Thunder, and Steinbach Pistons junior hockey team.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S5\", \"text\": \"Gosselin coached the Prairie Thunder to a second- place finish at the 2009 Allan Cup.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D8S0\", \"text\": \"Fred McLeod Wilcox( December 22, 1907 – September 23, 1964) was an American motion picture director.\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S1\", \"text\": \"He worked for Metro- Goldwyn- Mayer for many years best remembered for directing\\\" Lassie Come Home\\\"( 1943) and\\\" Forbidden Planet\\\"( 1956).\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S2\", \"text\": \"These films were enshrined on the National Film Preservation Board's National Film Registry in 1993 and 2013 respectively.\", \"title\": \"Fred M. Wilcox (director)\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1956\", \"relation\": \"date of death (year)\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"B. Reeves Eason\"}], \"note\": \"D9S0 states Eason died June 9, 1956; the year is extracted. No film comparison made.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Lassie Come Home or Prairie Thunder?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S1\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S2\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D1S0\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S1\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S2\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S3\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S4\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S5\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D2S0\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S1\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S2\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D3S0\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D3S1\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D4S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D6S0\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S1\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S2\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D7S0\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S1\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S2\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S3\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S4\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S5\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D8S0\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S1\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S2\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D9S0\", \"title\": \"B. Reeves Eason\"}, {\"source_id\": \"D9S1\", \"title\": \"B. Reeves Eason\"}, {\"source_id\": \"D9S2\", \"title\": \"B. Reeves Eason\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Prairie Thunder\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\", \"DC6\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"September 23, 1964\", \"relation\": \"date of death\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Fred M. Wilcox\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC2\", \"object\": \"1956\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"B. Reeves Eason\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"B. Reeves Eason\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Prairie Thunder\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"Fred M. Wilcox\", \"relation\": \"directed by\", \"source_ids\": [\"D1S1\"], \"status\": \"asserted\", \"subject\": \"Lassie Come Home\"}, {\"depends_on\": [\"DC1\", \"DC2\"], \"id\": \"DC5\", \"object\": \"Fred M. Wilcox\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"B. Reeves Eason\"}, {\"depends_on\": [\"DC3\", \"DC4\", \"DC5\"], \"id\": \"DC6\", \"object\": \"Which film has the director who died earlier\", \"relation\": \"is the answer to\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Prairie Thunder\"}], \"note\": \"Wilcox death date from D8S0; Eason's 1956 death year rests on peer R1, whose source D9S0 text was not supplied.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Lassie Come Home\", \"Prairie Thunder\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Gypsy Colt is a 1954 Ansco Color film about an eponymous horse.\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S1\", \"text\": \"The films basic plot was taken from\\\" Lassie Come Home\\\".\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S2\", \"text\": \"A 60- minute version of\\\" Gypsy Colt\\\" was made available in 1967 as part of the weekly TV anthology\\\" Off to See the Wizard\\\".\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D1S0\", \"text\": \"Lassie Come Home is a 1943 Metro- Goldwyn- Mayer Technicolor feature film starring Roddy McDowall and canine actor, Pal, in a story about the profound bond between Yorkshire boy Joe Carraclough and his rough collie, Lassie.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S1\", \"text\": \"The film was directed by Fred M. Wilcox from a screenplay by Hugo Butler based upon the 1940 novel\\\" Lassie Come- Home\\\" by Eric Knight.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S2\", \"text\": \"The film was the first in a series of seven MGM films starring\\\" Lassie.\\\"\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S3\", \"text\": \"The original film saw a sequel,\\\" Son of Lassie\\\" in 1945 with five other films following at intervals through the 1940s.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S4\", \"text\": \"A British remake of the 1943 movie was released in 2005 as\\\" Lassie\\\" to moderate success.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S5\", \"text\": \"The film has been released to VHS and DVD.\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D2S0\", \"text\": \"Prairie Thunder is a 1937 American Western film directed by B. Reeves Eason and written by Ed Earl Repp.\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S1\", \"text\": \"The film stars Dick Foran, Janet Shaw, Frank Orth, Wilfred Lucas, Albert J. Smith and Yakima Canutt.\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S2\", \"text\": \"The film was released by Warner Bros. on September 11, 1937.\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D3S0\", \"text\": \"Eric Mowbray Knight( April 10, 1897 – January 15, 1943) was an English novelist and screenwriter, who is mainly known for his 1940 novel\\\" Lassie Come- Home\\\", which introduced the fictional collie Lassie.\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D3S1\", \"text\": \"He took American citizenship in 1942 shortly before his death.\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D4S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D6S0\", \"text\": \"Dan Rhodes( born 1972) is an English writer, possibly best known for the novel\\\" Timoleon Vieta Come Home\\\"( 2003), a subversion of the popular\\\" Lassie Come Home\\\" movie.\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S1\", \"text\": \"He is also the author of( 2000), a collection of 101 stories, each consisting of exactly 101 words.\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S2\", \"text\": \"In 2010 he was awarded the E. M. Forster Award.\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D7S0\", \"text\": \"Richmond\\\" Rich\\\" Gosselin( born April 25, 1956) is a Canadian retired professional ice hockey player who played in the World Hockey Association( WHA) and the Swiss- A League.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S1\", \"text\": \"He was drafted in the seventh round of the 1976 NHL Amateur Draft by the Montreal Canadiens.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S2\", \"text\": \"Gosselin played three games with the Winnipeg Jets during the 1978 – 79 WHA season, after which he went overseas to play in Switzerland.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S3\", \"text\": \"Gosselin served as a head coach in various European leagues after his playing career ended.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S4\", \"text\": \"In Manitoba, he has coached the Eastman Midget' AAA' Selects, South East Prairie Thunder, and Steinbach Pistons junior hockey team.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S5\", \"text\": \"Gosselin coached the Prairie Thunder to a second- place finish at the 2009 Allan Cup.\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D8S0\", \"text\": \"Fred McLeod Wilcox( December 22, 1907 – September 23, 1964) was an American motion picture director.\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S1\", \"text\": \"He worked for Metro- Goldwyn- Mayer for many years best remembered for directing\\\" Lassie Come Home\\\"( 1943) and\\\" Forbidden Planet\\\"( 1956).\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S2\", \"text\": \"These films were enshrined on the National Film Preservation Board's National Film Registry in 1993 and 2013 respectively.\", \"title\": \"Fred M. Wilcox (director)\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"Prairie Thunder\", \"answer_claim_ids\": [\"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"September 23, 1964\", \"relation\": \"date of death\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Fred M. Wilcox\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Fred M. Wilcox\", \"relation\": \"directed by\", \"source_ids\": [\"D1S1\"], \"status\": \"asserted\", \"subject\": \"Lassie Come Home\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"B. Reeves Eason\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Prairie Thunder\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1956\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"B. Reeves Eason\"}, {\"depends_on\": [\"V1\", \"V4\"], \"id\": \"V5\", \"object\": \"Fred M. Wilcox\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"B. Reeves Eason\"}], \"note\": \"Eason's 1956 death year rests on peer R1; D9S0 text not supplied, so unverified here.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Lassie Come Home or Prairie Thunder?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S1\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D0S2\", \"title\": \"Gypsy Colt\"}, {\"source_id\": \"D1S0\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S1\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S2\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S3\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S4\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D1S5\", \"title\": \"Lassie Come Home\"}, {\"source_id\": \"D2S0\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S1\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D2S2\", \"title\": \"Prairie Thunder\"}, {\"source_id\": \"D3S0\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D3S1\", \"title\": \"Eric Knight\"}, {\"source_id\": \"D4S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D4S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D6S0\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S1\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D6S2\", \"title\": \"Dan Rhodes\"}, {\"source_id\": \"D7S0\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S1\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S2\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S3\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S4\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D7S5\", \"title\": \"Rich Gosselin\"}, {\"source_id\": \"D8S0\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S1\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D8S2\", \"title\": \"Fred M. Wilcox (director)\"}, {\"source_id\": \"D9S0\", \"title\": \"B. Reeves Eason\"}, {\"source_id\": \"D9S1\", \"title\": \"B. Reeves Eason\"}, {\"source_id\": \"D9S2\", \"title\": \"B. Reeves Eason\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

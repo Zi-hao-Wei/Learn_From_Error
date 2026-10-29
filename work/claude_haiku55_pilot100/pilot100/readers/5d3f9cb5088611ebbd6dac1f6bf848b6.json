@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director who died later, Revenge Of The Snakes or The Colditz Story?",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "Guy Hamilton",
+        "text": "Mervyn Ian Guy Hamilton, DSC( 16 September 1922 – 20 April 2016) was an English film director."
+      },
+      {
+        "source_id": "D4S1",
+        "title": "Guy Hamilton",
+        "text": "He directed 22 films from the 1950s to the 1980s, including four James Bond films."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Revenge of the Snakes",
+      "The Colditz Story"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Guy Hamilton. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "2016",
+        "relation": "date of death (year)",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "Guy Hamilton"
+      }
+    ],
+    "note": "D4S0 gives Guy Hamilton's death date as 20 April 2016; extracted year only, film comparison not solved.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "276552bd76280b6d6599d39db5a40252538ec6839ca8f61347d96f2c662bb904",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5466,
+        "cached_input_tokens": 3843,
+        "output_tokens": 477,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1621,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 477,
+          "output_tokens_details": {
+            "thinking_tokens": 187
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1621,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 477,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1621,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1621
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00060133
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Folly to Be Wise\", \"The Jerk\"], \"documents\": [{\"source_id\": \"D9S0\", \"text\": \"Carl Reiner( born March 20, 1922) is an American comedian, actor, director, screenwriter, and publisher whose career spans seven decades.\", \"title\": \"Carl Reiner\"}, {\"source_id\": \"D9S1\", \"text\": \"During the early years of television comedy from 1950 to 1957, he co-wrote and acted on\\\" Caesar's Hour\\\" and\\\" Your Show of Shows\\\", starring Sid Caesar.\", \"title\": \"Carl Reiner\"}, {\"source_id\": \"D9S2\", \"text\": \"In the 1960s, Reiner was best known as the creator, producer, writer, and actor on\\\" The Dick Van Dyke Show\\\".\", \"title\": \"Carl Reiner\"}, {\"source_id\": \"D9S3\", \"text\": \"He also had great success as a film director and writer and in the 1970s and 1980s co-wrote and directed some of Steve Martin's most successful films, including 1979's\\\" The Jerk\\\".\", \"title\": \"Carl Reiner\"}, {\"source_id\": \"D9S4\", \"text\": \"Reiner formed a comedy duo with Mel Brooks in\\\" 2000 Year Old Man\\\" and acted in films such as\\\" The Russians Are Coming, the Russians Are Coming\\\"( 1966) and the\\\" Ocean's\\\" film series( 2001 – 2007).\", \"title\": \"Carl Reiner\"}, {\"source_id\": \"D9S5\", \"text\": \"He has also directed notable comedies such as\\\" Where's Poppa?\\\"( 1970),\\\" The Jerk\\\"( 1979), and\\\" All of Me\\\"( 1984).\", \"title\": \"Carl Reiner\"}, {\"source_id\": \"D9S6\", \"text\": \"Reiner has won nine Emmy Awards and one Grammy Award during his career.\", \"title\": \"Carl Reiner\"}, {\"source_id\": \"D9S7\", \"text\": \"He is the father of actor and director Rob Reiner and author Annie Reiner and the grandfather of Tracy Reiner.\", \"title\": \"Carl Reiner\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who was born first, Folly To Be Wise or The Jerk?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of birth of Carl Reiner. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"I as in Icarus\", \"Move Over, Darling\"], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Henri Verneuil, born Ashot Malakian( 15 October 1920 – 11 January 2002), was a French- Armenian playwright and filmmaker, who made a successful career in France.\", \"title\": \"Henri Verneuil\"}, {\"source_id\": \"D1S1\", \"text\": \"He was nominated for Oscar and Palme d' Or awards, and won Locarno International Film Festival, Edgar Allan Poe Awards, French Legion of Honor, Golden Globe Award, French National Academy of Cinema and Honorary Cesar awards.\", \"title\": \"Henri Verneuil\"}, {\"source_id\": \"D1S2\", \"text\": \"According to one obituary: For exactly 40 years, the prolific Verneuil made movies as mainstream and commercial as any to be found in America or Britain.\", \"title\": \"Henri Verneuil\"}, {\"source_id\": \"D1S3\", \"text\": \"In his best period – the 1950s and 1960s – he delivered films in the\\\" tradition of quality\\\" so despised by the Nouvelle Vague.\", \"title\": \"Henri Verneuil\"}, {\"source_id\": \"D1S4\", \"text\": \"Many of them proved excellent vehicles for old- timers Jean Gabin and Fernandel, and newcomers such as Jean- Paul Belmondo and Alain Delon.\", \"title\": \"Henri Verneuil\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director died earlier, I As In Icarus or Move Over, Darling?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of Henri Verneuil. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director died later, The Wife Of An Important Man or Jänken?",
+    "documents": [
+      {
+        "source_id": "D8S0",
+        "title": "Lars Lennart Forsberg",
+        "text": "Lars Lennart Forsberg( 31 July 1933 – 3 January 2012) was a Swedish film director and screenwriter."
+      },
+      {
+        "source_id": "D8S1",
+        "title": "Lars Lennart Forsberg",
+        "text": "At the 7th Guldbagge Awards his film\" Mistreatment\" won the awards for Best Film and Best Director."
+      },
+      {
+        "source_id": "D8S2",
+        "title": "Lars Lennart Forsberg",
+        "text": "He directed 20 films between 1969 and 2005."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Wife of an Important Man",
+      "Jänken"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Lars Lennart Forsberg. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "2012",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D8S0"
+        ],
+        "status": "asserted",
+        "subject": "Lars Lennart Forsberg"
+      }
+    ],
+    "note": "D8S0 gives Lars Lennart Forsberg's death date as 3 January 2012, so the year is 2012.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "25c2969b93fecd63b4401b5c40c0b48792dc94aca078a8a40fef3399b9959d49",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5554,
+        "cached_input_tokens": 3843,
+        "output_tokens": 503,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1709,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 503,
+          "output_tokens_details": {
+            "thinking_tokens": 212
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1709,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 503,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1709,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1709
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00063193
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

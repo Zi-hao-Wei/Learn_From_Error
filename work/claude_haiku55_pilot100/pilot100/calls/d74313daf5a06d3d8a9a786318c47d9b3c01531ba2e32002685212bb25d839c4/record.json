@@ -1,0 +1,139 @@
+{
+  "key": "d74313daf5a06d3d8a9a786318c47d9b3c01531ba2e32002685212bb25d839c4",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Alf, Bill and Fred",
+        "relation": "director",
+        "object": "Bob Godfrey",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Act of Violence",
+        "relation": "director",
+        "object": "Fred Zinnemann",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Fred Zinnemann",
+        "relation": "date of death",
+        "object": "March 14, 1997",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Bob Godfrey",
+        "relation": "date of death (year)",
+        "object": "1995",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Bob Godfrey",
+        "relation": "died before Fred Zinnemann",
+        "object": "1995 precedes 1997",
+        "source_ids": [],
+        "depends_on": [
+          "F3",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Alf, Bill and Fred",
+    "answer_claim_ids": [
+      "F1",
+      "F2",
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [],
+    "note": "Godfrey's 1995 death is unsourced here (D2S0 not supplied), relying on peer R1. Zinnemann's 1997 death is source-backed by D8S0.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13759,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1443,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9914,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1443,
+      "output_tokens_details": {
+        "thinking_tokens": 828
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9914,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1443,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 9914,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9914
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0027429299999999998
+  },
+  "elapsed_seconds": 7.092753887176514,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "b64b67b5-4302-4947-8292-fefded5bb6d9",
+  "model": "claude-haiku-5-5"
+}

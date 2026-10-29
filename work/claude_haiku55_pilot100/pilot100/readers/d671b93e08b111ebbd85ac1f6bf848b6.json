@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director died earlier, Beast Of The Yellow Night or Shocking Dark?",
+    "documents": [
+      {
+        "source_id": "D0S0",
+        "title": "Eddie Romero",
+        "text": "Edgar Sinco Romero( July 7, 1924 – May 28, 2013) was a Filipino film director, film producer and screenwriter."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Beast of the Yellow Night",
+      "Shocking Dark"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Eddie Romero. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "2013",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D0S0"
+        ],
+        "status": "asserted",
+        "subject": "Eddie Romero"
+      }
+    ],
+    "note": "Source D0S0 gives Eddie Romero's death date as May 28, 2013.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "aa84de6232d5d18db037e58f83fdd0819ebba748f9c3b42b40bb74261a1620fd",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5399,
+        "cached_input_tokens": 3843,
+        "output_tokens": 422,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1554,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 422,
+          "output_tokens_details": {
+            "thinking_tokens": 152
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1554,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 422,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1554,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1554
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00056043
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

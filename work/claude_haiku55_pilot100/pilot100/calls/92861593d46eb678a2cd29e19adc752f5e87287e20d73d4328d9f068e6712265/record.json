@@ -1,0 +1,139 @@
+{
+  "key": "92861593d46eb678a2cd29e19adc752f5e87287e20d73d4328d9f068e6712265",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Shocking Dark",
+        "relation": "directed by",
+        "object": "Bruno Mattei",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Bruno Mattei",
+        "relation": "death date",
+        "object": "21 May 2007",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Beast of the Yellow Night",
+        "relation": "directed by",
+        "object": "Eddie Romero",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "Eddie Romero",
+        "relation": "death year",
+        "object": "2013",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "D5",
+        "subject": "Bruno Mattei",
+        "relation": "died earlier than",
+        "object": "Eddie Romero",
+        "source_ids": [],
+        "depends_on": [
+          "D2",
+          "D4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Shocking Dark",
+    "answer_claim_ids": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ],
+    "retract_ids": [],
+    "note": "Mattei died 2007 (D3S0). Romero's 2013 death rests on peer R1; D0S0 was not delivered, so it is unverified.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 15348,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1561,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11503,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1561,
+      "output_tokens_details": {
+        "thinking_tokens": 972
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11503,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1561,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 11503,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11503
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00311973
+  },
+  "elapsed_seconds": 7.767706871032715,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "df5f308b-c6ee-481b-8d96-8c37999ede33",
+  "model": "claude-haiku-5-5"
+}

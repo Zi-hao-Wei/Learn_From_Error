@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Valentin the Good\", \"A Daughter of Two Worlds\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Two Worlds is a 2007 French comedy film directed by Daniel Cohen.\", \"title\": \"Two Worlds (2007 film)\"}, {\"source_id\": \"D2S0\", \"text\": \"Valentin the Good is a 1942 Czech comedy film directed by Martin Frič.\", \"title\": \"Valentin the Good\"}, {\"source_id\": \"D3S0\", \"text\": \"Paw( also known as Boy of Two Worlds) is a 1959 Danish film directed by Astrid Henning- Jensen.\", \"title\": \"Paw (film)\"}, {\"source_id\": \"D4S0\", \"text\": \"A Tale of Two Worlds is a 1921 American silent drama film produced and distributed by Goldwyn Pictures and directed by Frank Lloyd.\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S1\", \"text\": \"The film stars several well- known actors including Leatrice Joy, Wallace Beery, Edythe Chapman, and J. Frank Glendon.\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S2\", \"text\": \"The film has been preserved at the Library of Congress.\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D5S0\", \"text\": \"John the Good( or\\\" Buono\\\") was Archbishop of Milan from c. 641 to 669.\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D5S1\", \"text\": \"He is honoured as a Saint in the Catholic Church and his feast day is on January 15.\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D6S0\", \"text\": \"Martin Frič( 29 March 1902 – 26 August 1968) was a Czech film director, screenwriter and actor.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S1\", \"text\": \"He had more than 100 directing credits between 1929 and 1968, including feature films, shorts and documentary films.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S2\", \"text\": \"Throughout his life, Frič struggled with alcoholism.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S3\", \"text\": \"On the day of the Warsaw Pact invasion of Czechoslovakia in 1968, he attempted suicide, after battling cancer.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S4\", \"text\": \"He died in the hospital five days later.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D7S0\", \"text\": \"A Daughter of Two Worlds is a surviving 1920 silent film adventure drama directed by James Young and starring Norma Talmadge, Jack Crosby, and Virginia Lee.\", \"title\": \"A Daughter of Two Worlds\"}, {\"source_id\": \"D8S0\", \"text\": \"Two Worlds is the German version of an English- language film directed by Ewald André Dupont.\", \"title\": \"Two Worlds (1930 German film)\"}, {\"source_id\": \"D9S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"James Young (January 1, 1872 – June 9, 1948) was an American film director, actor and screenwriter of the silent era.\", \"title\": \"James Young (director)\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1970\", \"relation\": \"died in year\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"James Young (director)\"}], \"note\": \"D1S0 gives the death date as June 9, 1970. Film comparison not solved, per task.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died later, Valentin The Good or A Daughter Of Two Worlds?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Two Worlds (2007 film)\"}, {\"source_id\": \"D1S0\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S1\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S2\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S3\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S4\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S5\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S6\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D2S0\", \"title\": \"Valentin the Good\"}, {\"source_id\": \"D3S0\", \"title\": \"Paw (film)\"}, {\"source_id\": \"D4S0\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S1\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S2\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D5S0\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D5S1\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D6S0\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S1\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S2\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S3\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S4\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D7S0\", \"title\": \"A Daughter of Two Worlds\"}, {\"source_id\": \"D8S0\", \"title\": \"Two Worlds (1930 German film)\"}, {\"source_id\": \"D9S0\", \"title\": \"Ben Palmer\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Valentin the Good\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC4\", \"DC5\", \"DC6\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"26 August 1968\", \"relation\": \"died on\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Martin Frič\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"June 9, 1948\", \"relation\": \"died on\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"James Young (director)\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC3\", \"object\": \"D1S0 gives death date June 9, 1948\", \"relation\": \"conflicts with\", \"source_ids\": [\"D1S0\"], \"status\": \"disputed\", \"subject\": \"peer claim R1 (James Young died in 1970)\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"Martin Frič\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Valentin the Good\"}, {\"depends_on\": [], \"id\": \"DC5\", \"object\": \"James Young (director)\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"A Daughter of Two Worlds\"}, {\"depends_on\": [\"DC1\", \"DC2\", \"DC4\", \"DC5\"], \"id\": \"DC6\", \"object\": \"A Daughter of Two Worlds director James Young\", \"relation\": \"died later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Valentin the Good director Martin Frič\"}], \"note\": \"Peer R1 misstates D1S0; source gives Young's death as June 9, 1948. Frič (1968) died later.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Valentin the Good\", \"A Daughter of Two Worlds\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Two Worlds is a 2007 French comedy film directed by Daniel Cohen.\", \"title\": \"Two Worlds (2007 film)\"}, {\"source_id\": \"D2S0\", \"text\": \"Valentin the Good is a 1942 Czech comedy film directed by Martin Frič.\", \"title\": \"Valentin the Good\"}, {\"source_id\": \"D3S0\", \"text\": \"Paw( also known as Boy of Two Worlds) is a 1959 Danish film directed by Astrid Henning- Jensen.\", \"title\": \"Paw (film)\"}, {\"source_id\": \"D4S0\", \"text\": \"A Tale of Two Worlds is a 1921 American silent drama film produced and distributed by Goldwyn Pictures and directed by Frank Lloyd.\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S1\", \"text\": \"The film stars several well- known actors including Leatrice Joy, Wallace Beery, Edythe Chapman, and J. Frank Glendon.\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S2\", \"text\": \"The film has been preserved at the Library of Congress.\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D5S0\", \"text\": \"John the Good( or\\\" Buono\\\") was Archbishop of Milan from c. 641 to 669.\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D5S1\", \"text\": \"He is honoured as a Saint in the Catholic Church and his feast day is on January 15.\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D6S0\", \"text\": \"Martin Frič( 29 March 1902 – 26 August 1968) was a Czech film director, screenwriter and actor.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S1\", \"text\": \"He had more than 100 directing credits between 1929 and 1968, including feature films, shorts and documentary films.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S2\", \"text\": \"Throughout his life, Frič struggled with alcoholism.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S3\", \"text\": \"On the day of the Warsaw Pact invasion of Czechoslovakia in 1968, he attempted suicide, after battling cancer.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S4\", \"text\": \"He died in the hospital five days later.\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D7S0\", \"text\": \"A Daughter of Two Worlds is a surviving 1920 silent film adventure drama directed by James Young and starring Norma Talmadge, Jack Crosby, and Virginia Lee.\", \"title\": \"A Daughter of Two Worlds\"}, {\"source_id\": \"D8S0\", \"text\": \"Two Worlds is the German version of an English- language film directed by Ewald André Dupont.\", \"title\": \"Two Worlds (1930 German film)\"}, {\"source_id\": \"D9S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"James Young (January 1, 1872 – June 9, 1948) was an American film director, actor and screenwriter of the silent era.\", \"title\": \"James Young (director)\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"Valentin the Good\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"26 August 1968\", \"relation\": \"died on\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Martin Frič\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"June 9, 1948\", \"relation\": \"died on\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"James Young (director)\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Martin Frič\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Valentin the Good\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"James Young (director)\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"A Daughter of Two Worlds\"}, {\"depends_on\": [\"V1\", \"V2\", \"V3\", \"V4\"], \"id\": \"V5\", \"object\": \"A Daughter of Two Worlds director James Young\", \"relation\": \"died later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Valentin the Good director Martin Frič\"}, {\"depends_on\": [], \"id\": \"V6\", \"object\": \"D1S0 gives death date June 9, 1948\", \"relation\": \"conflicts with\", \"source_ids\": [\"D1S0\"], \"status\": \"disputed\", \"subject\": \"peer claim R1 (James Young died in 1970)\"}], \"note\": \"Peer R1 misstates D1S0; Young died 1948. Frič died 1968, so Valentin the Good's director died later.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who died later, Valentin The Good or A Daughter Of Two Worlds?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Two Worlds (2007 film)\"}, {\"source_id\": \"D1S0\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S1\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S2\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S3\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S4\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S5\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D1S6\", \"title\": \"James Young (director)\"}, {\"source_id\": \"D2S0\", \"title\": \"Valentin the Good\"}, {\"source_id\": \"D3S0\", \"title\": \"Paw (film)\"}, {\"source_id\": \"D4S0\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S1\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D4S2\", \"title\": \"A Tale of Two Worlds\"}, {\"source_id\": \"D5S0\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D5S1\", \"title\": \"John the Good (bishop of Milan)\"}, {\"source_id\": \"D6S0\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S1\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S2\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S3\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D6S4\", \"title\": \"Martin Frič\"}, {\"source_id\": \"D7S0\", \"title\": \"A Daughter of Two Worlds\"}, {\"source_id\": \"D8S0\", \"title\": \"Two Worlds (1930 German film)\"}, {\"source_id\": \"D9S0\", \"title\": \"Ben Palmer\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

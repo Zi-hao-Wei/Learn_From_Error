@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Invasion of the Bee Girls\", \"Children, Mother, and the General\"], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Denis Sanders( January 21, 1929 – December 10, 1987) was an American film director, screenwriter and producer who directed the debut performances of Robert Redford, George Hamilton, Sydney Pollack and Tom Skerritt in the 1962 film\\\" War Hunt\\\".\", \"title\": \"Denis Sanders\"}, {\"source_id\": \"D1S1\", \"text\": \"He won two Academy Awards, the first for Best Short Subject in 1955 for\\\" A Time Out of War\\\" that had served as his master's degree thesis at UCLA and which he co-scripted with his brother Terry Sanders; and the second for Best Documentary in 1970 for\\\" Czechoslovakia 1968\\\".\", \"title\": \"Denis Sanders\"}, {\"source_id\": \"D1S2\", \"text\": \"In 1958, he teamed up again with Terry Sanders to adapt Norman Mailer's World War II novel\\\" The Naked and the Dead\\\".\", \"title\": \"Denis Sanders\"}, {\"source_id\": \"D1S3\", \"text\": \"He was born in New York City and died from a heart attack in San Diego, California, where he was professor and film maker in residence at San Diego State University.\", \"title\": \"Denis Sanders\"}, {\"source_id\": \"D1S4\", \"text\": \"His daughter, Victoria Sanders, is a literary agent and film producer.\", \"title\": \"Denis Sanders\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who died later, Invasion Of The Bee Girls or Children, Mother, And The General?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of Denis Sanders. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,159 @@
+{
+  "key": "5bdfd4409b9056d06db036fc59fbffc4a51db4888a33bc042849d288f4902524",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "The Secret Bride",
+        "relation": "director",
+        "object": "William Dieterle",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "William Dieterle",
+        "relation": "date of birth",
+        "object": "July 15, 1893",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Too Many Wives (1937 film)",
+        "relation": "director",
+        "object": "Ben Holmes",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Ben Holmes",
+        "relation": "date of birth",
+        "object": "November 6, 1890",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "William Dieterle",
+        "relation": "born later than",
+        "object": "Ben Holmes",
+        "source_ids": [],
+        "depends_on": [
+          "V2",
+          "V4"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "V6",
+        "subject": "Too Many Wives (1933 film)",
+        "relation": "director",
+        "object": "George King",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V7",
+        "subject": "George King",
+        "relation": "date of birth",
+        "object": "not stated in supplied sources",
+        "source_ids": [],
+        "depends_on": [],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Secret Bride",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "retract_ids": [],
+    "note": "Peer DC1–DC4 verified against D3S0, D1S0, D8S0, D4S0. 1933 film director's birth date absent; 1937 film used.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 8051,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1461,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4206,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1461,
+      "output_tokens_details": {
+        "thinking_tokens": 738
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4206,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1461,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 4206,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4206
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00161033
+  },
+  "elapsed_seconds": 6.8028271198272705,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "5769efc0-cee3-48df-a70f-b53178b6d506",
+  "model": "claude-haiku-5-5"
+}

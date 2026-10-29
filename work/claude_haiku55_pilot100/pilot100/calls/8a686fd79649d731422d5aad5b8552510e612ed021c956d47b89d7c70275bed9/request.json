@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Garde à Vue\", \"Ivide Thudangunnu\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ivide Thudangunnu is a 1984 Indian Malayalam- language crime thriller film directed by J. Sasikumar, written by S. L. Puram Sadanandan and produced by Mohan Sharma.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S1\", \"text\": \"The movie stars Mohanlal, Sukumari, Rahman, Rohini, and Balan K. Nair.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S2\", \"text\": \"The film features music composed by Johnson.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S3\", \"text\": \"\\\" Ivide Thudangunnu\\\" was a major commercial success at the box office and a landmark film in Mohanlal's career.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S4\", \"text\": \"The movie is a remake of the 1983 Kannada film\\\" Aasha\\\".\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D1S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D3S0\", \"text\": \"Garde à Vue( also known as The Inquisitor) is a 1981 French psychological crime drama directed by Claude Miller and starring Romy Schneider, Michel Serrault, Lino Ventura and Guy Marchand.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S1\", \"text\": \"It is based on the British novel\\\" Brainwash\\\", by John Wainwright.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S2\", \"text\": \"It won the César Award for Best Writing, Best Actor and Best Supporting Actor.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S3\", \"text\": \"The film had 2,098,038 admissions in France and was the 17th- most- attended film of the year.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D4S0\", \"text\": \"Nambiathusseril Varkey John( 14 October 1927 – 17 July 2014), better known by his screen name Sasikumar, was an Indian film director who worked in Malayalam cinema.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S1\", \"text\": \"One of the most prolific directors in world cinema, he has directed more than 141 films in his career which began in the mid-1960s.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S2\", \"text\": \"He is often referred to as Hitmaker Sasikumar due to the commercial success of his films.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S3\", \"text\": \"Sasikumar holds three world records: the records for most films( 141), most films having the same actor as hero( Prem Nazir in 84 films) and the most films directed in a year( 15 films in 1977).\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S4\", \"text\": \"He died in 2014 at the age of 86.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D5S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D7S0\", \"text\": \"Catherine I( born, later known as Marta Samuilovna Skavronskaya; –) was the second wife of Peter the Great and Empress of Russia from 1725 until her death.\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D8S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D9S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1942\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Claude Miller\"}], \"note\": \"D6S0 gives Claude Miller's birth date as 20 February 1942. Film comparison not solved, per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Garde à Vue\", \"answer_claim_ids\": [\"D6\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"J. Sasikumar\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Ivide Thudangunnu\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"14 October 1927\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"J. Sasikumar\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Claude Miller\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Garde à Vue\"}, {\"depends_on\": [\"R1\"], \"id\": \"D4\", \"object\": \"1942\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Miller\"}, {\"depends_on\": [\"D2\", \"D4\"], \"id\": \"D5\", \"object\": \"J. Sasikumar\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Miller\"}, {\"depends_on\": [\"D1\", \"D3\", \"D5\"], \"id\": \"D6\", \"object\": \"Ivide Thudangunnu\", \"relation\": \"director born later than director of\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Garde à Vue\"}], \"note\": \"Sasikumar born 1927 (D4S0). Miller's 1942 birth year rests on Reader's R1; its source D6S0 is not in my documents.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born later, Garde À Vue or Ivide Thudangunnu?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S1\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S2\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S3\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S4\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D1S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D3S0\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S1\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S2\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S3\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D4S0\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S1\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S2\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S3\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S4\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D5S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D6S0\", \"title\": \"Claude Miller\"}, {\"source_id\": \"D7S0\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D8S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D9S0\", \"title\": \"Hassan Zee\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Garde à Vue\", \"answer_claim_ids\": [\"V5\", \"V6\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"14 October 1927\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"J. Sasikumar\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"J. Sasikumar\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Ivide Thudangunnu\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Claude Miller\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Garde à Vue\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1942\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Miller\"}, {\"depends_on\": [\"V1\", \"V4\"], \"id\": \"V5\", \"object\": \"J. Sasikumar\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Miller\"}, {\"depends_on\": [\"V2\", \"V3\", \"V5\"], \"id\": \"V6\", \"object\": \"Ivide Thudangunnu\", \"relation\": \"director born later than director of\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Garde à Vue\"}], \"note\": \"Sasikumar born 1927 (D4S0). Miller's 1942 birth year rests on R1, whose source D6S0 is absent from my documents.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Garde à Vue\", \"Ivide Thudangunnu\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ivide Thudangunnu is a 1984 Indian Malayalam- language crime thriller film directed by J. Sasikumar, written by S. L. Puram Sadanandan and produced by Mohan Sharma.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S1\", \"text\": \"The movie stars Mohanlal, Sukumari, Rahman, Rohini, and Balan K. Nair.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S2\", \"text\": \"The film features music composed by Johnson.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S3\", \"text\": \"\\\" Ivide Thudangunnu\\\" was a major commercial success at the box office and a landmark film in Mohanlal's career.\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S4\", \"text\": \"The movie is a remake of the 1983 Kannada film\\\" Aasha\\\".\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D1S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D3S0\", \"text\": \"Garde à Vue( also known as The Inquisitor) is a 1981 French psychological crime drama directed by Claude Miller and starring Romy Schneider, Michel Serrault, Lino Ventura and Guy Marchand.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S1\", \"text\": \"It is based on the British novel\\\" Brainwash\\\", by John Wainwright.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S2\", \"text\": \"It won the César Award for Best Writing, Best Actor and Best Supporting Actor.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S3\", \"text\": \"The film had 2,098,038 admissions in France and was the 17th- most- attended film of the year.\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D4S0\", \"text\": \"Nambiathusseril Varkey John( 14 October 1927 – 17 July 2014), better known by his screen name Sasikumar, was an Indian film director who worked in Malayalam cinema.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S1\", \"text\": \"One of the most prolific directors in world cinema, he has directed more than 141 films in his career which began in the mid-1960s.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S2\", \"text\": \"He is often referred to as Hitmaker Sasikumar due to the commercial success of his films.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S3\", \"text\": \"Sasikumar holds three world records: the records for most films( 141), most films having the same actor as hero( Prem Nazir in 84 films) and the most films directed in a year( 15 films in 1977).\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S4\", \"text\": \"He died in 2014 at the age of 86.\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D5S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D7S0\", \"text\": \"Catherine I( born, later known as Marta Samuilovna Skavronskaya; –) was the second wife of Peter the Great and Empress of Russia from 1725 until her death.\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D8S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D9S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Garde à Vue\", \"answer_claim_ids\": [\"U6\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"J. Sasikumar\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Ivide Thudangunnu\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"14 October 1927\", \"relation\": \"date of birth\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"J. Sasikumar\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Claude Miller\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Garde à Vue\"}, {\"depends_on\": [\"R1\"], \"id\": \"U4\", \"object\": \"1942\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Miller\"}, {\"depends_on\": [\"U2\", \"U4\"], \"id\": \"U5\", \"object\": \"J. Sasikumar\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Miller\"}, {\"depends_on\": [\"U1\", \"U3\", \"U5\"], \"id\": \"U6\", \"object\": \"Ivide Thudangunnu\", \"relation\": \"director born later than director of\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Garde à Vue\"}], \"note\": \"Sasikumar born 1927 (D4S0). Miller's 1942 birth year rests on peer R1; its source D6S0 is not in my documents.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born later, Garde À Vue or Ivide Thudangunnu?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S1\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S2\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S3\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D0S4\", \"title\": \"Ivide Thudangunnu\"}, {\"source_id\": \"D1S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D3S0\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S1\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S2\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D3S3\", \"title\": \"Garde à Vue\"}, {\"source_id\": \"D4S0\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S1\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S2\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S3\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D4S4\", \"title\": \"J. Sasikumar\"}, {\"source_id\": \"D5S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D6S0\", \"title\": \"Claude Miller\"}, {\"source_id\": \"D7S0\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D8S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D9S0\", \"title\": \"Hassan Zee\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

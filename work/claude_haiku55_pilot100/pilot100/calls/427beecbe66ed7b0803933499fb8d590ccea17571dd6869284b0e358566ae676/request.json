@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Goose Woman\", \"You Can No Longer Remain Silent\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Goose Woman is a 1925 silent film drama directed by Clarence Brown and starring Louise Dresser with Jack Pickford as her son.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S1\", \"text\": \"The film was released by Universal Pictures.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S2\", \"text\": \"The Rex Beach short story is based in part on the then already sensational Hall- Mills murder case in which a woman named Jane Gibson is described as a pig woman because of the pigs she raised on her property.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S3\", \"text\": \"Both critics and audiences favorably received the film.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S4\", \"text\": \"\\\" The Goose Woman\\\" was remade in 1933 as\\\" The Past of Mary Holmes\\\" featuring Helen MacKellar and Jean Arthur.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D1S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"text\": \"Clarence Leon Brown( May 10, 1890 – August 17, 1987) was an American film director.\", \"title\": \"Clarence Brown\"}, {\"source_id\": \"D3S0\", \"text\": \"Once You're Born You Can No Longer Hide is a 2005 Italian drama film directed by Marco Tullio Giordana.\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D3S1\", \"text\": \"The film concerns undocumented migration to Italy via the Mediterranean Sea.\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D5S0\", \"text\": \"The Goose Girl is a 1957 West German family film directed by Fritz Genschow and starring Rita- Maria Nowotny, Renée Stobrawa and Renate Fischer.\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"It is based on the fairy tale\\\" The Goose Girl\\\" by the Brothers Grimm.\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D6S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"text\": \"The Past of Mary Holmes is a 1933 American pre-Code drama film, directed by Slavko Vorkapich and Harlan Thompson, and released by RKO.\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D7S1\", \"text\": \"The film is a remake of the silent film\\\" The Goose Woman\\\"( 1925), which is based on a short story by Rex Beach, partly based on the Hall- Mills murder case.\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D8S0\", \"text\": \"William Saluga( born September 16, 1937) is an American comedian and founding member of the improvisational comedy troupe Ace Trucking Company.\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S1\", \"text\": \"He has appeared on several television programs, including\\\" Seinfeld\\\".\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S2\", \"text\": \"Youngstown, Ohio, native Saluga is best known for his cigar- smoking, zoot- suit- wearing television character Raymond J. Johnson Jr., famous for his catchphrase\\\" You can call me Ray, or you can call me Jay, or you can call me …\\\"\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S3\", \"text\": \"The character then proceeds to list almost every conceivable permutation of his name before finishing with\\\" … but you does n't has to call me Johnson!\\\"\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D9S0\", \"text\": \"You Can No Longer Remain Silent( German: Du darfst nicht länger schweigen) is a 1955 West German romantic drama film directed by Robert A. Stemmle and starring Heidemarie Hatheyer, Wilhelm Borchert and Werner Hinz.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S1\", \"text\": \"It is based on the 1929 novel\\\" Morning of Life\\\" by Kristmann Gudmundsson.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S2\", \"text\": \"It is set amongst feuding Scandinavian fishing families.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S3\", \"text\": \"The film's sets were designed by the art directors Helmut Nentwig and Karl Weber.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D4S0\", \"text\": \"Robert Adolf Stemmle( 10 June 1903 – 24 February 1974) was a German screenwriter and film director.\", \"title\": \"Robert A. Stemmle\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1989\", \"relation\": \"date of death year\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Robert A. Stemmle\"}], \"note\": \"D4S0 gives Stemmle's lifespan as 10 June 1903 – 24 February 1989, so the death year is 1989.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"You Can No Longer Remain Silent\", \"answer_claim_ids\": [\"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"24 February 1974\", \"relation\": \"date of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Robert A. Stemmle\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"August 17, 1987\", \"relation\": \"date of death\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Clarence Brown\"}, {\"depends_on\": [\"D1\", \"D2\"], \"id\": \"D3\", \"object\": \"Clarence Brown\", \"relation\": \"died before\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Robert A. Stemmle\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"Robert A. Stemmle\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"You Can No Longer Remain Silent\"}, {\"depends_on\": [], \"id\": \"D5\", \"object\": \"Clarence Brown\", \"relation\": \"director\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"The Goose Woman\"}], \"note\": \"Peer R1 gives 1989, but D4S0 says 1974. Stemmle died 1974, before Brown (1987).\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who died first, The Goose Woman or You Can No Longer Remain Silent?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S1\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S2\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S3\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S4\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D1S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"title\": \"Clarence Brown\"}, {\"source_id\": \"D3S0\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D3S1\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D4S0\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S1\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S2\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S3\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S4\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D5S0\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D7S1\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D8S0\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S1\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S2\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S3\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D9S0\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S1\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S2\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S3\", \"title\": \"You Can No Longer Remain Silent\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"You Can No Longer Remain Silent\", \"answer_claim_ids\": [\"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"24 February 1974\", \"relation\": \"date of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Robert A. Stemmle\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"August 17, 1987\", \"relation\": \"date of death\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Clarence Brown\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V3\", \"object\": \"Clarence Brown\", \"relation\": \"died before\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Robert A. Stemmle\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Robert A. Stemmle\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"You Can No Longer Remain Silent\"}, {\"depends_on\": [], \"id\": \"V5\", \"object\": \"Clarence Brown\", \"relation\": \"director\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"The Goose Woman\"}], \"note\": \"Peer R1's 1989 death year conflicts with D4S0, which gives 24 February 1974. Stemmle died before Brown (1987).\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Goose Woman\", \"You Can No Longer Remain Silent\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Goose Woman is a 1925 silent film drama directed by Clarence Brown and starring Louise Dresser with Jack Pickford as her son.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S1\", \"text\": \"The film was released by Universal Pictures.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S2\", \"text\": \"The Rex Beach short story is based in part on the then already sensational Hall- Mills murder case in which a woman named Jane Gibson is described as a pig woman because of the pigs she raised on her property.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S3\", \"text\": \"Both critics and audiences favorably received the film.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S4\", \"text\": \"\\\" The Goose Woman\\\" was remade in 1933 as\\\" The Past of Mary Holmes\\\" featuring Helen MacKellar and Jean Arthur.\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D1S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"text\": \"Clarence Leon Brown( May 10, 1890 – August 17, 1987) was an American film director.\", \"title\": \"Clarence Brown\"}, {\"source_id\": \"D3S0\", \"text\": \"Once You're Born You Can No Longer Hide is a 2005 Italian drama film directed by Marco Tullio Giordana.\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D3S1\", \"text\": \"The film concerns undocumented migration to Italy via the Mediterranean Sea.\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D5S0\", \"text\": \"The Goose Girl is a 1957 West German family film directed by Fritz Genschow and starring Rita- Maria Nowotny, Renée Stobrawa and Renate Fischer.\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"It is based on the fairy tale\\\" The Goose Girl\\\" by the Brothers Grimm.\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D6S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"text\": \"The Past of Mary Holmes is a 1933 American pre-Code drama film, directed by Slavko Vorkapich and Harlan Thompson, and released by RKO.\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D7S1\", \"text\": \"The film is a remake of the silent film\\\" The Goose Woman\\\"( 1925), which is based on a short story by Rex Beach, partly based on the Hall- Mills murder case.\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D8S0\", \"text\": \"William Saluga( born September 16, 1937) is an American comedian and founding member of the improvisational comedy troupe Ace Trucking Company.\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S1\", \"text\": \"He has appeared on several television programs, including\\\" Seinfeld\\\".\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S2\", \"text\": \"Youngstown, Ohio, native Saluga is best known for his cigar- smoking, zoot- suit- wearing television character Raymond J. Johnson Jr., famous for his catchphrase\\\" You can call me Ray, or you can call me Jay, or you can call me …\\\"\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S3\", \"text\": \"The character then proceeds to list almost every conceivable permutation of his name before finishing with\\\" … but you does n't has to call me Johnson!\\\"\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D9S0\", \"text\": \"You Can No Longer Remain Silent( German: Du darfst nicht länger schweigen) is a 1955 West German romantic drama film directed by Robert A. Stemmle and starring Heidemarie Hatheyer, Wilhelm Borchert and Werner Hinz.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S1\", \"text\": \"It is based on the 1929 novel\\\" Morning of Life\\\" by Kristmann Gudmundsson.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S2\", \"text\": \"It is set amongst feuding Scandinavian fishing families.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S3\", \"text\": \"The film's sets were designed by the art directors Helmut Nentwig and Karl Weber.\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D4S0\", \"text\": \"Robert Adolf Stemmle( 10 June 1903 – 24 February 1974) was a German screenwriter and film director.\", \"title\": \"Robert A. Stemmle\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"You Can No Longer Remain Silent\", \"answer_claim_ids\": [\"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"24 February 1974\", \"relation\": \"date of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Robert A. Stemmle\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"August 17, 1987\", \"relation\": \"date of death\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Clarence Brown\"}, {\"depends_on\": [\"U1\", \"U2\"], \"id\": \"U3\", \"object\": \"Clarence Brown\", \"relation\": \"died before\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Robert A. Stemmle\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"Robert A. Stemmle\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"You Can No Longer Remain Silent\"}, {\"depends_on\": [], \"id\": \"U5\", \"object\": \"Clarence Brown\", \"relation\": \"director\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"The Goose Woman\"}], \"note\": \"Peer R1's 1989 death year conflicts with D4S0 (24 February 1974). Stemmle died before Brown (1987).\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who died first, The Goose Woman or You Can No Longer Remain Silent?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S1\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S2\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S3\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D0S4\", \"title\": \"The Goose Woman\"}, {\"source_id\": \"D1S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"title\": \"Clarence Brown\"}, {\"source_id\": \"D3S0\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D3S1\", \"title\": \"Once You're Born You Can No Longer Hide\"}, {\"source_id\": \"D4S0\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S1\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S2\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S3\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D4S4\", \"title\": \"Robert A. Stemmle\"}, {\"source_id\": \"D5S0\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"The Goose Girl (1957 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D7S1\", \"title\": \"The Past of Mary Holmes\"}, {\"source_id\": \"D8S0\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S1\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S2\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D8S3\", \"title\": \"Bill Saluga\"}, {\"source_id\": \"D9S0\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S1\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S2\", \"title\": \"You Can No Longer Remain Silent\"}, {\"source_id\": \"D9S3\", \"title\": \"You Can No Longer Remain Silent\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,150 @@
+{
+  "key": "f6eed4a64317592423b99b4ea66e824939c298627e74af2cc32b18f2e3b505f1",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Move Over, Darling",
+        "relation": "director",
+        "object": "Michael Gordon",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Michael Gordon (film director)",
+        "relation": "death date",
+        "object": "April 29, 1993",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "I as in Icarus",
+        "relation": "director",
+        "object": "Henri Verneuil",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Henri Verneuil",
+        "relation": "death date",
+        "object": "11 January 2002",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Move Over, Darling director death",
+        "relation": "occurred earlier than I as in Icarus director death",
+        "object": "April 29, 1993 precedes 11 January 2002",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U2",
+          "U3",
+          "U4"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U6",
+        "subject": "Henri Verneuil",
+        "relation": "year of death",
+        "object": "1991",
+        "source_ids": [],
+        "depends_on": [],
+        "status": "disputed"
+      }
+    ],
+    "answer": "Move Over, Darling",
+    "answer_claim_ids": [
+      "U2",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [
+      "DC4"
+    ],
+    "note": "Gordon died 1993; Verneuil died 2002 per D1S0, so Move Over, Darling's director died earlier. 1991 is unsupported.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 14849,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1647,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11004,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1647,
+      "output_tokens_details": {
+        "thinking_tokens": 965
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11004,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1647,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 11004,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11004
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00306293
+  },
+  "elapsed_seconds": 8.050815105438232,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "5f570722-7fa2-448a-9ef8-95f2d6a6f7ba",
+  "model": "claude-haiku-5-5"
+}

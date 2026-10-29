@@ -1,0 +1,139 @@
+{
+  "key": "d8c6b4b439938f1537f296de021dc3a2c7861b72f9fb87164f39a82378722eaf",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Gilbert Gunn",
+        "relation": "date of death",
+        "object": "6 December 1967",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "André Hugon",
+        "relation": "date of death",
+        "object": "22 August 1960",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Operation Bullshine",
+        "relation": "director",
+        "object": "Gilbert Gunn",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "The Princess and the Clown",
+        "relation": "director",
+        "object": "André Hugon",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "André Hugon's death (22 August 1960)",
+        "relation": "occurred earlier than",
+        "object": "Gilbert Gunn's death (6 December 1967)",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Princess and the Clown",
+    "answer_claim_ids": [
+      "F3",
+      "F4",
+      "F5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Hugon died 1960 per D2S0; Gunn died 1967 per D0S0. Peer's 1969 date is contradicted and retracted.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 15448,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1023,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11603,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1023,
+      "output_tokens_details": {
+        "thinking_tokens": 414
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11603,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1023,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 11603,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11603
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00287073
+  },
+  "elapsed_seconds": 4.639174938201904,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "fcd5c78c-37ee-41a0-8235-d27777fd0ecc",
+  "model": "claude-haiku-5-5"
+}

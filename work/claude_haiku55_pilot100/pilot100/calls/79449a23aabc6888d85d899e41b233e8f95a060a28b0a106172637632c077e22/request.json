@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"This Year's Blonde\", \"Something Like Love\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Enzo Muzii( 13 January 1926 – 2 February 2014) was an Italian film director, writer and photographer.\", \"title\": \"Enzo Muzii\"}, {\"source_id\": \"D0S1\", \"text\": \"In 1968 he won the Jury Grand Prix at the Berlin International Film Festival for his film\\\" Something Like Love\\\".\", \"title\": \"Enzo Muzii\"}, {\"source_id\": \"D1S0\", \"text\": \"This Year's Blonde is a 1980 American made- for- TV docudrama film directed by John Erman and starring Constance Forslund as 1950s sex symbol Marilyn Monroe, Lloyd Bridges as Johnny Hyde, and Norman Fell.\", \"title\": \"This Year's Blonde\"}, {\"source_id\": \"D1S1\", \"text\": \"Based on the Garson Kanin novel\\\" Moviola\\\" about Monroe, the film was presented as part of a 3- night TV special event on NBC called\\\" Moviola: A Hollywood Saga\\\".\", \"title\": \"This Year's Blonde\"}, {\"source_id\": \"D1S2\", \"text\": \"\\\" This Year's Blonde\\\" was the first of two TV movies about Monroe in 1980, the second being, starring Catherine Hicks.\", \"title\": \"This Year's Blonde\"}, {\"source_id\": \"D3S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D4S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D5S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D6S0\", \"text\": \"Something Like Love is a 1968 Italian drama film directed by Enzo Muzii.\", \"title\": \"Something Like Love\"}, {\"source_id\": \"D6S1\", \"text\": \"It was entered into the 18th Berlin International Film Festival where it won the Silver Bear Extraordinary Prize of the Jury.\", \"title\": \"Something Like Love\"}, {\"source_id\": \"D7S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D8S0\", \"text\": \"It Felt Like Love is a 2013 independent drama film, the first feature film directed by Eliza Hittman.\", \"title\": \"It Felt Like Love\"}, {\"source_id\": \"D9S0\", \"text\": \"Something Like Summer is a 2017 drama musical film based upon the 2011 Young Adult novel\\\" Something Like Summer\\\" by Jay Bell and the first entry in the\\\" Something Like\\\" ... series.\", \"title\": \"Something Like Summer (film)\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1924\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"John Erman\"}], \"note\": \"Source D2S0 states John Erman was born August 3, 1924.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Something Like Love\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"13 January 1926\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Enzo Muzii\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"Enzo Muzii\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Something Like Love\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"John Erman\", \"relation\": \"directed by\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"This Year's Blonde\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1924\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"John Erman\"}, {\"depends_on\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Enzo Muzii (1926) is later than John Erman (1924)\", \"relation\": \"born later than This Year's Blonde director\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Something Like Love director\"}], \"note\": \"Muzii (1926) vs Erman (1924). Erman's birth year is a peer premise; source D2S0 was not supplied to me.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born later, This Year'S Blonde or Something Like Love?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Enzo Muzii\"}, {\"source_id\": \"D0S1\", \"title\": \"Enzo Muzii\"}, {\"source_id\": \"D1S0\", \"title\": \"This Year's Blonde\"}, {\"source_id\": \"D1S1\", \"title\": \"This Year's Blonde\"}, {\"source_id\": \"D1S2\", \"title\": \"This Year's Blonde\"}, {\"source_id\": \"D2S0\", \"title\": \"John Erman\"}, {\"source_id\": \"D3S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D4S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D5S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D6S0\", \"title\": \"Something Like Love\"}, {\"source_id\": \"D6S1\", \"title\": \"Something Like Love\"}, {\"source_id\": \"D7S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D8S0\", \"title\": \"It Felt Like Love\"}, {\"source_id\": \"D9S0\", \"title\": \"Something Like Summer (film)\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

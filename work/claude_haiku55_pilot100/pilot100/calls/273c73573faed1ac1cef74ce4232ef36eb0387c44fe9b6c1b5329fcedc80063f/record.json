@@ -1,0 +1,140 @@
+{
+  "key": "273c73573faed1ac1cef74ce4232ef36eb0387c44fe9b6c1b5329fcedc80063f",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Arthur Lubin",
+        "relation": "year of death",
+        "object": "1995",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Helmut Käutner",
+        "relation": "year of death",
+        "object": "1980",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "It Grows on Trees",
+        "relation": "director",
+        "object": "Arthur Lubin",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Royal Children",
+        "relation": "director",
+        "object": "Helmut Käutner",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Helmut Käutner",
+        "relation": "died earlier than",
+        "object": "Arthur Lubin",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Royal Children",
+    "answer_claim_ids": [
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [
+      "R1",
+      "V5"
+    ],
+    "note": "D0S0 gives Lubin's death as 1995, correcting the peer's 1978. Käutner died 1980 (D4S0), earlier than Lubin.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13495,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1106,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9650,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1106,
+      "output_tokens_details": {
+        "thinking_tokens": 522
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9650,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1106,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 9650,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9650
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0025216300000000004
+  },
+  "elapsed_seconds": 5.683160066604614,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "fde20fc7-84d3-4102-b3da-dad12d76f7d0",
+  "model": "claude-haiku-5-5"
+}

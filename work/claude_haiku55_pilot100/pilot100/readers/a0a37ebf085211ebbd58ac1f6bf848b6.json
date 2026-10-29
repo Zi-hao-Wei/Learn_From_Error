@@ -1,0 +1,106 @@
+{
+  "input": {
+    "question": "Which film has the director born later, L'Immortelle or The Fourth Companion?",
+    "documents": [
+      {
+        "source_id": "D9S0",
+        "title": "Alain Robbe-Grillet",
+        "text": "Alain Robbe-Grillet (18 August 1922 – 18 February 2008) was a French writer and filmmaker."
+      },
+      {
+        "source_id": "D9S1",
+        "title": "Alain Robbe-Grillet",
+        "text": "He was one of the figures most associated with the \"Nouveau Roman\" (new novel) trend of the 1960s, along with Nathalie Sarraute, Michel Butor and Claude Simon."
+      },
+      {
+        "source_id": "D9S2",
+        "title": "Alain Robbe-Grillet",
+        "text": "Alain Robbe-Grillet was elected a member of the Académie française on 25 March 2004, succeeding Maurice Rheims at seat"
+      },
+      {
+        "source_id": "D9S3",
+        "title": "Alain Robbe-Grillet",
+        "text": "No. 32."
+      },
+      {
+        "source_id": "D9S4",
+        "title": "Alain Robbe-Grillet",
+        "text": "He was married to Catherine Robbe-Grillet (née Rstakian)."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "L'Immortelle",
+      "The Fourth Companion"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Alain Robbe-Grillet. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1922",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D9S0"
+        ],
+        "status": "asserted",
+        "subject": "Alain Robbe-Grillet"
+      }
+    ],
+    "note": "Source D9S0 gives Alain Robbe-Grillet's birth date as 18 August 1922. Film comparison not attempted per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "adf9341bd4c672fb6479cf4ed8d72374d2e493fe05796790c576bcf285570e62",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5732,
+        "cached_input_tokens": 3843,
+        "output_tokens": 584,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1887,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 584,
+          "output_tokens_details": {
+            "thinking_tokens": 285
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1887,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 584,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1887,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1887
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00070803
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"To-Day\", \"The Reluctant Hero\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"Sandy the Reluctant Nudist, also known as The Reluctant Nudist and Sandy the Reluctant Nature Girl, is a nudist film from England which was produced by Michael Deeley.\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D1S1\", \"text\": \"His girlfriend wrote the script and his mother did continuity.\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D2S0\", \"text\": \"The Occasional Millionaire or The Reluctant Millionaire is a 1973 Vietnamese 35 mm eastmancolor film directed by Lê Hoàng Hoa.\", \"title\": \"The Reluctant Millionaire\"}, {\"source_id\": \"D4S0\", \"text\": \"To- Day is a 1917 silent film drama directed by Ralph Ince and starring Florence Reed.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S1\", \"text\": \"A story about prostitution, this film is based on a 1913 stage play\\\" Today\\\" by George Broadhurst and Abraham S. Schomer and starred Emily Stevens which ran for an astounding 280 performances in eight months time.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S2\", \"text\": \"Actors Gus Weinburg and Alice Gale are the only actors in the film that appeared in the play.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S3\", \"text\": \"It is considered to be a lost film.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S4\", \"text\": \"It was remade as the early sound picture\\\" Today\\\"( 1930) by Majestic Pictures starring Conrad Nagel and Catherine Dale Owen.\", \"title\": \"To-Day\"}, {\"source_id\": \"D5S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"text\": \"The Reluctant Hero( Spanish: Héroe a la fuerza) is a 1941 Spanish comedy film directed by Benito Perojo and starring Miguel Ligero, Antoñita Colomé and Alberto Romea.\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S1\", \"text\": \"The film is based on a play by Sergio Pugliese.\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S2\", \"text\": \"It is stylistically similar to the White Telephone films of Italy.\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D7S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D8S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D9S0\", \"text\": \"Ralph Waldo Ince( January 16, 1887 – April 10, 1937) was an American pioneer film actor, director and screenwriter whose career began near the dawn of the silent film era.\", \"title\": \"Ralph Ince\"}, {\"source_id\": \"D9S1\", \"text\": \"Ralph Ince was the brother of John Ince and Thomas H. Ince.\", \"title\": \"Ralph Ince\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1885\", \"relation\": \"date of birth year\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Benito Perojo\"}], \"note\": \"Source D3S0 states Benito Perojo was born in Madrid on 14 June 1885.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"The Reluctant Hero\", \"answer_claim_ids\": [\"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Ralph Ince\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"To-Day\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"January 16, 1887\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Ralph Ince\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Benito Perojo\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"The Reluctant Hero\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1885\", \"relation\": \"date of birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Benito Perojo\"}, {\"depends_on\": [\"DC2\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Ralph Ince\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Benito Perojo\"}], \"note\": \"Perojo's 1885 birth year rests on peer R1; its source D3S0 is not in my documents, so unverified here.\", \"request_source_ids\": [\"D3S0\"], \"retract_ids\": []}], \"question\": \"Which film has the director who is older than the other, To-Day or The Reluctant Hero? \", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D1S1\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D2S0\", \"title\": \"The Reluctant Millionaire\"}, {\"source_id\": \"D3S0\", \"title\": \"Benito Perojo\"}, {\"source_id\": \"D3S1\", \"title\": \"Benito Perojo\"}, {\"source_id\": \"D3S2\", \"title\": \"Benito Perojo\"}, {\"source_id\": \"D4S0\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S1\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S2\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S3\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S4\", \"title\": \"To-Day\"}, {\"source_id\": \"D5S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S1\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S2\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D7S0\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D8S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D9S0\", \"title\": \"Ralph Ince\"}, {\"source_id\": \"D9S1\", \"title\": \"Ralph Ince\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Ralph Ince\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"To-Day\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"January 16, 1887\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Ralph Ince\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Benito Perojo\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"The Reluctant Hero\"}], \"note\": \"Answer hinges on Perojo's birth year, which is absent from my documents; requesting D3S0 to verify R1 before answering.\", \"request_source_ids\": [\"D3S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"To-Day\", \"The Reluctant Hero\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"Sandy the Reluctant Nudist, also known as The Reluctant Nudist and Sandy the Reluctant Nature Girl, is a nudist film from England which was produced by Michael Deeley.\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D1S1\", \"text\": \"His girlfriend wrote the script and his mother did continuity.\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D2S0\", \"text\": \"The Occasional Millionaire or The Reluctant Millionaire is a 1973 Vietnamese 35 mm eastmancolor film directed by Lê Hoàng Hoa.\", \"title\": \"The Reluctant Millionaire\"}, {\"source_id\": \"D4S0\", \"text\": \"To- Day is a 1917 silent film drama directed by Ralph Ince and starring Florence Reed.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S1\", \"text\": \"A story about prostitution, this film is based on a 1913 stage play\\\" Today\\\" by George Broadhurst and Abraham S. Schomer and starred Emily Stevens which ran for an astounding 280 performances in eight months time.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S2\", \"text\": \"Actors Gus Weinburg and Alice Gale are the only actors in the film that appeared in the play.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S3\", \"text\": \"It is considered to be a lost film.\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S4\", \"text\": \"It was remade as the early sound picture\\\" Today\\\"( 1930) by Majestic Pictures starring Conrad Nagel and Catherine Dale Owen.\", \"title\": \"To-Day\"}, {\"source_id\": \"D5S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"text\": \"The Reluctant Hero( Spanish: Héroe a la fuerza) is a 1941 Spanish comedy film directed by Benito Perojo and starring Miguel Ligero, Antoñita Colomé and Alberto Romea.\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S1\", \"text\": \"The film is based on a play by Sergio Pugliese.\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S2\", \"text\": \"It is stylistically similar to the White Telephone films of Italy.\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D7S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D8S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D9S0\", \"text\": \"Ralph Waldo Ince( January 16, 1887 – April 10, 1937) was an American pioneer film actor, director and screenwriter whose career began near the dawn of the silent film era.\", \"title\": \"Ralph Ince\"}, {\"source_id\": \"D9S1\", \"text\": \"Ralph Ince was the brother of John Ince and Thomas H. Ince.\", \"title\": \"Ralph Ince\"}, {\"source_id\": \"D3S0\", \"text\": \"Benito Perojo (Madrid, 14 June 1894 – Madrid, 11 November 1974) was a successful Spanish film director and film producer.\", \"title\": \"Benito Perojo\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"To-Day\", \"answer_claim_ids\": [\"UC1\", \"UC5\", \"UC6\"], \"claims\": [{\"depends_on\": [], \"id\": \"UC1\", \"object\": \"Ralph Ince\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"To-Day\"}, {\"depends_on\": [], \"id\": \"UC2\", \"object\": \"January 16, 1887\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Ralph Ince\"}, {\"depends_on\": [], \"id\": \"UC3\", \"object\": \"Benito Perojo\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"The Reluctant Hero\"}, {\"depends_on\": [], \"id\": \"UC4\", \"object\": \"14 June 1894\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Benito Perojo\"}, {\"depends_on\": [\"UC2\", \"UC4\"], \"id\": \"UC5\", \"object\": \"Benito Perojo\", \"relation\": \"is older than\", \"source_ids\": [\"D9S0\", \"D3S0\"], \"status\": \"asserted\", \"subject\": \"Ralph Ince\"}, {\"depends_on\": [\"UC1\", \"UC3\", \"UC5\"], \"id\": \"UC6\", \"object\": \"To-Day\", \"relation\": \"has the older director among the two films\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"To-Day\"}], \"note\": \"Source D3S0 gives Perojo's birth as 1894, contradicting peer R1 (1885). Ince (1887) is older, so To-Day.\", \"request_source_ids\": [], \"retract_ids\": [\"DC4\", \"DC5\"]}], \"question\": \"Which film has the director who is older than the other, To-Day or The Reluctant Hero? \", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D1S1\", \"title\": \"Sandy the Reluctant Nudist\"}, {\"source_id\": \"D2S0\", \"title\": \"The Reluctant Millionaire\"}, {\"source_id\": \"D3S0\", \"title\": \"Benito Perojo\"}, {\"source_id\": \"D3S1\", \"title\": \"Benito Perojo\"}, {\"source_id\": \"D3S2\", \"title\": \"Benito Perojo\"}, {\"source_id\": \"D4S0\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S1\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S2\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S3\", \"title\": \"To-Day\"}, {\"source_id\": \"D4S4\", \"title\": \"To-Day\"}, {\"source_id\": \"D5S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D6S0\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S1\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D6S2\", \"title\": \"The Reluctant Hero\"}, {\"source_id\": \"D7S0\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D8S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D9S0\", \"title\": \"Ralph Ince\"}, {\"source_id\": \"D9S1\", \"title\": \"Ralph Ince\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

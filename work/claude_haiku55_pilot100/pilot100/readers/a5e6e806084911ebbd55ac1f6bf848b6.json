@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director born first, Condannato A Nozze or All My Lenins?",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "Giuseppe Piccioni",
+        "text": "Giuseppe Piccioni( born 2 July 1953) is an Italian film director and screenwriter."
+      },
+      {
+        "source_id": "D4S1",
+        "title": "Giuseppe Piccioni",
+        "text": "He has directed nine films since 1987."
+      },
+      {
+        "source_id": "D4S2",
+        "title": "Giuseppe Piccioni",
+        "text": "His 2004 film\" The Life That I Want\" was entered into the 27th Moscow International Film Festival."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Condannato a nozze",
+      "All My Lenins"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Giuseppe Piccioni. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1953",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "Giuseppe Piccioni"
+      }
+    ],
+    "note": "D4S0 states Giuseppe Piccioni was born 2 July 1953. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "a75b7135182f3e9d2414b00841ac94f94bfb6c09e3fa9680c86d2d9333455181",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5531,
+        "cached_input_tokens": 3843,
+        "output_tokens": 489,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1686,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 489,
+          "output_tokens_details": {
+            "thinking_tokens": 196
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1686,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 489,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1686,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1686
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00062033
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

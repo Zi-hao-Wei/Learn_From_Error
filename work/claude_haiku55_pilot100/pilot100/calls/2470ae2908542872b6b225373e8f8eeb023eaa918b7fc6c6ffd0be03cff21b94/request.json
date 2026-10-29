@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Safe Haven (film)\", \"Nomad: In the Footsteps of Bruce Chatwin\"], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Werner Herzog( born 5 September 1942) is a German film director, screenwriter, author, actor, and opera director.\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S1\", \"text\": \"Herzog is a figure of the New German Cinema.\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S2\", \"text\": \"His films often feature ambitious protagonists with impossible dreams, people with unique talents in obscure fields, or individuals who are in conflict with nature.\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S3\", \"text\": \"Werner Herzog made his first film in 1961 at the age of 19.\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S4\", \"text\": \"Since then he has produced, written, and directed more than sixty feature- and documentary films, such as\\\" Aguirre, the Wrath of God\\\"( 1972),\\\" Nosferatu the Vampyre\\\"( 1978),\\\" Fitzcarraldo\\\"( 1982),\\\" Lessons of Darkness\\\"( 1992),\\\" Little Dieter Needs to Fly\\\"( 1997),\\\" My Best Fiend\\\"( 1999),\\\" Invincible\\\"( 2000),\\\" Grizzly Man\\\"( 2005),\\\" Encounters at the End of the World\\\"( 2007),( 2009), and\\\" Cave of Forgotten Dreams\\\"( 2010).\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S5\", \"text\": \"He has published more than a dozen books of prose, and directed as many operas.\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S6\", \"text\": \"French filmmaker François Truffaut once called Herzog\\\" the most important film director alive.\\\"\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S7\", \"text\": \"American film critic Roger Ebert said that Herzog\\\" has never created a single film that is compromised, shameful, made for pragmatic reasons, or uninteresting.\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S8\", \"text\": \"Even his failures are spectacular.\\\"\", \"title\": \"Werner Herzog\"}, {\"source_id\": \"D0S9\", \"text\": \"He was named one of the world's 100 most influential people by\\\" Time\\\" magazine in 2009.\", \"title\": \"Werner Herzog\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who is older than the other, Safe Haven (Film) or Nomad: In The Footsteps Of Bruce Chatwin? \", \"task\": \"Extract exactly one atomic fact: the YEAR of date of birth of Werner Herzog. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

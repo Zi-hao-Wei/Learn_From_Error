@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"To Mary – with Love\", \"Five Little Peppers and How They Grew\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Le masque de la Méduse is a 2009 fantasy horror film directed by Jean Rollin.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S1\", \"text\": \"The film is a modern-day telling of the Greek mythological tale of the Gorgon and was inspired by the 1964 classic Hammer Horror film of the same name and the 1981 cult classic\\\" Clash of the Titans\\\".\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S2\", \"text\": \"It was Rollin's final film, as the director died in 2010.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D2S0\", \"text\": \"Five Little Peppers and How They Grew is a 1939 American black- and- white children's comedy drama film, directed by Charles Barton, produced by Jack Fier and based on the novel of the same name by Margaret Sidney.\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D2S1\", \"text\": \"Starring Edith Fellows, Charles Peck, Tommy Bond, Jimmy Leake and Dorothy Anne Seese, it is the first of four Five Little Peppers films.\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D3S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D3S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D4S0\", \"text\": \"To Mary – with Love is a 1936 American drama film directed by John Cromwell, written by Richard Sherman and Howard Ellis Smith, and starring Warner Baxter, Myrna Loy, Ian Hunter, Claire Trevor, Jean Dixon and Pat Somerset.\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D4S1\", \"text\": \"The film was released on August 1, 1936, by 20th Century Fox.\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D5S0\", \"text\": \"Out West with the Peppers is a 1940 American black and white western film.\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D5S1\", \"text\": \"It is the third Five Little Peppers film.\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D6S0\", \"text\": \"Sidney Mason Stone( May 8, 1803 – August 10, 1882) was a prominent Connecticut architect and builder known for designs of churches, institutional buildings and residences.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S1\", \"text\": \"His creations incorporated Greek Revival, Romanesque, Gothic, Italianate and other styles popular in the 19th century.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S2\", \"text\": \"He served in several civic capacities in the city of New Haven and statewide and as mentor to Yale students prior to the establishment of that university's School of Architecture.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S3\", \"text\": \"He was the father of Harriet Mulford Stone, better known to readers of children's literature as Margaret Sidney, creator of the\\\" Five Little Peppers\\\" series.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D7S0\", \"text\": \"Elwood Dager Cromwell( December 23, 1886 – September 26, 1979), known as John Cromwell, was an American film and stage director and actor.\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D7S1\", \"text\": \"His films spanned the early days of sound to 1950s film noir, when his directing career was cut short by the Hollywood blacklist.\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D8S0\", \"text\": \"Five Little Peppers in Trouble is a 1940 American black and white comedy- drama film.\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D8S1\", \"text\": \"It was the last Five Little Peppers film.\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D9S0\", \"text\": \"Five Little Peppers at Home is a 1940 American drama black and white film.\", \"title\": \"Five Little Peppers at Home\"}, {\"source_id\": \"D9S1\", \"text\": \"It is the second Five Little Peppers film.\", \"title\": \"Five Little Peppers at Home\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1981\", \"relation\": \"year of date of death\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Charles Barton (director)\"}], \"note\": \"D1S0 states Charles Barton died December 5, 1981. Extracted the year only; film comparison not attempted.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"To Mary – with Love\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"John Cromwell\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"To Mary – with Love\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"1979\", \"relation\": \"year of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"John Cromwell\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC3\", \"object\": \"1981\", \"relation\": \"year of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Charles Barton (director of Five Little Peppers and How They Grew)\"}, {\"depends_on\": [\"DC2\", \"DC3\"], \"id\": \"DC4\", \"object\": \"Charles Barton\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"John Cromwell\"}], \"note\": \"Cromwell (To Mary – with Love) died 1979; Barton died 1981 per peer claim R1, which is not source-verified.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director died first, To Mary – With Love or Five Little Peppers And How They Grew?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S1\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S2\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D1S0\", \"title\": \"Charles Barton (director)\"}, {\"source_id\": \"D1S1\", \"title\": \"Charles Barton (director)\"}, {\"source_id\": \"D1S2\", \"title\": \"Charles Barton (director)\"}, {\"source_id\": \"D2S0\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D2S1\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D3S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D3S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D4S0\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D4S1\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D5S0\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D5S1\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D6S0\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S1\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S2\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S3\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D7S0\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D7S1\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D8S0\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D8S1\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D9S0\", \"title\": \"Five Little Peppers at Home\"}, {\"source_id\": \"D9S1\", \"title\": \"Five Little Peppers at Home\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"To Mary – with Love\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V4\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"John Cromwell\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"To Mary – with Love\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"1979\", \"relation\": \"year of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"John Cromwell\"}, {\"depends_on\": [\"R1\"], \"id\": \"V3\", \"object\": \"1981\", \"relation\": \"year of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Charles Barton (director of Five Little Peppers and How They Grew)\"}, {\"depends_on\": [\"V2\", \"V3\"], \"id\": \"V4\", \"object\": \"Charles Barton\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"John Cromwell\"}], \"note\": \"Cromwell's 1979 death is source-backed. Barton's 1981 death rests on peer R1 (source D1S0 not supplied). Verify D1S0.\", \"request_source_ids\": [\"D1S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"To Mary – with Love\", \"Five Little Peppers and How They Grew\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Le masque de la Méduse is a 2009 fantasy horror film directed by Jean Rollin.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S1\", \"text\": \"The film is a modern-day telling of the Greek mythological tale of the Gorgon and was inspired by the 1964 classic Hammer Horror film of the same name and the 1981 cult classic\\\" Clash of the Titans\\\".\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S2\", \"text\": \"It was Rollin's final film, as the director died in 2010.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D2S0\", \"text\": \"Five Little Peppers and How They Grew is a 1939 American black- and- white children's comedy drama film, directed by Charles Barton, produced by Jack Fier and based on the novel of the same name by Margaret Sidney.\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D2S1\", \"text\": \"Starring Edith Fellows, Charles Peck, Tommy Bond, Jimmy Leake and Dorothy Anne Seese, it is the first of four Five Little Peppers films.\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D3S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D3S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D4S0\", \"text\": \"To Mary – with Love is a 1936 American drama film directed by John Cromwell, written by Richard Sherman and Howard Ellis Smith, and starring Warner Baxter, Myrna Loy, Ian Hunter, Claire Trevor, Jean Dixon and Pat Somerset.\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D4S1\", \"text\": \"The film was released on August 1, 1936, by 20th Century Fox.\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D5S0\", \"text\": \"Out West with the Peppers is a 1940 American black and white western film.\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D5S1\", \"text\": \"It is the third Five Little Peppers film.\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D6S0\", \"text\": \"Sidney Mason Stone( May 8, 1803 – August 10, 1882) was a prominent Connecticut architect and builder known for designs of churches, institutional buildings and residences.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S1\", \"text\": \"His creations incorporated Greek Revival, Romanesque, Gothic, Italianate and other styles popular in the 19th century.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S2\", \"text\": \"He served in several civic capacities in the city of New Haven and statewide and as mentor to Yale students prior to the establishment of that university's School of Architecture.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S3\", \"text\": \"He was the father of Harriet Mulford Stone, better known to readers of children's literature as Margaret Sidney, creator of the\\\" Five Little Peppers\\\" series.\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D7S0\", \"text\": \"Elwood Dager Cromwell( December 23, 1886 – September 26, 1979), known as John Cromwell, was an American film and stage director and actor.\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D7S1\", \"text\": \"His films spanned the early days of sound to 1950s film noir, when his directing career was cut short by the Hollywood blacklist.\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D8S0\", \"text\": \"Five Little Peppers in Trouble is a 1940 American black and white comedy- drama film.\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D8S1\", \"text\": \"It was the last Five Little Peppers film.\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D9S0\", \"text\": \"Five Little Peppers at Home is a 1940 American drama black and white film.\", \"title\": \"Five Little Peppers at Home\"}, {\"source_id\": \"D9S1\", \"text\": \"It is the second Five Little Peppers film.\", \"title\": \"Five Little Peppers at Home\"}, {\"source_id\": \"D1S0\", \"text\": \"Charles Barton( May 25, 1902 December 5, 1981) was a film and vaudeville actor and film director.\", \"title\": \"Charles Barton (director)\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"To Mary – with Love\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"John Cromwell\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"To Mary – with Love\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"1979\", \"relation\": \"year of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"John Cromwell\"}, {\"depends_on\": [\"R1\"], \"id\": \"U3\", \"object\": \"1981\", \"relation\": \"year of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Charles Barton (director of Five Little Peppers and How They Grew)\"}, {\"depends_on\": [\"U2\", \"U3\"], \"id\": \"U4\", \"object\": \"Charles Barton\", \"relation\": \"died earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"John Cromwell\"}], \"note\": \"Cromwell died 1979 (source-backed). Barton's 1981 death is peer-sourced via R1, not verified in my documents.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director died first, To Mary – With Love or Five Little Peppers And How They Grew?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S1\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D0S2\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D1S0\", \"title\": \"Charles Barton (director)\"}, {\"source_id\": \"D1S1\", \"title\": \"Charles Barton (director)\"}, {\"source_id\": \"D1S2\", \"title\": \"Charles Barton (director)\"}, {\"source_id\": \"D2S0\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D2S1\", \"title\": \"Five Little Peppers and How They Grew\"}, {\"source_id\": \"D3S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D3S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D4S0\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D4S1\", \"title\": \"To Mary – with Love\"}, {\"source_id\": \"D5S0\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D5S1\", \"title\": \"Out West with the Peppers\"}, {\"source_id\": \"D6S0\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S1\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S2\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D6S3\", \"title\": \"Sidney Mason Stone\"}, {\"source_id\": \"D7S0\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D7S1\", \"title\": \"John Cromwell (director)\"}, {\"source_id\": \"D8S0\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D8S1\", \"title\": \"Five Little Peppers in Trouble\"}, {\"source_id\": \"D9S0\", \"title\": \"Five Little Peppers at Home\"}, {\"source_id\": \"D9S1\", \"title\": \"Five Little Peppers at Home\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Lukket avdeling\", \"The Heart of St. Pauli\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Priest of St. Pauli is a 1970 West German drama film directed by Rolf Olsen and starring Curd Jürgens.\", \"title\": \"The Priest of St. Pauli\"}, {\"source_id\": \"D0S1\", \"text\": \"Two years earlier they had made the similarly- themed\\\" The Doctor of St. Pauli\\\" together.\", \"title\": \"The Priest of St. Pauli\"}, {\"source_id\": \"D1S0\", \"text\": \"Arnljot Berg( 22 October 1931 – 9 December 1982) was a Norwegian film director.\", \"title\": \"Arnljot Berg\"}, {\"source_id\": \"D1S1\", \"text\": \"He directed eight films between 1966 and 1974.\", \"title\": \"Arnljot Berg\"}, {\"source_id\": \"D1S2\", \"text\": \"His 1972 film\\\" Lukket avdeling\\\" was entered into the 22nd Berlin International Film Festival and his 1974 film\\\" Bobby's War\\\" was entered into the 24th Berlin International Film Festival.\", \"title\": \"Arnljot Berg\"}, {\"source_id\": \"D2S0\", \"text\": \"The Secret of St. Pauli( German: Das Geheimnis von St. Pauli) is a 1926 German silent film directed by Rolf Randolf and starring Maria Matray, Hanni Weisse and Ernst Rückert.\", \"title\": \"The Secret of St. Pauli\"}, {\"source_id\": \"D2S1\", \"text\": \"The film's sets were designed by the art director Robert A. Dietrich.\", \"title\": \"The Secret of St. Pauli\"}, {\"source_id\": \"D3S0\", \"text\": \"Shadows Over St. Pauli( German:Schatten über St. Pauli) is a 1938 German drama film directed by Fritz Kirchhoff and starring Marieluise Claudius, Gustav Knuth and Hellmuth Bergmann.\", \"title\": \"Shadows Over St. Pauli\"}, {\"source_id\": \"D3S1\", \"text\": \"It was filmed and shot in Hamburg, and the title refers to the St. Pauli district of the city.\", \"title\": \"Shadows Over St. Pauli\"}, {\"source_id\": \"D4S0\", \"text\": \"Angels of the Street or The Angel of St. Pauli is a 1969 West German crime film directed by Jürgen Roland and starring Horst Frank, Herbert Fux and Werner Pochath.\", \"title\": \"Angels of the Street\"}, {\"source_id\": \"D4S1\", \"text\": \"It is set in the St. Pauli red light district of the port of Hamburg.\", \"title\": \"Angels of the Street\"}, {\"source_id\": \"D4S2\", \"text\": \"The film's sets were designed by the art director Dieter Bartels.\", \"title\": \"Angels of the Street\"}, {\"source_id\": \"D5S0\", \"text\": \"Lukket avdeling is a 1972 Norwegian drama film directed by Arnljot Berg.\", \"title\": \"Lukket avdeling\"}, {\"source_id\": \"D5S1\", \"text\": \"It was entered into the 22nd Berlin International Film Festival.\", \"title\": \"Lukket avdeling\"}, {\"source_id\": \"D6S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D7S0\", \"text\": \"The Heart of St. Pauli is a 1957 West German musical film directed by Eugen York and starring Hans Albers, Hansjörg Felmy and Jürgen Wilke.\", \"title\": \"The Heart of St. Pauli\"}, {\"source_id\": \"D7S1\", \"text\": \"The film is set in the St. Pauli district of Hamburg and was an attempt to capitlise on the success of Alber's earlier starring role in\\\" Große Freiheit Nr. 7\\\".\", \"title\": \"The Heart of St. Pauli\"}, {\"source_id\": \"D7S2\", \"text\": \"It was made by the Hamburg- based studio Real Film.\", \"title\": \"The Heart of St. Pauli\"}, {\"source_id\": \"D8S0\", \"text\": \"Eugen York( 26 November 1912 – 18 November 1991) was a German film director.\", \"title\": \"Eugen York\"}, {\"source_id\": \"D8S1\", \"text\": \"He directed 35 films between 1938 and 1984.\", \"title\": \"Eugen York\"}, {\"source_id\": \"D8S2\", \"text\": \"He was born in Rybinsk, Russian Empire and died in Berlin, Germany.\", \"title\": \"Eugen York\"}, {\"source_id\": \"D9S0\", \"text\": \"Hotel St. Pauli is a 1988 Norwegian drama film by Svend Wam, based upon the novel\\\" Jord!\\\" by Erland Kiøsterud.\", \"title\": \"Hotel St. Pauli\"}, {\"source_id\": \"D9S1\", \"text\": \"The movie is set in Copenhagen, Hamburg and the roads in between.\", \"title\": \"Hotel St. Pauli\"}, {\"source_id\": \"D9S2\", \"text\": \"It is about sex and violence in the Hamburg red light district of St. Pauli.\", \"title\": \"Hotel St. Pauli\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1933\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Eugen York\"}], \"note\": \"Extracted birth year from D8S0, which gives Eugen York's birth date as 26 November 1933. Film comparison not attempted.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"The Heart of St. Pauli\", \"answer_claim_ids\": [\"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"22 October 1931\", \"relation\": \"date of birth\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Arnljot Berg\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"Arnljot Berg\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Lukket avdeling\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Eugen York\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"The Heart of St. Pauli\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"26 November 1912\", \"relation\": \"date of birth\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Eugen York\"}, {\"depends_on\": [\"DC1\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Arnljot Berg\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Eugen York\"}, {\"depends_on\": [], \"id\": \"DC6\", \"object\": \"1933 (conflicts with D8S0, which gives 1912)\", \"relation\": \"gives Eugen York birth year as\", \"source_ids\": [\"D8S0\"], \"status\": \"disputed\", \"subject\": \"Reader peer claim R1\"}], \"note\": \"Authoritative D8S0 gives Eugen York born 1912, not 1933; Berg born 1931, so York is older.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who is older, Lukket Avdeling or The Heart Of St. Pauli?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Priest of St. Pauli\"}, {\"source_id\": \"D0S1\", \"title\": \"The Priest of St. Pauli\"}, {\"source_id\": \"D1S0\", \"title\": \"Arnljot Berg\"}, {\"source_id\": \"D1S1\", \"title\": \"Arnljot Berg\"}, {\"source_id\": \"D1S2\", \"title\": \"Arnljot Berg\"}, {\"source_id\": \"D2S0\", \"title\": \"The Secret of St. Pauli\"}, {\"source_id\": \"D2S1\", \"title\": \"The Secret of St. Pauli\"}, {\"source_id\": \"D3S0\", \"title\": \"Shadows Over St. Pauli\"}, {\"source_id\": \"D3S1\", \"title\": \"Shadows Over St. Pauli\"}, {\"source_id\": \"D4S0\", \"title\": \"Angels of the Street\"}, {\"source_id\": \"D4S1\", \"title\": \"Angels of the Street\"}, {\"source_id\": \"D4S2\", \"title\": \"Angels of the Street\"}, {\"source_id\": \"D5S0\", \"title\": \"Lukket avdeling\"}, {\"source_id\": \"D5S1\", \"title\": \"Lukket avdeling\"}, {\"source_id\": \"D6S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D7S0\", \"title\": \"The Heart of St. Pauli\"}, {\"source_id\": \"D7S1\", \"title\": \"The Heart of St. Pauli\"}, {\"source_id\": \"D7S2\", \"title\": \"The Heart of St. Pauli\"}, {\"source_id\": \"D8S0\", \"title\": \"Eugen York\"}, {\"source_id\": \"D8S1\", \"title\": \"Eugen York\"}, {\"source_id\": \"D8S2\", \"title\": \"Eugen York\"}, {\"source_id\": \"D9S0\", \"title\": \"Hotel St. Pauli\"}, {\"source_id\": \"D9S1\", \"title\": \"Hotel St. Pauli\"}, {\"source_id\": \"D9S2\", \"title\": \"Hotel St. Pauli\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

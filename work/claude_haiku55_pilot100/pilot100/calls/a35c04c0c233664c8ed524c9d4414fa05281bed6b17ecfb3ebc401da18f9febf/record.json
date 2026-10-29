@@ -1,0 +1,147 @@
+{
+  "key": "a35c04c0c233664c8ed524c9d4414fa05281bed6b17ecfb3ebc401da18f9febf",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Pusher II",
+        "relation": "written and directed by",
+        "object": "Nicolas Winding Refn",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Nicolas Winding Refn",
+        "relation": "date of birth",
+        "object": "29 September 1970",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "Kooky",
+        "relation": "directed by",
+        "object": "Jan Svěrák",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Jan Svěrák",
+        "relation": "date of birth",
+        "object": "6 February 1965",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "Pusher II director",
+        "relation": "born later than",
+        "object": "Kooky director",
+        "source_ids": [
+          "D0S0",
+          "D3S0",
+          "D4S0",
+          "D2S0"
+        ],
+        "depends_on": [
+          "V1",
+          "V2",
+          "V3",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Pusher II",
+    "answer_claim_ids": [
+      "V2",
+      "V3",
+      "V4",
+      "V5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Reader's R1 gives 1972 for Svěrák; D2S0 says 6 February 1965, so R1 is rejected. Refn (1970) was born later.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 8582,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1166,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4737,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1166,
+      "output_tokens_details": {
+        "thinking_tokens": 544
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4737,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1166,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 4737,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4737
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00156903
+  },
+  "elapsed_seconds": 5.378894090652466,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "e63ce1bb-1abf-4449-8ca5-25d6b4221a86",
+  "model": "claude-haiku-5-5"
+}

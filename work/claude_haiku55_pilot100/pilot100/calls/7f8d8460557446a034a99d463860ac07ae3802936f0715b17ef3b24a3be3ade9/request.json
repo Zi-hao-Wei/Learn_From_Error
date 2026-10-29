@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Soul of the Slums\", \"Hail to the Rangers\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Soul of a Man may refer to:\", \"title\": \"Soul of a Man\"}, {\"source_id\": \"D1S0\", \"text\": \"Soul of a Woman may refer to:\", \"title\": \"Soul of a Woman\"}, {\"source_id\": \"D2S0\", \"text\": \"Hail to the King may refer to:\", \"title\": \"Hail to the King\"}, {\"source_id\": \"D3S0\", \"text\": \"Frank R. Strayer( September 21, 1891 – February 3, 1964) was an actor, film writer, director and producer.\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D3S1\", \"text\": \"He was active from the mid-1920s until the early 1950s.\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D4S0\", \"text\": \"Soul of the Slums is a 1931 American Pre- Code crime melodrama directed by Frank R. Strayer from an original screenplay by W. Scott Darling.\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D4S1\", \"text\": \"The film stars William Collier Jr., Blanche Mehaffey, and Murray Smith, and was released by Action Pictures on November 15, 1931.\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D5S0\", \"text\": \"Hugh Adam was an investor in, and director of, Rangers F.C., working closely with Willie Waddell.\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S1\", \"text\": \"He ran the Rangers Pools and later the Rangers Lottery.\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S2\", \"text\": \"His surname is often misspelled as\\\" Adams\\\".\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D7S0\", \"text\": \"Hail to the Rangers is a 1943 American Western film directed by William Berke and written by Gerald Geraghty.\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S1\", \"text\": \"The film stars Charles Starrett, Arthur Hunnicutt, Robert Owen Atcher, Leota Atcher, Norman Willis and Lloyd Bridges.\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S2\", \"text\": \"The film was released on September 15, 1943, by Columbia Pictures.\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Steven Bernard Buechele( born September 26, 1961) is an American former Major League Baseball third baseman, coach, and current front office executive for the Texas Rangers.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S1\", \"text\": \"Buechele played from to for the Texas Rangers, Pittsburgh Pirates, and Chicago Cubs.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S2\", \"text\": \"He joined the Rangers in after he was named the Tom Grieve Minor League Player of the Year.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S3\", \"text\": \"He was traded from the Rangers to the Pirates in following the emergence of Dean Palmer.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S4\", \"text\": \"He returned to the Rangers for an eighth season in.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D6S0\", \"text\": \"William A. Berke( October 3, 1903 – February 15, 1958) was an American film director, producer and screenwriter.\", \"title\": \"William Berke\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1958\", \"relation\": \"year of date of death\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"William Berke\"}], \"note\": \"D6S0 gives William Berke's dates as October 3, 1903 – February 15, 1958, so death year is 1958.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Hail to the Rangers\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\", \"DC6\"], \"claims\": [{\"depends_on\": [\"R1\"], \"id\": \"DC1\", \"object\": \"February 15, 1958\", \"relation\": \"date of death\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"William Berke\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"February 3, 1964\", \"relation\": \"date of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Frank R. Strayer\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Frank R. Strayer\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Soul of the Slums\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"William Berke\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Hail to the Rangers\"}, {\"depends_on\": [\"DC1\", \"DC2\"], \"id\": \"DC5\", \"object\": \"Frank R. Strayer\", \"relation\": \"died before\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"William Berke\"}, {\"depends_on\": [\"DC3\", \"DC4\", \"DC5\"], \"id\": \"DC6\", \"object\": \"Hail to the Rangers\", \"relation\": \"director died first among the two films' directors\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Hail to the Rangers\"}], \"note\": \"Berke died 1958 (D6S0), Strayer died 1964 (D3S0). Peer R1 checks out against D6S0.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died first, Soul Of The Slums or Hail To The Rangers?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Soul of a Man\"}, {\"source_id\": \"D1S0\", \"title\": \"Soul of a Woman\"}, {\"source_id\": \"D2S0\", \"title\": \"Hail to the King\"}, {\"source_id\": \"D3S0\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D3S1\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D4S0\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D4S1\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D5S0\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S1\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S2\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D6S0\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S1\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S2\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S3\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S4\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S5\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S6\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S7\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S8\", \"title\": \"William Berke\"}, {\"source_id\": \"D7S0\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S1\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S2\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S1\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S2\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S3\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S4\", \"title\": \"Steve Buechele\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Hail to the Rangers\", \"answer_claim_ids\": [\"V3\", \"V4\", \"V5\", \"V6\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"February 3, 1964\", \"relation\": \"date of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Frank R. Strayer\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"February 15, 1958\", \"relation\": \"date of death\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"William Berke\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Frank R. Strayer\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Soul of the Slums\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"William Berke\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Hail to the Rangers\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V5\", \"object\": \"Frank R. Strayer\", \"relation\": \"died before\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"William Berke\"}, {\"depends_on\": [\"V3\", \"V4\", \"V5\"], \"id\": \"V6\", \"object\": \"Hail to the Rangers\", \"relation\": \"director died first among the two films' directors\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Hail to the Rangers\"}], \"note\": \"Strayer directed Soul of the Slums (died 1964); Berke directed Hail to the Rangers (died 1958). Berke died first. Peer claims DC1–DC4 check out.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Soul of the Slums\", \"Hail to the Rangers\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Soul of a Man may refer to:\", \"title\": \"Soul of a Man\"}, {\"source_id\": \"D1S0\", \"text\": \"Soul of a Woman may refer to:\", \"title\": \"Soul of a Woman\"}, {\"source_id\": \"D2S0\", \"text\": \"Hail to the King may refer to:\", \"title\": \"Hail to the King\"}, {\"source_id\": \"D3S0\", \"text\": \"Frank R. Strayer( September 21, 1891 – February 3, 1964) was an actor, film writer, director and producer.\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D3S1\", \"text\": \"He was active from the mid-1920s until the early 1950s.\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D4S0\", \"text\": \"Soul of the Slums is a 1931 American Pre- Code crime melodrama directed by Frank R. Strayer from an original screenplay by W. Scott Darling.\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D4S1\", \"text\": \"The film stars William Collier Jr., Blanche Mehaffey, and Murray Smith, and was released by Action Pictures on November 15, 1931.\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D5S0\", \"text\": \"Hugh Adam was an investor in, and director of, Rangers F.C., working closely with Willie Waddell.\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S1\", \"text\": \"He ran the Rangers Pools and later the Rangers Lottery.\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S2\", \"text\": \"His surname is often misspelled as\\\" Adams\\\".\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D7S0\", \"text\": \"Hail to the Rangers is a 1943 American Western film directed by William Berke and written by Gerald Geraghty.\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S1\", \"text\": \"The film stars Charles Starrett, Arthur Hunnicutt, Robert Owen Atcher, Leota Atcher, Norman Willis and Lloyd Bridges.\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S2\", \"text\": \"The film was released on September 15, 1943, by Columbia Pictures.\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Steven Bernard Buechele( born September 26, 1961) is an American former Major League Baseball third baseman, coach, and current front office executive for the Texas Rangers.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S1\", \"text\": \"Buechele played from to for the Texas Rangers, Pittsburgh Pirates, and Chicago Cubs.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S2\", \"text\": \"He joined the Rangers in after he was named the Tom Grieve Minor League Player of the Year.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S3\", \"text\": \"He was traded from the Rangers to the Pirates in following the emergence of Dean Palmer.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S4\", \"text\": \"He returned to the Rangers for an eighth season in.\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D6S0\", \"text\": \"William A. Berke( October 3, 1903 – February 15, 1958) was an American film director, producer and screenwriter.\", \"title\": \"William Berke\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Hail to the Rangers\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"February 15, 1958\", \"relation\": \"date of death\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"William Berke\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"February 3, 1964\", \"relation\": \"date of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Frank R. Strayer\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Frank R. Strayer\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Soul of the Slums\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"William Berke\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Hail to the Rangers\"}, {\"depends_on\": [\"U1\", \"U2\"], \"id\": \"U5\", \"object\": \"Frank R. Strayer\", \"relation\": \"died before\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"William Berke\"}, {\"depends_on\": [\"U3\", \"U4\", \"U5\"], \"id\": \"U6\", \"object\": \"Hail to the Rangers\", \"relation\": \"director died first among the two films' directors\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Hail to the Rangers\"}], \"note\": \"Verified against D6S0 (Berke 1958) and D3S0 (Strayer 1964); Berke died first, so Hail to the Rangers.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died first, Soul Of The Slums or Hail To The Rangers?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Soul of a Man\"}, {\"source_id\": \"D1S0\", \"title\": \"Soul of a Woman\"}, {\"source_id\": \"D2S0\", \"title\": \"Hail to the King\"}, {\"source_id\": \"D3S0\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D3S1\", \"title\": \"Frank R. Strayer\"}, {\"source_id\": \"D4S0\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D4S1\", \"title\": \"Soul of the Slums\"}, {\"source_id\": \"D5S0\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S1\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D5S2\", \"title\": \"Hugh Adam\"}, {\"source_id\": \"D6S0\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S1\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S2\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S3\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S4\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S5\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S6\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S7\", \"title\": \"William Berke\"}, {\"source_id\": \"D6S8\", \"title\": \"William Berke\"}, {\"source_id\": \"D7S0\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S1\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D7S2\", \"title\": \"Hail to the Rangers\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S1\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S2\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S3\", \"title\": \"Steve Buechele\"}, {\"source_id\": \"D9S4\", \"title\": \"Steve Buechele\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

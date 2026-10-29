@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Emanuelle and the Last Cannibals\", \"Hostile Country\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D2S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D3S0\", \"text\": \"Emanuelle and the Last Cannibals is a 1977 Italian sexploitation cannibal film directed by Joe D'Amato.\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S1\", \"text\": \"The film involves Emanuelle( Laura Gemser) a photojournalist who discovers a woman in a mental hospital who is a cannibal who has tattoos of an Amazonian tribe on her skin.\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S2\", \"text\": \"Along with Professor Mark Lester( Gabriele Tinti), the two travel to the Amazon with a team to discover the source of the long- thought- extinct tribe that still practices cannibalism today.\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S3\", \"text\": \"The film is an entry in the\\\" Black Emanuelle\\\" series and features elements of cannibal films which had just gained popularity after the release of\\\" Ultimo mondo cannibale\\\"( 1977).\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S4\", \"text\": \"D'Amato referred it in an interview as\\\" a reasonable commercial success, especially abroad\\\".\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D4S0\", \"text\": \"Hostile Country is a 1950 American western film directed by Thomas Carr and starring James Ellison, Raymond Hatton and Julie Adams.\", \"title\": \"Hostile Country\"}, {\"source_id\": \"D6S0\", \"text\": \"Emanuelle and the White Slave Trade is an Italian sexploitation film from 1978 directed by Joe D'Amato as his last\\\" Black Emanuelle\\\" film.\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D6S1\", \"text\": \"It was also known as\\\" Emanuelle and the Girls of Madame Claude\\\".\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D7S0\", \"text\": \"Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S1\", \"text\": \"He is currently the director of the Peabody Essex Museum.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S2\", \"text\": \"He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S3\", \"text\": \"He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D8S0\", \"text\": \"Crooked River is a 1950 American Western film directed by Thomas Carr and starring James Ellison and Russell Hayden.\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D8S1\", \"text\": \"It was also known as Hostile Country.\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D9S0\", \"text\": \"Aristide Massaccesi( 15 December 1936 – 23 January 1999), known professionally as Joe D'Amato, was an Italian film producer, director and cinematographer, who worked in many genres( westerns, decamerotici, peplum, war films, swashbuckler, comedy, fantasy, postapocalyptic film, and erotic thriller) but is best known for his horror, erotic and adult films.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S1\", \"text\": \"D' Amato worked in the 1950s as electric and set photographer, in the 1960s as camera operator, and from 1969 onwards as cinematographer.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S2\", \"text\": \"Starting in 1972, he directed and co-directed around 200 films under numerous pseudonyms, regularly acting as cinematographer as well.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S3\", \"text\": \"Starting in the early 1980s, D'Amato produced many of his own and other directors' genre films through the companies he founded or co-founded, the best known being Filmirage.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S4\", \"text\": \"From 1979 to 1982 and from 1993 to 1999, D'Amato also produced and directed about 120 adult films.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S5\", \"text\": \"Among his best known erotic films are his five entries into the Black Emanuelle series of films starring Laura Gemser( 1976 – 1978) and his horror/ pornography crossover films\\\" Erotic Nights of the Living Dead\\\" and\\\" Porno Holocaust\\\"( both shot in Santo Domingo in 1979).\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S6\", \"text\": \"In the horror genre, he is above all remembered for his films\\\" Beyond the Darkness\\\"( 1979) and\\\" Antropophagus\\\"( 1980), which have gained cult status, as well as\\\" Absurd\\\"( 1981).\", \"title\": \"Joe D'Amato\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"2001\", \"relation\": \"year of date of death\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Thomas Carr (director)\"}], \"note\": \"D5S0 gives Thomas Carr's death date as April 23, 2001. Film comparison not solved, per task.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died later, Emanuelle And The Last Cannibals or Hostile Country?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D2S0\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D3S0\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S1\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S2\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S3\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S4\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D4S0\", \"title\": \"Hostile Country\"}, {\"source_id\": \"D5S0\", \"title\": \"Thomas Carr (director)\"}, {\"source_id\": \"D5S1\", \"title\": \"Thomas Carr (director)\"}, {\"source_id\": \"D6S0\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D6S1\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D7S0\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S1\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S2\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S3\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D8S0\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D8S1\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D9S0\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S1\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S2\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S3\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S4\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S5\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S6\", \"title\": \"Joe D'Amato\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Hostile Country\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Joe D'Amato\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Emanuelle and the Last Cannibals\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"23 January 1999\", \"relation\": \"date of death\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Joe D'Amato\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Thomas Carr\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Hostile Country\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"23 April 2001\", \"relation\": \"date of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Thomas Carr\"}, {\"depends_on\": [\"DC2\", \"DC3\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Joe D'Amato\", \"relation\": \"died later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Thomas Carr\"}], \"note\": \"Carr's 2001 death date rests on peer claim R1; its source D5S0 was not supplied to me.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Emanuelle and the Last Cannibals\", \"Hostile Country\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D2S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D3S0\", \"text\": \"Emanuelle and the Last Cannibals is a 1977 Italian sexploitation cannibal film directed by Joe D'Amato.\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S1\", \"text\": \"The film involves Emanuelle( Laura Gemser) a photojournalist who discovers a woman in a mental hospital who is a cannibal who has tattoos of an Amazonian tribe on her skin.\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S2\", \"text\": \"Along with Professor Mark Lester( Gabriele Tinti), the two travel to the Amazon with a team to discover the source of the long- thought- extinct tribe that still practices cannibalism today.\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S3\", \"text\": \"The film is an entry in the\\\" Black Emanuelle\\\" series and features elements of cannibal films which had just gained popularity after the release of\\\" Ultimo mondo cannibale\\\"( 1977).\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S4\", \"text\": \"D'Amato referred it in an interview as\\\" a reasonable commercial success, especially abroad\\\".\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D4S0\", \"text\": \"Hostile Country is a 1950 American western film directed by Thomas Carr and starring James Ellison, Raymond Hatton and Julie Adams.\", \"title\": \"Hostile Country\"}, {\"source_id\": \"D6S0\", \"text\": \"Emanuelle and the White Slave Trade is an Italian sexploitation film from 1978 directed by Joe D'Amato as his last\\\" Black Emanuelle\\\" film.\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D6S1\", \"text\": \"It was also known as\\\" Emanuelle and the Girls of Madame Claude\\\".\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D7S0\", \"text\": \"Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S1\", \"text\": \"He is currently the director of the Peabody Essex Museum.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S2\", \"text\": \"He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S3\", \"text\": \"He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D8S0\", \"text\": \"Crooked River is a 1950 American Western film directed by Thomas Carr and starring James Ellison and Russell Hayden.\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D8S1\", \"text\": \"It was also known as Hostile Country.\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D9S0\", \"text\": \"Aristide Massaccesi( 15 December 1936 – 23 January 1999), known professionally as Joe D'Amato, was an Italian film producer, director and cinematographer, who worked in many genres( westerns, decamerotici, peplum, war films, swashbuckler, comedy, fantasy, postapocalyptic film, and erotic thriller) but is best known for his horror, erotic and adult films.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S1\", \"text\": \"D' Amato worked in the 1950s as electric and set photographer, in the 1960s as camera operator, and from 1969 onwards as cinematographer.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S2\", \"text\": \"Starting in 1972, he directed and co-directed around 200 films under numerous pseudonyms, regularly acting as cinematographer as well.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S3\", \"text\": \"Starting in the early 1980s, D'Amato produced many of his own and other directors' genre films through the companies he founded or co-founded, the best known being Filmirage.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S4\", \"text\": \"From 1979 to 1982 and from 1993 to 1999, D'Amato also produced and directed about 120 adult films.\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S5\", \"text\": \"Among his best known erotic films are his five entries into the Black Emanuelle series of films starring Laura Gemser( 1976 – 1978) and his horror/ pornography crossover films\\\" Erotic Nights of the Living Dead\\\" and\\\" Porno Holocaust\\\"( both shot in Santo Domingo in 1979).\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S6\", \"text\": \"In the horror genre, he is above all remembered for his films\\\" Beyond the Darkness\\\"( 1979) and\\\" Antropophagus\\\"( 1980), which have gained cult status, as well as\\\" Absurd\\\"( 1981).\", \"title\": \"Joe D'Amato\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Joe D'Amato\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Emanuelle and the Last Cannibals\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"23 January 1999\", \"relation\": \"date of death\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Joe D'Amato\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Thomas Carr\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Hostile Country\"}], \"note\": \"Carr's death date is not in my sources; the 2001 date rests only on peer claim R1. Requesting D5S0 to verify.\", \"request_source_ids\": [\"D5S0\"], \"retract_ids\": []}], \"question\": \"Which film has the director who died later, Emanuelle And The Last Cannibals or Hostile Country?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D2S0\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D3S0\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S1\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S2\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S3\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D3S4\", \"title\": \"Emanuelle and the Last Cannibals\"}, {\"source_id\": \"D4S0\", \"title\": \"Hostile Country\"}, {\"source_id\": \"D5S0\", \"title\": \"Thomas Carr (director)\"}, {\"source_id\": \"D5S1\", \"title\": \"Thomas Carr (director)\"}, {\"source_id\": \"D6S0\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D6S1\", \"title\": \"Emanuelle and the White Slave Trade\"}, {\"source_id\": \"D7S0\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S1\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S2\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S3\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D8S0\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D8S1\", \"title\": \"Crooked River (film)\"}, {\"source_id\": \"D9S0\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S1\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S2\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S3\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S4\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S5\", \"title\": \"Joe D'Amato\"}, {\"source_id\": \"D9S6\", \"title\": \"Joe D'Amato\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

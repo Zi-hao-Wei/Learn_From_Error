@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Phantom Stagecoach\", \"The Last Round\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Last Round is a 1976 Italian crime film directed by Stelvio Massi.\", \"title\": \"The Last Round\"}, {\"source_id\": \"D1S0\", \"text\": \"The Phantom is a 1996 Australian- American superhero film directed by Simon Wincer.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S1\", \"text\": \"Based on Lee Falk's comic strip\\\" The Phantom\\\" by King Features, the film stars Billy Zane as a seemingly immortal crimefighter and his battle against all forms of evil.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S2\", \"text\": \"\\\" The Phantom\\\" also stars Treat Williams, Kristy Swanson, Catherine Zeta- Jones, James Remar and Patrick McGoohan.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S3\", \"text\": \"The film's screenplay by Jeffrey Boam is loosely inspired by three of\\\" The Phantom\\\" stories,\\\" The Singh Brotherhood The Sky Band\\\" and\\\" The Belt\\\"; but adds supernatural elements and several new characters.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S4\", \"text\": \"Principal photography began in October 1995 and concluded on February 13, 1996.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S5\", \"text\": \"The film was shot in California, Thailand and Australia.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S6\", \"text\": \"\\\" The Phantom\\\" was released on June 7, 1996, and received mixed reviews from film critics, who were divided over whether its pulp adventure approach was charming and authentic or vapid and dull.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S7\", \"text\": \"Despite financial failure in its theatrical release, the film has enjoyed success on VHS, DVD and Blu-ray, and has developed a cult following.\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D2S0\", \"text\": \"The Phantom Stagecoach is a 1957 American Western film directed by Ray Nazarro and starring William Bishop, Kathleen Crowley, Richard Webb, Hugh Sanders, John Doucette, and Frank Ferguson.\", \"title\": \"The Phantom Stagecoach\"}, {\"source_id\": \"D2S1\", \"text\": \"The film was released by Columbia Pictures on April 1, 1957.\", \"title\": \"The Phantom Stagecoach\"}, {\"source_id\": \"D3S0\", \"text\": \"John Owen- Jones( born 5 May 1971) is a Welsh musical theatre actor and singer, best known for his portrayals of Jean Valjean in Alain Boublil& Claude- Michel Schönberg's\\\" Les Misérables\\\" and of The Phantom in Andrew Lloyd Webber's\\\" The Phantom of the Opera\\\".\", \"title\": \"John Owen-Jones\"}, {\"source_id\": \"D3S1\", \"text\": \"He most recently appeared as Valjean on the 25th Anniversary Tour of\\\" Les Misérables\\\", and as The Phantom in The Phantom Of The Opera UK Tour, as part of the 25th anniversary celebrations.\", \"title\": \"John Owen-Jones\"}, {\"source_id\": \"D3S2\", \"text\": \"He has now recorded six studio albums.\", \"title\": \"John Owen-Jones\"}, {\"source_id\": \"D5S0\", \"text\": \"Stelvio Massi( 26 March 1929 – 26 March 2004), sometimes credited\\\" Max Steel\\\", was an Italian director known for his poliziotteschi films.\", \"title\": \"Stelvio Massi\"}, {\"source_id\": \"D6S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D6S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D7S0\", \"text\": \"The Phantom Flyer( aka The Phantom Ranger) is a 1928 silent western and aviation film directed by Bruce M. Mitchell and starring Al Wilson, Lillian Gilmore and Buck Connors.\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D7S1\", \"text\": \"The film was produced and distributed by the Universal Pictures.\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D7S2\", \"text\": \"\\\" The Phantom Flyer\\\" was one of a series of films that showcased the exploits of the stunt pilots in Hollywood.\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D7S3\", \"text\": \"\\\" The Phantom Flyer\\\" is not to be confused with another 1928 film of the same title, a 2- reeler starring Jack Hoxie.\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D8S0\", \"text\": \"The Phantom is a 1943 Columbia Pictures 15 chapter black- and- white cliffhanger superhero serial, produced by Rudolph C. Flothow, directed B. Reeves Eason, and starring Tom Tyler in the title role.\", \"title\": \"The Phantom (serial)\"}, {\"source_id\": \"D8S1\", \"text\": \"It is based on Lee Falk's comic strip\\\" The Phantom\\\", first syndicated to newspapers in 1936 by King Features Syndicate.\", \"title\": \"The Phantom (serial)\"}, {\"source_id\": \"D8S2\", \"text\": \"The serial also features Jeanne Bates as the Phantom's girlfriend Diana Palmer, and Ace the Wonder Dog as the Phantom's trusty German shepherd Devil( who is a wolf in the original comic strip).\", \"title\": \"The Phantom (serial)\"}, {\"source_id\": \"D9S0\", \"text\": \"Star Wars Episode\", \"title\": \"The Phantom Edit\"}, {\"source_id\": \"D9S1\", \"text\": \"I.I: The Phantom Edit is a fan edit of the film, removing many elements of the original film.\", \"title\": \"The Phantom Edit\"}, {\"source_id\": \"D9S2\", \"text\": \"The purpose of the edit, according to creator Mike J. Nichols, was to make a much stronger version of\\\" The Phantom Menace\\\" based on the previous execution and philosophies of film storytelling and editing of George Lucas.\", \"title\": \"The Phantom Edit\"}, {\"source_id\": \"D9S3\", \"text\": \"\\\" The Phantom Edit\\\" was the first unauthorized re-edit of\\\" The Phantom Menace\\\" to receive major publicity and acclaim.\", \"title\": \"The Phantom Edit\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1986\", \"relation\": \"year of date of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Ray Nazarro\"}], \"note\": \"D4S0 states Ray Nazarro's death date as September 8, 1986. Film comparison not attempted per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"The Last Round\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Stelvio Massi\", \"relation\": \"director\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"The Last Round\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"26 March 2004\", \"relation\": \"date of death\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Stelvio Massi\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Ray Nazarro\", \"relation\": \"director\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"The Phantom Stagecoach\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1986\", \"relation\": \"year of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Ray Nazarro\"}, {\"depends_on\": [\"DC2\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Ray Nazarro (director of The Phantom Stagecoach)\", \"relation\": \"died later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Stelvio Massi (director of The Last Round)\"}], \"note\": \"Massi died 2004 per D5S0; Nazarro's 1986 death date is peer-sourced (R1), not verified in my documents.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director died later, The Phantom Stagecoach or The Last Round?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Last Round\"}, {\"source_id\": \"D1S0\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S1\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S2\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S3\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S4\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S5\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S6\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D1S7\", \"title\": \"The Phantom (1996 film)\"}, {\"source_id\": \"D2S0\", \"title\": \"The Phantom Stagecoach\"}, {\"source_id\": \"D2S1\", \"title\": \"The Phantom Stagecoach\"}, {\"source_id\": \"D3S0\", \"title\": \"John Owen-Jones\"}, {\"source_id\": \"D3S1\", \"title\": \"John Owen-Jones\"}, {\"source_id\": \"D3S2\", \"title\": \"John Owen-Jones\"}, {\"source_id\": \"D4S0\", \"title\": \"Ray Nazarro\"}, {\"source_id\": \"D4S1\", \"title\": \"Ray Nazarro\"}, {\"source_id\": \"D5S0\", \"title\": \"Stelvio Massi\"}, {\"source_id\": \"D6S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D6S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D7S0\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D7S1\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D7S2\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D7S3\", \"title\": \"The Phantom Flyer\"}, {\"source_id\": \"D8S0\", \"title\": \"The Phantom (serial)\"}, {\"source_id\": \"D8S1\", \"title\": \"The Phantom (serial)\"}, {\"source_id\": \"D8S2\", \"title\": \"The Phantom (serial)\"}, {\"source_id\": \"D9S0\", \"title\": \"The Phantom Edit\"}, {\"source_id\": \"D9S1\", \"title\": \"The Phantom Edit\"}, {\"source_id\": \"D9S2\", \"title\": \"The Phantom Edit\"}, {\"source_id\": \"D9S3\", \"title\": \"The Phantom Edit\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,139 @@
+{
+  "key": "b1619a8584ed5b89e5691e5c890aef7df42dec497fbd1446719cb386436921df",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Wallace Fox",
+        "relation": "date of death",
+        "object": "June 30, 1958",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Laughing at Death",
+        "relation": "directed by",
+        "object": "Wallace Fox",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Five Red Tulips",
+        "relation": "directed by",
+        "object": "Jean Stelli",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Jean Stelli",
+        "relation": "date of death (year)",
+        "object": "1956",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Jean Stelli",
+        "relation": "died earlier than Wallace Fox",
+        "object": "Five Red Tulips",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Five Red Tulips",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [],
+    "note": "Fox died 1958 (D8S0); Stelli's 1956 death is peer-sourced via R1, not in my documents; accepted as premise.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 10885,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1592,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 7040,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1592,
+      "output_tokens_details": {
+        "thinking_tokens": 996
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 7040,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1592,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 7040,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 7040
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0022426300000000002
+  },
+  "elapsed_seconds": 7.283552169799805,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "aafbee10-39a0-4980-97ef-439d269135d1",
+  "model": "claude-haiku-5-5"
+}

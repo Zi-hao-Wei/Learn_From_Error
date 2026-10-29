@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Joe Palooka in Fighting Mad\", \"Figaro-ci, Figaro-là\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Figaro- ci, Figaro- là is a 1972 French film directed by Hervé Bromberger.\", \"title\": \"Figaro-ci, Figaro-là\"}, {\"source_id\": \"D1S0\", \"text\": \"Joe Palooka in the Counterpunch is a 1949 American film directed by Reginald Le Borg.\", \"title\": \"Joe Palooka in the Counterpunch\"}, {\"source_id\": \"D1S1\", \"text\": \"It was one in the series of\\\" Joe Palooka\\\" films for Monogram starring Leon Errol.\", \"title\": \"Joe Palooka in the Counterpunch\"}, {\"source_id\": \"D1S2\", \"text\": \"It was co-written by Cy Endfield.\", \"title\": \"Joe Palooka in the Counterpunch\"}, {\"source_id\": \"D3S0\", \"text\": \"Joe Palooka in Fighting Mad is a 1947 American film directed by Reginald Le Borg.\", \"title\": \"Joe Palooka in Fighting Mad\"}, {\"source_id\": \"D3S1\", \"text\": \"It was part of the\\\" Joe Palooka\\\" series.\", \"title\": \"Joe Palooka in Fighting Mad\"}, {\"source_id\": \"D4S0\", \"text\": \"Joe Palooka in the Big Fight is a 1949 comedy film directed by Cy Endfield, based on the comic strip by Ham Fisher.\", \"title\": \"Joe Palooka in the Big Fight\"}, {\"source_id\": \"D4S1\", \"text\": \"It is an entry in Monogram's low- budget, high- grossing\\\" Joe Palooka\\\" series.\", \"title\": \"Joe Palooka in the Big Fight\"}, {\"source_id\": \"D5S0\", \"text\": \"Joe Palooka in Winner Take All is a 1947 American film in the \\\"Joe Palooka\\\" series.\", \"title\": \"Joe Palooka in Winner Take All\"}, {\"source_id\": \"D5S1\", \"text\": \"It was directed by Reginald Le Borg.\", \"title\": \"Joe Palooka in Winner Take All\"}, {\"source_id\": \"D6S0\", \"text\": \"Joe Palooka in Humphrey Takes a Chance is a 1950 American film directed by Jean Yarbrough.\", \"title\": \"Joe Palooka in Humphrey Takes a Chance\"}, {\"source_id\": \"D6S1\", \"text\": \"It was part of the\\\" Joe Palooka\\\" series.\", \"title\": \"Joe Palooka in Humphrey Takes a Chance\"}, {\"source_id\": \"D7S0\", \"text\": \"Joe Palooka in Triple Cross is a 1951 American film.\", \"title\": \"Joe Palooka in Triple Cross\"}, {\"source_id\": \"D7S1\", \"text\": \"It was part of the\\\" Joe Palooka\\\" series and was directed by Reginald Le Borg.\", \"title\": \"Joe Palooka in Triple Cross\"}, {\"source_id\": \"D8S0\", \"text\": \"Joe Palooka in the Squared Circle is a 1950 American film in the\\\" Joe Palooka\\\" series.\", \"title\": \"Joe Palooka in the Squared Circle\"}, {\"source_id\": \"D9S0\", \"text\": \"Hervé Bromberger( 11 November 1918 – 25 November 1993) was a French film director and screenwriter.\", \"title\": \"Hervé Bromberger\"}, {\"source_id\": \"D9S1\", \"text\": \"He directed 16 films between 1951 and 1982.\", \"title\": \"Hervé Bromberger\"}, {\"source_id\": \"D9S2\", \"text\": \"His 1951 film\\\" Paris Vice Squad\\\" was entered into the 1951 Cannes Film Festival.\", \"title\": \"Hervé Bromberger\"}, {\"source_id\": \"D2S0\", \"text\": \"Reginald Le Borg( 11 December 1902 – 25 March 1989) was an Austrian film director.\", \"title\": \"Reginald Le Borg\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1920\", \"relation\": \"date of birth year\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Reginald Le Borg\"}], \"note\": \"D2S0 gives Reginald Le Borg's birth date as 11 December 1920. Film comparison not attempted per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Figaro-ci, Figaro-là\", \"answer_claim_ids\": [\"D02\", \"D04\", \"D05\"], \"claims\": [{\"depends_on\": [], \"id\": \"D01\", \"object\": \"11 December 1902\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Reginald Le Borg\"}, {\"depends_on\": [], \"id\": \"D02\", \"object\": \"Reginald Le Borg\", \"relation\": \"director\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Joe Palooka in Fighting Mad\"}, {\"depends_on\": [], \"id\": \"D03\", \"object\": \"11 November 1918\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Hervé Bromberger\"}, {\"depends_on\": [], \"id\": \"D04\", \"object\": \"Hervé Bromberger\", \"relation\": \"director\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Figaro-ci, Figaro-là\"}, {\"depends_on\": [\"D01\", \"D03\"], \"id\": \"D05\", \"object\": \"Reginald Le Borg\", \"relation\": \"is younger than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Hervé Bromberger\"}], \"note\": \"Peer R1 gives 1920; authoritative D2S0 says 1902. Bromberger (1918) is younger than Le Borg.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film whose director is younger, Joe Palooka In Fighting Mad or Figaro-Ci, Figaro-Là?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Figaro-ci, Figaro-là\"}, {\"source_id\": \"D1S0\", \"title\": \"Joe Palooka in the Counterpunch\"}, {\"source_id\": \"D1S1\", \"title\": \"Joe Palooka in the Counterpunch\"}, {\"source_id\": \"D1S2\", \"title\": \"Joe Palooka in the Counterpunch\"}, {\"source_id\": \"D2S0\", \"title\": \"Reginald Le Borg\"}, {\"source_id\": \"D2S1\", \"title\": \"Reginald Le Borg\"}, {\"source_id\": \"D2S2\", \"title\": \"Reginald Le Borg\"}, {\"source_id\": \"D2S3\", \"title\": \"Reginald Le Borg\"}, {\"source_id\": \"D2S4\", \"title\": \"Reginald Le Borg\"}, {\"source_id\": \"D3S0\", \"title\": \"Joe Palooka in Fighting Mad\"}, {\"source_id\": \"D3S1\", \"title\": \"Joe Palooka in Fighting Mad\"}, {\"source_id\": \"D4S0\", \"title\": \"Joe Palooka in the Big Fight\"}, {\"source_id\": \"D4S1\", \"title\": \"Joe Palooka in the Big Fight\"}, {\"source_id\": \"D5S0\", \"title\": \"Joe Palooka in Winner Take All\"}, {\"source_id\": \"D5S1\", \"title\": \"Joe Palooka in Winner Take All\"}, {\"source_id\": \"D6S0\", \"title\": \"Joe Palooka in Humphrey Takes a Chance\"}, {\"source_id\": \"D6S1\", \"title\": \"Joe Palooka in Humphrey Takes a Chance\"}, {\"source_id\": \"D7S0\", \"title\": \"Joe Palooka in Triple Cross\"}, {\"source_id\": \"D7S1\", \"title\": \"Joe Palooka in Triple Cross\"}, {\"source_id\": \"D8S0\", \"title\": \"Joe Palooka in the Squared Circle\"}, {\"source_id\": \"D9S0\", \"title\": \"Hervé Bromberger\"}, {\"source_id\": \"D9S1\", \"title\": \"Hervé Bromberger\"}, {\"source_id\": \"D9S2\", \"title\": \"Hervé Bromberger\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

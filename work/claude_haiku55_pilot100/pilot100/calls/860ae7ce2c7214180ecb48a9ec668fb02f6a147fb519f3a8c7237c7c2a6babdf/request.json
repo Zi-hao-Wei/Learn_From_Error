@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Farfallon\", \"Man on the Tracks\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Joshua Sinclair( born May 7, 1953) is an American writer, producer, actor and director born in New York City.\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D1S0\", \"text\": \"Man on the Tracks is a 1956 film by Andrzej Munk.\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S1\", \"text\": \"\\\" Man on the Tracks\\\" was one of the first films of the Polish Film School and as such influenced the whole generation of young directors who participated in the movement.\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S2\", \"text\": \"The film tells the story, mostly in flashback, of a railway worker who is fired from his job for alleged sabotage of the Socialist methods of work.\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D2S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D3S0\", \"text\": \"Riccardo Pazzaglia( 12 September 1926 – 4 October 2006) was an Italian actor, film director, screenwriter, songwriter( for Domenico Modugno), TV and radio personality.\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S1\", \"text\": \"Born in Naples, Pazzaglia graduated in direction from the Centro Sperimentale di Cinematografia in Rome.\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S2\", \"text\": \"He entered the film industry as an assistant director and screenwriter, specializing in adventure and comedy films.\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S3\", \"text\": \"Pazzaglia made his directional debut with\\\" L'onorata società\\\", starring the comedy duo Franco Franchi and Ciccio Ingrassia, whom he also directed in\\\" Farfallon\\\".\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S4\", \"text\": \"After some years of hiatus, Pazzaglia got a personal success thanks to his participation to the Renzo Arbore's variety show\\\" Quelli della notte\\\".\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S5\", \"text\": \"He later reprised his film activities, collaborating to the screenplays of some films by Luciano De Crescenzo and writing, directing and also starring in his last film,\\\" Separati in casa\\\".\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D4S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D6S0\", \"text\": \"Farfallon is a 1974 Italian comedy film directed by Riccardo Pazzaglia.\", \"title\": \"Farfallon\"}, {\"source_id\": \"D6S1\", \"text\": \"It is a parody of\\\" Papillon\\\".\", \"title\": \"Farfallon\"}, {\"source_id\": \"D7S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D8S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D9S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D5S0\", \"text\": \"Andrzej Munk( 16 October 1921 – 20 September 1961) was a Polish film director, screen writer and documentalist.\", \"title\": \"Andrzej Munk\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1928\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Andrzej Munk\"}], \"note\": \"D5S0 gives Andrzej Munk's birth date as 16 October 1928. Film comparison not solved, per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Man on the Tracks\", \"answer_claim_ids\": [\"D_C1\", \"D_C2\", \"D_C3\", \"D_C4\", \"D_C5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D_C1\", \"object\": \"16 October 1921\", \"relation\": \"date of birth\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Andrzej Munk\"}, {\"depends_on\": [], \"id\": \"D_C2\", \"object\": \"12 September 1926\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Riccardo Pazzaglia\"}, {\"depends_on\": [], \"id\": \"D_C3\", \"object\": \"Andrzej Munk\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Man on the Tracks\"}, {\"depends_on\": [], \"id\": \"D_C4\", \"object\": \"Riccardo Pazzaglia\", \"relation\": \"director\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Farfallon\"}, {\"depends_on\": [\"D_C1\", \"D_C2\"], \"id\": \"D_C5\", \"object\": \"Riccardo Pazzaglia\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Andrzej Munk\"}], \"note\": \"Peer R1 gives Munk's birth year as 1928; authoritative D5S0 says 1921, so R1 is rejected.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director born earlier, Farfallon or Man On The Tracks?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D1S0\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S1\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S2\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D2S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D3S0\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S1\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S2\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S3\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S4\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S5\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D4S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D5S0\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D5S1\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D5S2\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D5S3\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D6S0\", \"title\": \"Farfallon\"}, {\"source_id\": \"D6S1\", \"title\": \"Farfallon\"}, {\"source_id\": \"D7S0\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D8S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D9S0\", \"title\": \"Fred Roy Krug\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Man on the Tracks\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"16 October 1921\", \"relation\": \"date of birth\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Andrzej Munk\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"12 September 1926\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Riccardo Pazzaglia\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Andrzej Munk\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Man on the Tracks\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Riccardo Pazzaglia\", \"relation\": \"director\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Farfallon\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V5\", \"object\": \"Riccardo Pazzaglia\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Andrzej Munk\"}], \"note\": \"Peer R1's 1928 birth year conflicts with D5S0 (1921). D5S0 settles it; Munk is older than Pazzaglia.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Farfallon\", \"Man on the Tracks\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Joshua Sinclair( born May 7, 1953) is an American writer, producer, actor and director born in New York City.\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D1S0\", \"text\": \"Man on the Tracks is a 1956 film by Andrzej Munk.\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S1\", \"text\": \"\\\" Man on the Tracks\\\" was one of the first films of the Polish Film School and as such influenced the whole generation of young directors who participated in the movement.\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S2\", \"text\": \"The film tells the story, mostly in flashback, of a railway worker who is fired from his job for alleged sabotage of the Socialist methods of work.\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D2S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D3S0\", \"text\": \"Riccardo Pazzaglia( 12 September 1926 – 4 October 2006) was an Italian actor, film director, screenwriter, songwriter( for Domenico Modugno), TV and radio personality.\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S1\", \"text\": \"Born in Naples, Pazzaglia graduated in direction from the Centro Sperimentale di Cinematografia in Rome.\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S2\", \"text\": \"He entered the film industry as an assistant director and screenwriter, specializing in adventure and comedy films.\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S3\", \"text\": \"Pazzaglia made his directional debut with\\\" L'onorata società\\\", starring the comedy duo Franco Franchi and Ciccio Ingrassia, whom he also directed in\\\" Farfallon\\\".\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S4\", \"text\": \"After some years of hiatus, Pazzaglia got a personal success thanks to his participation to the Renzo Arbore's variety show\\\" Quelli della notte\\\".\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S5\", \"text\": \"He later reprised his film activities, collaborating to the screenplays of some films by Luciano De Crescenzo and writing, directing and also starring in his last film,\\\" Separati in casa\\\".\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D4S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D6S0\", \"text\": \"Farfallon is a 1974 Italian comedy film directed by Riccardo Pazzaglia.\", \"title\": \"Farfallon\"}, {\"source_id\": \"D6S1\", \"text\": \"It is a parody of\\\" Papillon\\\".\", \"title\": \"Farfallon\"}, {\"source_id\": \"D7S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D8S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D9S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D5S0\", \"text\": \"Andrzej Munk( 16 October 1921 – 20 September 1961) was a Polish film director, screen writer and documentalist.\", \"title\": \"Andrzej Munk\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Man on the Tracks\", \"answer_claim_ids\": [\"U_C1\", \"U_C2\", \"U_C3\", \"U_C4\", \"U_C5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U_C1\", \"object\": \"16 October 1921\", \"relation\": \"date of birth\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Andrzej Munk\"}, {\"depends_on\": [], \"id\": \"U_C2\", \"object\": \"12 September 1926\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Riccardo Pazzaglia\"}, {\"depends_on\": [], \"id\": \"U_C3\", \"object\": \"Andrzej Munk\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Man on the Tracks\"}, {\"depends_on\": [], \"id\": \"U_C4\", \"object\": \"Riccardo Pazzaglia\", \"relation\": \"director\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Farfallon\"}, {\"depends_on\": [\"U_C1\", \"U_C2\"], \"id\": \"U_C5\", \"object\": \"Riccardo Pazzaglia\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Andrzej Munk\"}], \"note\": \"Munk (16 Oct 1921) is born earlier than Pazzaglia (12 Sep 1926). Munk directed Man on the Tracks; Pazzaglia directed Farfallon.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born earlier, Farfallon or Man On The Tracks?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D1S0\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S1\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D1S2\", \"title\": \"Man on the Tracks\"}, {\"source_id\": \"D2S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D3S0\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S1\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S2\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S3\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S4\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D3S5\", \"title\": \"Riccardo Pazzaglia\"}, {\"source_id\": \"D4S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D5S0\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D5S1\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D5S2\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D5S3\", \"title\": \"Andrzej Munk\"}, {\"source_id\": \"D6S0\", \"title\": \"Farfallon\"}, {\"source_id\": \"D6S1\", \"title\": \"Farfallon\"}, {\"source_id\": \"D7S0\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D8S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D9S0\", \"title\": \"Fred Roy Krug\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

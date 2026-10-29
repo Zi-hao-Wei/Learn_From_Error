@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director died earlier, Operation Bullshine or The Princess And The Clown?",
+    "documents": [
+      {
+        "source_id": "D2S0",
+        "title": "André Hugon",
+        "text": "André Hugon( 17 December 1886 – 22 August 1960) was a French film director, screenwriter and film producer best known for his silent films from 1913 onwards, particularly of the 1920s and into sound."
+      },
+      {
+        "source_id": "D2S1",
+        "title": "André Hugon",
+        "text": "Hugon was born in Algiers in 1886 which at the time was part of France."
+      },
+      {
+        "source_id": "D2S2",
+        "title": "André Hugon",
+        "text": "He directed some 90 films between 1913 and 1952."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Operation Bullshine",
+      "The Princess and the Clown"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of André Hugon. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1960",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D2S0"
+        ],
+        "status": "asserted",
+        "subject": "André Hugon"
+      }
+    ],
+    "note": "Extracted André Hugon's death year from D2S0 (22 August 1960). Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "c029e20a45b1dda8006ee94e24828844c2d25a8cab5a6084ce6ebfb9e9711ccb",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5537,
+        "cached_input_tokens": 3843,
+        "output_tokens": 428,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1692,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 428,
+          "output_tokens_details": {
+            "thinking_tokens": 143
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1692,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 428,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1692,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1692
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00059103
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

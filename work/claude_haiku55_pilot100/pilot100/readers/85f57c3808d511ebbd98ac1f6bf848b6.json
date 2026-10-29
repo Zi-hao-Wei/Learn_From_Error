@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director who is older, 100.000 Dollari Per Ringo or Water (1985 Film)?",
+    "documents": [
+      {
+        "source_id": "D5S0",
+        "title": "Dick Clement",
+        "text": "Dick Clement( born 5 September 1937) is an English writer known for his writing partnership with Ian La Frenais."
+      },
+      {
+        "source_id": "D5S1",
+        "title": "Dick Clement",
+        "text": "They are most famous for television series including\" The Likely Lads Whatever Happened to the Likely Lads?PorridgeLovejoy\" and\" Auf Wiedersehen, Pet\"."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "100.000 dollari per Ringo",
+      "Water (1985 film)"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Dick Clement. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1937",
+        "relation": "date of birth (year)",
+        "source_ids": [
+          "D5S0"
+        ],
+        "status": "asserted",
+        "subject": "Dick Clement"
+      }
+    ],
+    "note": "D5S0 states Dick Clement was born 5 September 1937. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "7b39b44b9b673785ffcc0d3f687996a9645d7381cc34cb47a2538af2539d3bc8",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5510,
+        "cached_input_tokens": 3843,
+        "output_tokens": 491,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1665,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 491,
+          "output_tokens_details": {
+            "thinking_tokens": 208
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1665,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 491,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1665,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1665
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00061713
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

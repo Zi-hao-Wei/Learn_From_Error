@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director who was born first, Ponirah Terpidana or Tim'S Vermeer?",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "Slamet Rahardjo",
+        "text": "Slamet Rahardjo Djarot( born 21 January 1949) is an Indonesian actor, director, and screenwriter."
+      },
+      {
+        "source_id": "D4S1",
+        "title": "Slamet Rahardjo",
+        "text": "The elder brother of director, sound producer, and politician Eros Djarot, Rahardjo has starred in dozens of films since his debut in 1971's\" Wadjah Seorang Laki- Laki\"."
+      },
+      {
+        "source_id": "D4S2",
+        "title": "Slamet Rahardjo",
+        "text": "Since his directorial debut in 1979 with\" Rembulan dan Matahari\", he has directed and/ or written twelve films; one of which,\" Langitku, Rumahku\", was Indonesia's submission to the 63rd Academy Awards in 1991."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Ponirah Terpidana",
+      "Tim's Vermeer"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Slamet Rahardjo. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1949",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "Slamet Rahardjo"
+      }
+    ],
+    "note": "D4S0 states Slamet Rahardjo was born 21 January 1949. Film comparison not solved, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "45588a9093c5c6a9ae49aa6300cab13c21750b0f1a28d53a973678a384673ca9",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5662,
+        "cached_input_tokens": 3843,
+        "output_tokens": 441,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1817,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 441,
+          "output_tokens_details": {
+            "thinking_tokens": 157
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1817,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 441,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1817,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1817
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00062253
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

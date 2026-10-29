@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Italia-Germania 4-3\", \"My Bodyguard\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Hartley W Lobban (9 May 1926 – 15 October 2004) was a Jamaican-born first-class cricketer who played 17 matches for Worcestershire in the early 1950s.\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D1S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D2S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D3S0\", \"text\": \"My Bodyguard is a 1980 American teen comedy drama film directed by Tony Bill( his directorial debut), and written by Alan Ormsby.\", \"title\": \"My Bodyguard\"}, {\"source_id\": \"D3S1\", \"text\": \"The film stars Chris Makepeace, Adam Baldwin, Matt Dillon, Martin Mull, and Ruth Gordon.\", \"title\": \"My Bodyguard\"}, {\"source_id\": \"D3S2\", \"text\": \"The film was the debut of both Baldwin and an uncredited Jennifer Beals, and was Joan Cusack's first major film.\", \"title\": \"My Bodyguard\"}, {\"source_id\": \"D4S0\", \"text\": \"Tony Bill( born August 23, 1940) is an American actor, producer, and director.\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S1\", \"text\": \"He produced the 1973 movie\\\" The Sting\\\", for which he shared the Academy Award for Best Picture with Michael Phillips and Julia Phillips.\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S2\", \"text\": \"As an actor, Bill has had supporting roles in films including\\\" Come Blow Your Horn\\\"( 1963),\\\" Shampoo\\\"( 1975),\\\" Pee-wee's Big Adventure\\\"( 1985), and\\\" Less Than Zero\\\"( 1987).\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S3\", \"text\": \"He made his directorial debut with\\\" My Bodyguard\\\"( 1980), and has since directed movies like\\\" Six Weeks\\\"( 1982),\\\" Five Corners\\\"( 1987),\\\" Crazy People\\\"( 1990),\\\" Untamed Heart\\\"( 1993), and\\\" Flyboys\\\"( 2006).\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S4\", \"text\": \"He often cast Dudley Moore in his films.\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D5S0\", \"text\": \"Italia-Germania 4-3 is a 1990 Italian comedy film directed by Andrea Barzini.\", \"title\": \"Italia-Germania 4-3\"}, {\"source_id\": \"D5S1\", \"text\": \"The title is inspired by the semi-finals of the 1970 FIFA World Cup.\", \"title\": \"Italia-Germania 4-3\"}, {\"source_id\": \"D6S0\", \"text\": \"John William Joseph McMahon( 28 December 1917 – 8 May 2001) was an Australian- born first- class cricketer who played for Surrey and Somerset in England from 1947 to 1957.\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D8S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D9S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D7S0\", \"text\": \"Andrea Barzini( born 14 December 1952) is an Italian film and television director, screenwriter and producer.\", \"title\": \"Andrea Barzini\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1938\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Andrea Barzini\"}], \"note\": \"D7S0 states Andrea Barzini was born 14 December 1938; extracted year only.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born first, Italia-Germania 4-3 or My Bodyguard?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Hartley Lobban\"}, {\"source_id\": \"D1S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D2S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D3S0\", \"title\": \"My Bodyguard\"}, {\"source_id\": \"D3S1\", \"title\": \"My Bodyguard\"}, {\"source_id\": \"D3S2\", \"title\": \"My Bodyguard\"}, {\"source_id\": \"D4S0\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S1\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S2\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S3\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D4S4\", \"title\": \"Tony Bill\"}, {\"source_id\": \"D5S0\", \"title\": \"Italia-Germania 4-3\"}, {\"source_id\": \"D5S1\", \"title\": \"Italia-Germania 4-3\"}, {\"source_id\": \"D6S0\", \"title\": \"John McMahon (Surrey and Somerset cricketer)\"}, {\"source_id\": \"D7S0\", \"title\": \"Andrea Barzini\"}, {\"source_id\": \"D8S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D9S0\", \"title\": \"Wale Adebanwi\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

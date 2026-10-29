@@ -1,0 +1,152 @@
+{
+  "key": "6408020902d6cdb659b5e994d89510e6ebe7606f797f5b2075ab902e937defea",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Charles Burnett (director)",
+        "relation": "date of birth",
+        "object": "April 13, 1944",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Zdeněk Troška",
+        "relation": "date of birth",
+        "object": "May 18, 1953",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "To Sleep with Anger",
+        "relation": "written and directed by",
+        "object": "Charles Burnett",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Slunce, seno, jahody",
+        "relation": "written and directed by",
+        "object": "Zdeněk Troška",
+        "source_ids": [
+          "D4S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Charles Burnett (director)",
+        "relation": "born earlier than",
+        "object": "Zdeněk Troška",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U2"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U6",
+        "subject": "To Sleep with Anger",
+        "relation": "has director born first among the two films' directors",
+        "object": "Charles Burnett",
+        "source_ids": [],
+        "depends_on": [
+          "U3",
+          "U5"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "To Sleep with Anger",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6"
+    ],
+    "retract_ids": [],
+    "note": "Burnett (April 1944) precedes Troška (May 1953). Burnett directed To Sleep with Anger. Peer claims verified against D6S0, D0S0, D1S0, D4S1.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13069,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1146,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9224,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1146,
+      "output_tokens_details": {
+        "thinking_tokens": 430
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9224,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1146,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 9224,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9224
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00245643
+  },
+  "elapsed_seconds": 5.238164901733398,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "f6e16fc3-917c-40af-97cd-c42f24106346",
+  "model": "claude-haiku-5-5"
+}

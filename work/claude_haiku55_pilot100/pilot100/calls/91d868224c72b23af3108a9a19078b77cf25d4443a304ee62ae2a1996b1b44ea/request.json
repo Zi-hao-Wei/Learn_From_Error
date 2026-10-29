@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Shady Lady\", \"The Bitter Tears of Petra von Kant\"], \"documents\": [{\"source_id\": \"D7S0\", \"text\": \"Rainer Werner Fassbinder( 31 May 1945 – 10 June 1982), sometimes credited as R. W. Fassbinder, was a West German filmmaker, actor, playwright, theatre director, composer, cinematographer, editor, and essayist.\", \"title\": \"Rainer Werner Fassbinder\"}, {\"source_id\": \"D7S1\", \"text\": \"He is widely regarded as a prominent figure and catalyst of the New German Cinema movement.\", \"title\": \"Rainer Werner Fassbinder\"}, {\"source_id\": \"D7S2\", \"text\": \"His first feature- length film was a gangster movie called\\\" Love Is Colder Than Death\\\"( 1969); he scored his first domestic commercial success with\\\" The Merchant of Four Seasons\\\"( 1972) and his first international success with( 1974), both of which are considered masterpieces by contemporary critics.\", \"title\": \"Rainer Werner Fassbinder\"}, {\"source_id\": \"D7S3\", \"text\": \"Big- budget projects such as\\\" Despair\\\"( 1978),\\\" Lili Marleen\\\" and\\\" Lola\\\"( both 1981) followed.\", \"title\": \"Rainer Werner Fassbinder\"}, {\"source_id\": \"D7S4\", \"text\": \"His greatest success came with\\\" The Marriage of Maria Braun\\\"( 1979), chronicling the rise and fall of a German woman in the wake of World War II.\", \"title\": \"Rainer Werner Fassbinder\"}, {\"source_id\": \"D7S5\", \"text\": \"Other notable films include\\\" The Bitter Tears of Petra von Kant\\\"( 1972),\\\" Fox and His Friends\\\"( 1975),\\\" Satan's Brew\\\"( 1976), and\\\" Querelle\\\"( 1982), all of which focused on gay and lesbian themes.\", \"title\": \"Rainer Werner Fassbinder\"}, {\"source_id\": \"D7S6\", \"text\": \"Fassbinder died on 10 June 1982, at the age of 37, from a lethal cocktail of cocaine and barbiturates.\", \"title\": \"Rainer Werner Fassbinder\"}, {\"source_id\": \"D7S7\", \"text\": \"Although his career lasted less than two decades, he was extremely prolific; by the time of his death, he had completed over forty feature films, two television series, three short films, four video productions, and twenty- four plays.\", \"title\": \"Rainer Werner Fassbinder\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director died later, The Shady Lady or The Bitter Tears Of Petra Von Kant?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of Rainer Werner Fassbinder. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

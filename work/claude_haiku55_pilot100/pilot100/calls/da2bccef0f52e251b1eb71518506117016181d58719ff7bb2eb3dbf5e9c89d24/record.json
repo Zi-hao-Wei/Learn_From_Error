@@ -1,0 +1,141 @@
+{
+  "key": "da2bccef0f52e251b1eb71518506117016181d58719ff7bb2eb3dbf5e9c89d24",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "DC1",
+        "subject": "The Crime Doctor's Courage",
+        "relation": "directed by",
+        "object": "George Sherman",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC2",
+        "subject": "Vasantha Sena (1967 film)",
+        "relation": "produced and directed by",
+        "object": "B. S. Ranga",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC3",
+        "subject": "B. S. Ranga",
+        "relation": "date of death",
+        "object": "12 December 2010",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC4",
+        "subject": "George Sherman",
+        "relation": "year of death",
+        "object": "1991",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "DC5",
+        "subject": "George Sherman (director of The Crime Doctor's Courage)",
+        "relation": "died before",
+        "object": "B. S. Ranga (director of Vasantha Sena)",
+        "source_ids": [],
+        "depends_on": [
+          "DC3",
+          "DC4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Crime Doctor's Courage",
+    "answer_claim_ids": [
+      "DC1",
+      "DC2",
+      "DC3",
+      "DC4",
+      "DC5"
+    ],
+    "retract_ids": [],
+    "note": "Sherman's 1991 death rests on peer R1; its source D1S0 was not supplied. Ranga's 2010 death is source-backed.",
+    "request_source_ids": [
+      "D1S0"
+    ]
+  },
+  "usage": {
+    "input_tokens": 8268,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1429,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4423,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1429,
+      "output_tokens_details": {
+        "thinking_tokens": 789
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4423,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1429,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 4423,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4423
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00163773
+  },
+  "elapsed_seconds": 6.942126989364624,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "6a39fb09-b495-482d-99c6-4e5497ec3dee",
+  "model": "claude-haiku-5-5"
+}

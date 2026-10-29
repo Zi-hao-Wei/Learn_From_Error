@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Pod banderą miłości\", \"World in My Corner\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Pod banderą miłości(\\\" Under the Flag of Love\\\") is a 1929 Polish romance film directed by Michał Waszyński.\", \"title\": \"Pod banderą miłości\"}, {\"source_id\": \"D1S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D3S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D4S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D5S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S0\", \"text\": \"Jesse John Hibbs( January 11, 1906 – February 4, 1985) was an American film and television director and American football player.\", \"title\": \"Jesse Hibbs\"}, {\"source_id\": \"D6S1\", \"text\": \"He played college football at the University of Southern California( USC), where he was an All- American tackle for the Trojans in 1927 and 1928.\", \"title\": \"Jesse Hibbs\"}, {\"source_id\": \"D7S0\", \"text\": \"Richard Young( October 17, 1939 – December 15, 2010) was a cinematographer and film director who was born in Penfield, New York, United States.\", \"title\": \"Richard Young (cinematographer)\"}, {\"source_id\": \"D8S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D9S0\", \"text\": \"World in My Corner is a 1956 film noir drama sport film directed by Jesse Hibbs and starring Audie Murphy and Barbara Rush.\", \"title\": \"World in My Corner\"}, {\"source_id\": \"D9S1\", \"text\": \"It was one of the few non-Westerns Murphy made in his career.\", \"title\": \"World in My Corner\"}, {\"source_id\": \"D2S0\", \"text\": \"Michał Waszyński( 29 September 1904 – 20 February 1965) was first a film director in Poland, then in Italy, and later( as Michael Waszynski) a producer of the major American films, mainly in Spain.\", \"title\": \"Michał Waszyński\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1904\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Michał Waszyński\"}], \"note\": \"D2S0 gives birth date 29 September 1904, so the year is 1904.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Pod banderą miłości\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Michał Waszyński\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Pod banderą miłości\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"29 September 1904\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Michał Waszyński\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Jesse Hibbs\", \"relation\": \"directed by\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"World in My Corner\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"January 11, 1906\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Jesse Hibbs\"}, {\"depends_on\": [\"D2\", \"D4\"], \"id\": \"D5\", \"object\": \"Jesse Hibbs\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Michał Waszyński\"}], \"note\": \"Waszyński (1904) was born before Hibbs (1906), so Pod banderą miłości's director is older. Peer claim R1 confirmed by D2S0.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born earlier, Pod Banderą Miłości or World In My Corner?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Pod banderą miłości\"}, {\"source_id\": \"D1S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S1\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S2\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S3\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S4\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S5\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S6\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S7\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S8\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S9\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S10\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S11\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S12\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S13\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S14\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S15\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D2S16\", \"title\": \"Michał Waszyński\"}, {\"source_id\": \"D3S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D4S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D5S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D5S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S0\", \"title\": \"Jesse Hibbs\"}, {\"source_id\": \"D6S1\", \"title\": \"Jesse Hibbs\"}, {\"source_id\": \"D7S0\", \"title\": \"Richard Young (cinematographer)\"}, {\"source_id\": \"D8S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D9S0\", \"title\": \"World in My Corner\"}, {\"source_id\": \"D9S1\", \"title\": \"World in My Corner\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

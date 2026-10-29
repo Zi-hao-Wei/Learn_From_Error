@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director who died earlier, Padosi or Four Steps In The Clouds?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "Alessandro Blasetti",
+        "text": "Alessandro Blasetti (3 July 1900 – 1 February 1987) was an Italian film director and screenwriter who influenced Italian neorealism with the film \"Quattro passi fra le nuvole\"."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "Alessandro Blasetti",
+        "text": "Blasetti was one of the leading figures in Italian cinema during the Fascist era."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "Alessandro Blasetti",
+        "text": "He is sometimes known as the \"father of Italian cinema\" because of his role in reviving the struggling industry in the late 1920s."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Padosi",
+      "Four Steps in the Clouds"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Alessandro Blasetti. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1987",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "Alessandro Blasetti"
+      }
+    ],
+    "note": "D1S0 gives Blasetti's death date as 1 February 1987; year extracted only, film comparison not solved.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "8519b6e41523d9e266f6d9884c219fb48777f22cdedbc6df72eb62e50def9893",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5593,
+        "cached_input_tokens": 3843,
+        "output_tokens": 447,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1748,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 447,
+          "output_tokens_details": {
+            "thinking_tokens": 163
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1748,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 447,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1748,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1748
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00061173
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

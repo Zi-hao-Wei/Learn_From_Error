@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Pusher II\", \"Kooky\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Pusher II( also known as Pusher II: With Blood on My Hands) is a 2004 Danish crime film written and directed by Nicolas Winding Refn.\", \"title\": \"Pusher II\"}, {\"source_id\": \"D0S1\", \"text\": \"The film is the second film in the\\\" Pusher\\\" trilogy, portraying the lives of criminals in Copenhagen.\", \"title\": \"Pusher II\"}, {\"source_id\": \"D1S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D3S0\", \"text\": \"Nicolas Winding Refn( born 29 September 1970) is a Danish film director, screenwriter and producer.\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S1\", \"text\": \"He is known for directing the crime dramas\\\" Bleeder\\\"( 1999) and the\\\" Pusher\\\" films( 1996 – 2005), the fictionalised biographical film\\\" Bronson\\\"( 2008), the dramatic adventure film\\\" Valhalla Rising\\\"( 2009), the action drama film\\\" Drive\\\"( 2011), the crime film\\\" Only God Forgives\\\"( 2013), and the psychological horror film\\\" The Neon Demon\\\"( 2016).\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S2\", \"text\": \"In 2008, Refn co- founded the Copenhagen- based production company Space Rocket Nation.\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D4S0\", \"text\": \"Kooky( literally\\\" Kuky returns\\\", a pun on\\\" Lassie se vrací\\\") is a 2010 Czech action comedy film directed by Jan Svěrák.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S1\", \"text\": \"The film combines techniques of puppet animation, stop motion and live action.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S2\", \"text\": \"It tells the story of a six- year- old asthmatic boy whose parents throw him away his favorite toy, an old teddy bear named Kooky.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S3\", \"text\": \"The boy, however, secretly sneaks out of the house at night( without his boots and being dressed only in his pajamas), to retrieve Kooky from the garbage can and bring him back home.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S4\", \"text\": \"Due to that, the boy gets ill.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S5\", \"text\": \"In his feverish dreams, Kooky comes to life in the landfill, escapes into a mysterious forest and begins its journey amongst the rough- and- ready creatures of the forest.\", \"title\": \"Kooky\"}, {\"source_id\": \"D5S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D6S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D7S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1965\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Jan Svěrák\"}], \"note\": \"D2S0 gives Jan Svěrák's birth date as 6 February 1965. Extracted only the birth year; film comparison not attempted.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Pusher II\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Nicolas Winding Refn\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Pusher II\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"29 September 1970\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Nicolas Winding Refn\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Jan Svěrák\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Kooky\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1965\", \"relation\": \"birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Jan Svěrák\"}, {\"depends_on\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Kooky director (Jan Svěrák, born 1965)\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Pusher II director (Nicolas Winding Refn, born 1970)\"}], \"note\": \"Refn (1970, D3S0) is born later than Svěrák (1965, peer R1). R1's source D2S0 is not in my documents.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born later, Pusher Ii or Kooky?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Pusher II\"}, {\"source_id\": \"D0S1\", \"title\": \"Pusher II\"}, {\"source_id\": \"D1S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D2S0\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S1\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S2\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S3\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S4\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D3S0\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S1\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S2\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D4S0\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S1\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S2\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S3\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S4\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S5\", \"title\": \"Kooky\"}, {\"source_id\": \"D5S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D6S0\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D7S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"title\": \"Fred Roy Krug\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Pusher II\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"29 September 1970\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Nicolas Winding Refn\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Nicolas Winding Refn\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Pusher II\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Jan Svěrák\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Kooky\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1965\", \"relation\": \"birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Jan Svěrák\"}, {\"depends_on\": [\"V1\", \"V4\"], \"id\": \"V5\", \"object\": \"Jan Svěrák\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Nicolas Winding Refn\"}], \"note\": \"Refn (29 Sept 1970, D3S0) is born after Svěrák (1965, peer R1). R1's source D2S0 is not in my documents; accepted as premise.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Pusher II\", \"Kooky\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Pusher II( also known as Pusher II: With Blood on My Hands) is a 2004 Danish crime film written and directed by Nicolas Winding Refn.\", \"title\": \"Pusher II\"}, {\"source_id\": \"D0S1\", \"text\": \"The film is the second film in the\\\" Pusher\\\" trilogy, portraying the lives of criminals in Copenhagen.\", \"title\": \"Pusher II\"}, {\"source_id\": \"D1S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D3S0\", \"text\": \"Nicolas Winding Refn( born 29 September 1970) is a Danish film director, screenwriter and producer.\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S1\", \"text\": \"He is known for directing the crime dramas\\\" Bleeder\\\"( 1999) and the\\\" Pusher\\\" films( 1996 – 2005), the fictionalised biographical film\\\" Bronson\\\"( 2008), the dramatic adventure film\\\" Valhalla Rising\\\"( 2009), the action drama film\\\" Drive\\\"( 2011), the crime film\\\" Only God Forgives\\\"( 2013), and the psychological horror film\\\" The Neon Demon\\\"( 2016).\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S2\", \"text\": \"In 2008, Refn co- founded the Copenhagen- based production company Space Rocket Nation.\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D4S0\", \"text\": \"Kooky( literally\\\" Kuky returns\\\", a pun on\\\" Lassie se vrací\\\") is a 2010 Czech action comedy film directed by Jan Svěrák.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S1\", \"text\": \"The film combines techniques of puppet animation, stop motion and live action.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S2\", \"text\": \"It tells the story of a six- year- old asthmatic boy whose parents throw him away his favorite toy, an old teddy bear named Kooky.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S3\", \"text\": \"The boy, however, secretly sneaks out of the house at night( without his boots and being dressed only in his pajamas), to retrieve Kooky from the garbage can and bring him back home.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S4\", \"text\": \"Due to that, the boy gets ill.\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S5\", \"text\": \"In his feverish dreams, Kooky comes to life in the landfill, escapes into a mysterious forest and begins its journey amongst the rough- and- ready creatures of the forest.\", \"title\": \"Kooky\"}, {\"source_id\": \"D5S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D6S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D7S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Pusher II\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"Nicolas Winding Refn\", \"relation\": \"directed by\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Pusher II\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"29 September 1970\", \"relation\": \"date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Nicolas Winding Refn\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Jan Svěrák\", \"relation\": \"directed by\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Kooky\"}, {\"depends_on\": [\"R1\"], \"id\": \"U4\", \"object\": \"1965\", \"relation\": \"birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Jan Svěrák\"}, {\"depends_on\": [\"U1\", \"U2\", \"U3\", \"U4\"], \"id\": \"U5\", \"object\": \"Jan Svěrák\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Nicolas Winding Refn\"}], \"note\": \"Refn (born 1970, D3S0) is later than Svěrák (1965, peer R1). R1's source D2S0 is not in my documents; accepted as premise.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born later, Pusher Ii or Kooky?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Pusher II\"}, {\"source_id\": \"D0S1\", \"title\": \"Pusher II\"}, {\"source_id\": \"D1S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D2S0\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S1\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S2\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S3\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D2S4\", \"title\": \"Jan Svěrák\"}, {\"source_id\": \"D3S0\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S1\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D3S2\", \"title\": \"Nicolas Winding Refn\"}, {\"source_id\": \"D4S0\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S1\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S2\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S3\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S4\", \"title\": \"Kooky\"}, {\"source_id\": \"D4S5\", \"title\": \"Kooky\"}, {\"source_id\": \"D5S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D6S0\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D7S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"title\": \"Fred Roy Krug\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

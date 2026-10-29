@@ -1,0 +1,72 @@
+{
+  "key": "da0a666cd8be54aadccc042ab8c28515ba60f21c10a5eafc3c9a5319cbd5e365",
+  "purpose": "optimizer",
+  "result": {
+    "rule_id": "110",
+    "reason": "Untested. Builds on rule 100, which had top accuracy and zero false adoption in feedback. Adds broadcast_corrections so Reasoner receives verified corrections before revising. Expected benefit is unverified; this is a guess from the aggregate feedback."
+  },
+  "usage": {
+    "input_tokens": 8115,
+    "cached_input_tokens": 3523,
+    "output_tokens": 478,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4590,
+      "cache_read_input_tokens": 3523,
+      "output_tokens": 478,
+      "output_tokens_details": {
+        "thinking_tokens": 316
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4590,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 478,
+          "cache_read_input_tokens": 3523,
+          "cache_creation_input_tokens": 4590,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4590
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00119243
+  },
+  "elapsed_seconds": 3.656014919281006,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"rule_id\": {\"type\": \"string\", \"enum\": [\"001\", \"010\", \"011\", \"110\", \"111\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"rule_id\", \"reason\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "0c1e922b-b9e0-40be-a5de-5ff91739d3d1",
+  "model": "claude-haiku-5-5"
+}

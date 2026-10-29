@@ -1,0 +1,116 @@
+{
+  "input": {
+    "question": "Which film has the director who died later, Valentin The Good or A Daughter Of Two Worlds?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "James Young (director)",
+        "text": "James Young (January 1, 1872 – June 9, 1948) was an American film director, actor and screenwriter of the silent era."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "James Young (director)",
+        "text": "Before films Young had a successful career as a stage actor appearing on Broadway and throughout the country, and was the author of a notable 1905 book on theatrical makeup."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "James Young (director)",
+        "text": "His first wife was librettist Rida Johnson Young who often composed with Victor Herbert."
+      },
+      {
+        "source_id": "D1S3",
+        "title": "James Young (director)",
+        "text": "Turning to silent films he directed 93 films between 1912 and 1928."
+      },
+      {
+        "source_id": "D1S4",
+        "title": "James Young (director)",
+        "text": "He also appeared as an actor in 62 films between 1909 and 1917."
+      },
+      {
+        "source_id": "D1S5",
+        "title": "James Young (director)",
+        "text": "He was born in Baltimore, Maryland and died in New York, New York."
+      },
+      {
+        "source_id": "D1S6",
+        "title": "James Young (director)",
+        "text": "His second wife was film actress Clara Kimball Young, 18 years his junior, who kept his surname after they divorced."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Valentin the Good",
+      "A Daughter of Two Worlds"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of James Young (director). Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1948",
+        "relation": "died in year",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "James Young (director)"
+      }
+    ],
+    "note": "D1S0 gives the death date as June 9, 1948. Film comparison not solved, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "bc8f873a2f7230e1dc41b40185a643f7bed2ea33550e02ebaf4fd7e83f104c34",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5834,
+        "cached_input_tokens": 3843,
+        "output_tokens": 455,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1989,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 455,
+          "output_tokens_details": {
+            "thinking_tokens": 179
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1989,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 455,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1989,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1989
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0006639300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

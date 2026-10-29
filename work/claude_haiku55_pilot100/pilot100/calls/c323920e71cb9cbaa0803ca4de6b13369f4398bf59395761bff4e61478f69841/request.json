@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Chi lavora è perduto\", \"Arangetram (film)\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D1S0\", \"text\": \"Arangetram is a 1973 Tamil- language drama film directed by K. Balachander, starring Prameela, Sivakumar, Kamal Haasan, S. V. Subbaiah and M. N. Rajam in prominent roles.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S1\", \"text\": \"The film marked Kamal Haasan's first adult role, while, along with Prameela, Jayachitra, Jayasudha, Sashikumar and Achacho Chitra made their debuts in Tamil cinema.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S2\", \"text\": \"V. Kumar composed the music for the film, which was the last Balachander film he worked on.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S3\", \"text\": \"The film told the story of a young woman who is forced to become a prostitute to support her conservative, but extremely poor Brahmin family.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S4\", \"text\": \"It carried hard hitting messages and very bold scenes and was controversial at the time of its release, but became a commercial hit.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S5\", \"text\": \"The film was featured as part of the Tamil Nadu government's information campaign promoting family planning.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D3S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"text\": \"Chi lavora è perduto( also known as\\\" In capo al mondo\\\") is a 1963 Italian drama film directed by Tinto Brass.\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D4S1\", \"text\": \"In 2008 the film was selected to enter the list of the 100 Italian films to be saved.\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D5S0\", \"text\": \"Kailasam Balachander( 9 July 1930 – 23 December 2014) was an Indian filmmaker and playwright who worked mainly in the Tamil film industry.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S1\", \"text\": \"He was well known for his distinct film- making style, and the Indian film industry knew him as a master of unconventional themes and hard- hitting contemporary subject matter.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S2\", \"text\": \"Balachander's films are well known for their portrayal of women as bold personalities and central characters.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S3\", \"text\": \"Popularly referred to as\\\" Iyakkunar Sigaram\\\"( lit.\\\" the director who scaled the peak\\\"), his films are usually centred on unusual or complicated interpersonal relationships and social themes.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S4\", \"text\": \"He started his film career in 1964 as a screenwriter and graduated to a director with\\\" Neerkumizhi\\\"( 1965).\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S5\", \"text\": \"In a career that spanned 50 years, he had contributed to nearly 100 feature films either as a screenwriter or director, thus becoming one of the most prolific filmmakers in the country.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S6\", \"text\": \"Known among his colleagues as a tough task master, he was credited with having nurtured numerous actors, notably Nagesh, Sujatha, Kamal Haasan, Rajinikanth, Chiranjeevi, Jayaprada, Sridevi, Jayasudha, Saritha, Renuka, Nassar, Prakash Raj, Ramesh Aravind and Vivek.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S7\", \"text\": \"In his film career, Balachander had won nine National Film Awards and 13 Filmfare Awards.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S8\", \"text\": \"He was honored with the Padma Shri( 1987), India's fourth highest civilian award, and the Dadasaheb Phalke Award, India's highest award in cinema.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S9\", \"text\": \"He also made films under his production house, Kavithalaya Productions.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S10\", \"text\": \"Apart from Tamil, he made films in other languages such as Telugu, Kannada and Hindi.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S11\", \"text\": \"Towards the tail end of his career, he directed a few TV serials and made a few film appearances as well.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D6S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D7S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D9S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1928\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Tinto Brass\"}], \"note\": \"Source D2S0 states Tinto Brass was born 26 March 1928. Film comparison not attempted, per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Arangetram (film)\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"9 July 1930\", \"relation\": \"date of birth\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"K. Balachander\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"K. Balachander\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Arangetram (film)\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Tinto Brass\", \"relation\": \"director\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Chi lavora è perduto\"}, {\"depends_on\": [\"R1\"], \"id\": \"D4\", \"object\": \"1928\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Tinto Brass\"}, {\"depends_on\": [\"D1\", \"D2\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"Chi lavora è perduto director\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Arangetram (film) director\"}], \"note\": \"Draft: Balachander b. 1930 vs Brass b. 1928 (peer R1, unverified). Requested D2S0 to verify.\", \"request_source_ids\": [\"D2S0\"], \"retract_ids\": []}], \"question\": \"Which film has the director born later, Chi Lavora È Perduto or Arangetram (Film)?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D1S0\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S1\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S2\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S3\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S4\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S5\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D2S0\", \"title\": \"Tinto Brass\"}, {\"source_id\": \"D2S1\", \"title\": \"Tinto Brass\"}, {\"source_id\": \"D2S2\", \"title\": \"Tinto Brass\"}, {\"source_id\": \"D3S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D4S1\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D5S0\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S1\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S2\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S3\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S4\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S5\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S6\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S7\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S8\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S9\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S10\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S11\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D6S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D7S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D9S0\", \"title\": \"Yolonda Ross\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"9 July 1930\", \"relation\": \"date of birth\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"K. Balachander\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"K. Balachander\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Arangetram (film)\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Tinto Brass\", \"relation\": \"director\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Chi lavora è perduto\"}], \"note\": \"Peer R1 (Brass born 1928) cites D2S0, which I lack. Requesting it before answering; comparison unresolved.\", \"request_source_ids\": [\"D2S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Chi lavora è perduto\", \"Arangetram (film)\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1933\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Tinto Brass\"}, \"verified_source\": {\"source_id\": \"D2S0\", \"text\": \"Giovanni\\\" Tinto\\\" Brass( born 26 March 1933) is an Italian filmmaker.\", \"title\": \"Tinto Brass\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D1S0\", \"text\": \"Arangetram is a 1973 Tamil- language drama film directed by K. Balachander, starring Prameela, Sivakumar, Kamal Haasan, S. V. Subbaiah and M. N. Rajam in prominent roles.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S1\", \"text\": \"The film marked Kamal Haasan's first adult role, while, along with Prameela, Jayachitra, Jayasudha, Sashikumar and Achacho Chitra made their debuts in Tamil cinema.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S2\", \"text\": \"V. Kumar composed the music for the film, which was the last Balachander film he worked on.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S3\", \"text\": \"The film told the story of a young woman who is forced to become a prostitute to support her conservative, but extremely poor Brahmin family.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S4\", \"text\": \"It carried hard hitting messages and very bold scenes and was controversial at the time of its release, but became a commercial hit.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S5\", \"text\": \"The film was featured as part of the Tamil Nadu government's information campaign promoting family planning.\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D3S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"text\": \"Chi lavora è perduto( also known as\\\" In capo al mondo\\\") is a 1963 Italian drama film directed by Tinto Brass.\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D4S1\", \"text\": \"In 2008 the film was selected to enter the list of the 100 Italian films to be saved.\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D5S0\", \"text\": \"Kailasam Balachander( 9 July 1930 – 23 December 2014) was an Indian filmmaker and playwright who worked mainly in the Tamil film industry.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S1\", \"text\": \"He was well known for his distinct film- making style, and the Indian film industry knew him as a master of unconventional themes and hard- hitting contemporary subject matter.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S2\", \"text\": \"Balachander's films are well known for their portrayal of women as bold personalities and central characters.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S3\", \"text\": \"Popularly referred to as\\\" Iyakkunar Sigaram\\\"( lit.\\\" the director who scaled the peak\\\"), his films are usually centred on unusual or complicated interpersonal relationships and social themes.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S4\", \"text\": \"He started his film career in 1964 as a screenwriter and graduated to a director with\\\" Neerkumizhi\\\"( 1965).\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S5\", \"text\": \"In a career that spanned 50 years, he had contributed to nearly 100 feature films either as a screenwriter or director, thus becoming one of the most prolific filmmakers in the country.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S6\", \"text\": \"Known among his colleagues as a tough task master, he was credited with having nurtured numerous actors, notably Nagesh, Sujatha, Kamal Haasan, Rajinikanth, Chiranjeevi, Jayaprada, Sridevi, Jayasudha, Saritha, Renuka, Nassar, Prakash Raj, Ramesh Aravind and Vivek.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S7\", \"text\": \"In his film career, Balachander had won nine National Film Awards and 13 Filmfare Awards.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S8\", \"text\": \"He was honored with the Padma Shri( 1987), India's fourth highest civilian award, and the Dadasaheb Phalke Award, India's highest award in cinema.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S9\", \"text\": \"He also made films under his production house, Kavithalaya Productions.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S10\", \"text\": \"Apart from Tamil, he made films in other languages such as Telugu, Kannada and Hindi.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S11\", \"text\": \"Towards the tail end of his career, he directed a few TV serials and made a few film appearances as well.\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D6S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D7S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D9S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D2S0\", \"text\": \"Giovanni\\\" Tinto\\\" Brass( born 26 March 1933) is an Italian filmmaker.\", \"title\": \"Tinto Brass\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Chi lavora è perduto\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\", \"U6\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"26 March 1933\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Tinto Brass\"}, {\"depends_on\": [\"U1\"], \"id\": \"U2\", \"object\": \"1933\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Tinto Brass\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"9 July 1930\", \"relation\": \"date of birth\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"K. Balachander\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"Tinto Brass\", \"relation\": \"director\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Chi lavora è perduto\"}, {\"depends_on\": [], \"id\": \"U5\", \"object\": \"K. Balachander\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Arangetram (film)\"}, {\"depends_on\": [\"U2\", \"U3\", \"U4\", \"U5\"], \"id\": \"U6\", \"object\": \"Arangetram (film) director\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Chi lavora è perduto director\"}], \"note\": \"Newly delivered D2S0 gives Brass born 1933, correcting peer's 1928. Brass (1933) is later than Balachander (1930).\", \"request_source_ids\": [], \"retract_ids\": [\"D4\", \"D5\"]}], \"question\": \"Which film has the director born later, Chi Lavora È Perduto or Arangetram (Film)?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D1S0\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S1\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S2\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S3\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S4\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D1S5\", \"title\": \"Arangetram (film)\"}, {\"source_id\": \"D2S0\", \"title\": \"Tinto Brass\"}, {\"source_id\": \"D2S1\", \"title\": \"Tinto Brass\"}, {\"source_id\": \"D2S2\", \"title\": \"Tinto Brass\"}, {\"source_id\": \"D3S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D4S1\", \"title\": \"Chi lavora è perduto\"}, {\"source_id\": \"D5S0\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S1\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S2\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S3\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S4\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S5\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S6\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S7\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S8\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S9\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S10\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D5S11\", \"title\": \"K. Balachander\"}, {\"source_id\": \"D6S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D7S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D8S0\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D9S0\", \"title\": \"Yolonda Ross\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

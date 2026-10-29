@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director who died earlier, It Grows On Trees or Royal Children?",
+    "documents": [
+      {
+        "source_id": "D0S0",
+        "title": "Arthur Lubin",
+        "text": "Arthur Lubin( July 25, 1898 – May 12, 1995) was an American film director and producer who directed several\" Abbott& Costello\" films,\" Phantom of the Opera\"( 1943), the\" Francis the Talking Mule\" series and created the talking- horse TV series\" Mister Ed\"."
+      },
+      {
+        "source_id": "D0S1",
+        "title": "Arthur Lubin",
+        "text": "A prominent director for Universal Pictures in the 1940s and 1950s, he is perhaps best known today as the man who gave Clint Eastwood his first contract in film."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "It Grows on Trees",
+      "Royal Children"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Arthur Lubin. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1995",
+        "relation": "year of death",
+        "source_ids": [
+          "D0S0"
+        ],
+        "status": "asserted",
+        "subject": "Arthur Lubin"
+      }
+    ],
+    "note": "D0S0 gives Arthur Lubin's dates as July 25, 1898 – May 12, 1995, so the death year is 1995.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "57d865dd30ad0c7dac5948d77f178e1ca34de5b7a1eadce3642078c31e4f46c2",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5565,
+        "cached_input_tokens": 3843,
+        "output_tokens": 480,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1720,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 480,
+          "output_tokens_details": {
+            "thinking_tokens": 189
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1720,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 480,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1720,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1720
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0006226300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

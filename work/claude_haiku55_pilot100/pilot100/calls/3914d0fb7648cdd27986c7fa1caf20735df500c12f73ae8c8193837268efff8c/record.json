@@ -1,0 +1,144 @@
+{
+  "key": "3914d0fb7648cdd27986c7fa1caf20735df500c12f73ae8c8193837268efff8c",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "FV1",
+        "subject": "Leonid Gaidai",
+        "relation": "died on",
+        "object": "19 November 1993",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "FV2",
+        "subject": "A Groom from the Other World",
+        "relation": "directed by",
+        "object": "Leonid Gaidai",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "FV3",
+        "subject": "Aniyara",
+        "relation": "directed by",
+        "object": "Bharathan",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "FV4",
+        "subject": "Bharathan",
+        "relation": "died on",
+        "object": "30 July 1998",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "FV5",
+        "subject": "A Groom from the Other World's director (Leonid Gaidai)",
+        "relation": "died before",
+        "object": "Aniyara's director (Bharathan)",
+        "source_ids": [],
+        "depends_on": [
+          "FV1",
+          "FV2",
+          "FV3",
+          "FV4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "A Groom from the Other World",
+    "answer_claim_ids": [
+      "FV1",
+      "FV2",
+      "FV3",
+      "FV4",
+      "FV5"
+    ],
+    "retract_ids": [
+      "V4",
+      "V5"
+    ],
+    "note": "Revised: D5S0 gives Bharathan's death as 30 July 1998, superseding peer R1 (1991). Gaidai died 1993, so his film's director died first.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 14130,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1317,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10285,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1317,
+      "output_tokens_details": {
+        "thinking_tokens": 675
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10285,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1317,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 10285,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10285
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0027541300000000005
+  },
+  "elapsed_seconds": 5.810395002365112,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "4615849e-ea78-43a5-844d-e860cfcc09e5",
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Told in the Hills\", \"Love, Live and Laugh\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"text\": \"Told in the Hills is a 1919 American silent western film produced by Famous Players-Lasky and distributed by Paramount Artcraft.\", \"title\": \"Told in the Hills\"}, {\"source_id\": \"D1S1\", \"text\": \"George Melford directed the film and Robert Warwick stars.\", \"title\": \"Told in the Hills\"}, {\"source_id\": \"D1S2\", \"text\": \"The film survives at the Russian Film archive, Gosfilmofond.\", \"title\": \"Told in the Hills\"}, {\"source_id\": \"D2S0\", \"text\": \"Love& Live may refer to:\", \"title\": \"Love & Live\"}, {\"source_id\": \"D3S0\", \"text\": \"Thulasi is a 1987 Tamil romantic drama film directed by Ameerjan.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D3S1\", \"text\": \"The film features Murali and Seetha in lead roles.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D3S2\", \"text\": \"The film, produced by P. S. V. Hariharan, had musical score by Sampath Selvam and was released on 27 November 1987.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D3S3\", \"text\": \"The music director died before the release of the film.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S0\", \"text\": \"Le masque de la Méduse is a 2009 fantasy horror film directed by Jean Rollin.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D4S1\", \"text\": \"The film is a modern-day telling of the Greek mythological tale of the Gorgon and was inspired by the 1964 classic Hammer Horror film of the same name and the 1981 cult classic\\\" Clash of the Titans\\\".\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D4S2\", \"text\": \"It was Rollin's final film, as the director died in 2010.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S0\", \"text\": \"William K. Howard (June 16, 1899 – February 21, 1954) was an American film director, writer, and producer.\", \"title\": \"William K. Howard\"}, {\"source_id\": \"D5S1\", \"text\": \"Considered one of Hollywood's leading directors, he directed over 50 films from 1921 to 1946, including \\\"The Thundering Herd\\\" (1925), \\\"The Power and the Glory\\\" (1933), \\\"Fire Over England\\\" (1937), and \\\"Johnny Come Lately\\\" (1943).\", \"title\": \"William K. Howard\"}, {\"source_id\": \"D6S0\", \"text\": \"Robotech: Love Live Alive is a direct- to- video animated film produced by Harmony Gold USA released on July 23, 2013.\", \"title\": \"Robotech: Love Live Alive\"}, {\"source_id\": \"D6S1\", \"text\": \"It is based on the 1985 Japanese OVA music video\\\" Genesis Climber MOSPEADA: Love Live Alive\\\" by Tatsunoko Production.\", \"title\": \"Robotech: Love Live Alive\"}, {\"source_id\": \"D7S0\", \"text\": \"George H. Melford (born George Henry Knauff, February 19, 1877 – April 25, 1961) was an American stage and film actor, director, producer, and screenwriter.\", \"title\": \"George Melford\"}, {\"source_id\": \"D7S1\", \"text\": \"Often taken for granted as a director today, the stalwart Melford's name by the 1920s was, like Cecil B. DeMille's, appearing in big bold letters above the title of his films.\", \"title\": \"George Melford\"}, {\"source_id\": \"D8S0\", \"text\": \"Love Live Long is a 2008 experimental film centred on the Gumball 3000 rally.\", \"title\": \"Love Live Long\"}, {\"source_id\": \"D9S0\", \"text\": \"Love, Live and Laugh is a 1929 American drama film directed by William K. Howard and written by Edwin J. Burke, Dana Burnet, and George Jessel.\", \"title\": \"Love, Live and Laugh\"}, {\"source_id\": \"D9S1\", \"text\": \"It is based on the 1922 play \\\"The Hurdy-Gurdy Man\\\" by Leroy Clemens and John B. Hymer.\", \"title\": \"Love, Live and Laugh\"}, {\"source_id\": \"D9S2\", \"text\": \"The film stars George Jessel, Lila Lee, David Rollins, Henry Kolker, John Loder and John Reinhardt.\", \"title\": \"Love, Live and Laugh\"}, {\"source_id\": \"D9S3\", \"text\": \"The film was released on November 3, 1929, by Fox Film Corporation.\", \"title\": \"Love, Live and Laugh\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1954\", \"relation\": \"year of date of death\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"William K. Howard\"}], \"note\": \"D5S0 gives William K. Howard's death date as February 21, 1954. No film comparison attempted.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Love, Live and Laugh\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"George Melford\", \"relation\": \"director\", \"source_ids\": [\"D1S1\"], \"status\": \"asserted\", \"subject\": \"Told in the Hills\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"April 25, 1961\", \"relation\": \"date of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"George Melford\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"William K. Howard\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Love, Live and Laugh\"}, {\"depends_on\": [\"R1\"], \"id\": \"D4\", \"object\": \"February 21, 1954\", \"relation\": \"date of death\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"William K. Howard\"}, {\"depends_on\": [\"D2\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"Love, Live and Laugh\", \"relation\": \"died earlier than director of Told in the Hills\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"William K. Howard\"}], \"note\": \"Howard (d. 1954) died before Melford (d. 1961); both directors sourced directly.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director died earlier, Told In The Hills or Love, Live And Laugh?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"title\": \"Told in the Hills\"}, {\"source_id\": \"D1S1\", \"title\": \"Told in the Hills\"}, {\"source_id\": \"D1S2\", \"title\": \"Told in the Hills\"}, {\"source_id\": \"D2S0\", \"title\": \"Love & Live\"}, {\"source_id\": \"D3S0\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D3S1\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D3S2\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D3S3\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D4S0\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D4S1\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D4S2\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D5S0\", \"title\": \"William K. Howard\"}, {\"source_id\": \"D5S1\", \"title\": \"William K. Howard\"}, {\"source_id\": \"D6S0\", \"title\": \"Robotech: Love Live Alive\"}, {\"source_id\": \"D6S1\", \"title\": \"Robotech: Love Live Alive\"}, {\"source_id\": \"D7S0\", \"title\": \"George Melford\"}, {\"source_id\": \"D7S1\", \"title\": \"George Melford\"}, {\"source_id\": \"D8S0\", \"title\": \"Love Live Long\"}, {\"source_id\": \"D9S0\", \"title\": \"Love, Live and Laugh\"}, {\"source_id\": \"D9S1\", \"title\": \"Love, Live and Laugh\"}, {\"source_id\": \"D9S2\", \"title\": \"Love, Live and Laugh\"}, {\"source_id\": \"D9S3\", \"title\": \"Love, Live and Laugh\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

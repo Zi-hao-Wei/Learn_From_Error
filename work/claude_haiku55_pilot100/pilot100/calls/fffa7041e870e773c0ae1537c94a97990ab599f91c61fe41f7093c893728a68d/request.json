@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"L'Immortelle\", \"The Fourth Companion\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"L'Immortelle is a 1963 international co-produced drama art film directed by Alain Robbe-Grillet.\", \"title\": \"L'Immortelle\"}, {\"source_id\": \"D0S1\", \"text\": \"It was entered into the 13th Berlin International Film Festival.\", \"title\": \"L'Immortelle\"}, {\"source_id\": \"D0S2\", \"text\": \"The film won the Prix Louis Delluc at the Berlin Festival.\", \"title\": \"L'Immortelle\"}, {\"source_id\": \"D1S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D2S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D3S0\", \"text\": \"The Fourth Companion (\\\"Četvrti suputnik\\\") is a Croatian film directed by Branko Bauer.\", \"title\": \"The Fourth Companion\"}, {\"source_id\": \"D3S1\", \"text\": \"It was released in 1967.\", \"title\": \"The Fourth Companion\"}, {\"source_id\": \"D3S2\", \"text\": \"The film is a continuation in spirit of Bauer's previous film \\\"Face to Face\\\".\", \"title\": \"The Fourth Companion\"}, {\"source_id\": \"D4S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D5S0\", \"text\": \"Branko Bauer (18 February 1921 – 11 April 2002) was a Croatian film director.\", \"title\": \"Branko Bauer\"}, {\"source_id\": \"D5S1\", \"text\": \"He is considered to be the leading figure of classical narrative cinema in Croatian and Yugoslav cinema of the 1950s.\", \"title\": \"Branko Bauer\"}, {\"source_id\": \"D6S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D7S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D9S0\", \"text\": \"Alain Robbe-Grillet (18 August 1922 – 18 February 2008) was a French writer and filmmaker.\", \"title\": \"Alain Robbe-Grillet\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1919\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Alain Robbe-Grillet\"}], \"note\": \"Source D9S0 gives Alain Robbe-Grillet's birth date as 18 August 1919. Film comparison not attempted per task.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born later, L'Immortelle or The Fourth Companion?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"L'Immortelle\"}, {\"source_id\": \"D0S1\", \"title\": \"L'Immortelle\"}, {\"source_id\": \"D0S2\", \"title\": \"L'Immortelle\"}, {\"source_id\": \"D1S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D2S0\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D3S0\", \"title\": \"The Fourth Companion\"}, {\"source_id\": \"D3S1\", \"title\": \"The Fourth Companion\"}, {\"source_id\": \"D3S2\", \"title\": \"The Fourth Companion\"}, {\"source_id\": \"D4S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D5S0\", \"title\": \"Branko Bauer\"}, {\"source_id\": \"D5S1\", \"title\": \"Branko Bauer\"}, {\"source_id\": \"D6S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D7S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D9S0\", \"title\": \"Alain Robbe-Grillet\"}, {\"source_id\": \"D9S1\", \"title\": \"Alain Robbe-Grillet\"}, {\"source_id\": \"D9S2\", \"title\": \"Alain Robbe-Grillet\"}, {\"source_id\": \"D9S3\", \"title\": \"Alain Robbe-Grillet\"}, {\"source_id\": \"D9S4\", \"title\": \"Alain Robbe-Grillet\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

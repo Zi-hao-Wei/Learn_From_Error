@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Stolen Identity\", \"Them!\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D1S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"text\": \"Stolen Identity is a 1953 Austrian film directed by Gunther von Fritsch and starring Donald Buka, Joan Camden and Francis Lederer.\", \"title\": \"Stolen Identity\"}, {\"source_id\": \"D2S1\", \"text\": \"The film is the English- language version of the film( 1952), directed by Emil- Edwin Reinert, starring Gustav Fröhlich and Cornell Borchers.\", \"title\": \"Stolen Identity\"}, {\"source_id\": \"D2S2\", \"text\": \"Besides the two leading roles the cast of both films is essentially the same.\", \"title\": \"Stolen Identity\"}, {\"source_id\": \"D4S0\", \"text\": \"Gordon Douglas( December 15, 1907 – September 29, 1993) was an American film director, who directed many different genres of films over the course of a five- decade career in motion pictures.\", \"title\": \"Gordon Douglas (director)\"}, {\"source_id\": \"D4S1\", \"text\": \"He was a native of New York City.\", \"title\": \"Gordon Douglas (director)\"}, {\"source_id\": \"D5S0\", \"text\": \"Them! is a 1954 American black- and- white science fiction monster film from Warner Bros.\", \"title\": \"Them!\"}, {\"source_id\": \"D5S1\", \"text\": \"Pictures, produced by David Weisbart, directed by Gordon Douglas, and starring James Whitmore, Edmund Gwenn, Joan Weldon, and James Arness.\", \"title\": \"Them!\"}, {\"source_id\": \"D5S2\", \"text\": \"The film is based on an original story treatment by George Worthing Yates, which was then developed into a screenplay by Ted Sherdeman and Russell Hughes.\", \"title\": \"Them!\"}, {\"source_id\": \"D5S3\", \"text\": \"\\\" Them!\\\" is one of the first of the 1950s\\\" nuclear monster\\\" films, and the first\\\" big bug\\\" feature.\", \"title\": \"Them!\"}, {\"source_id\": \"D5S4\", \"text\": \"A nest of gigantic irradiated ants is discovered in the New Mexico desert; they quickly become a national threat when it is discovered that two young queen ants and their consorts have escaped to establish new nests.\", \"title\": \"Them!\"}, {\"source_id\": \"D5S5\", \"text\": \"The national search that follows finally culminates in a battle with\\\" Them\\\" in the concrete spillways and storm drain system of Los Angeles.\", \"title\": \"Them!\"}, {\"source_id\": \"D6S0\", \"text\": \"Drew Esocoff( born c. 1957) is an American television sports director, who as of 2006 has been the director of NBC Sunday Night Football.\", \"title\": \"Drew Esocoff\"}, {\"source_id\": \"D7S0\", \"text\": \"Brian Patrick Kennedy( born 5 November 1961) is an Irish- born art museum director who has worked in Ireland and Australia, and now lives and works in the United States.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S1\", \"text\": \"He is currently the director of the Peabody Essex Museum.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S2\", \"text\": \"He was the director of the Toledo Museum of Art in Ohio from 2010 to 2019.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S3\", \"text\": \"He was the director of the Hood Museum of Art from 2005 to 2010, and the National Gallery of Australia( Canberra) from 1997- 2004.\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D8S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D9S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D3S0\", \"text\": \"Gunther von Fritsch( 15 July 1906, Pula – 27 August 1988, Pasadena) was an American film director born in the Austro- Hungarian Empire.\", \"title\": \"Gunther von Fritsch\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1995\", \"relation\": \"year of date of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Gunther von Fritsch\"}], \"note\": \"Source D3S0 gives death date 27 August 1995 in Pasadena. Film comparison not solved, per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Them!\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"1988\", \"relation\": \"year of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Gunther von Fritsch\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Gunther von Fritsch\", \"relation\": \"directed by\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Stolen Identity\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"29 September 1993\", \"relation\": \"date of death\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"Gordon Douglas (director)\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"Gordon Douglas\", \"relation\": \"directed by\", \"source_ids\": [\"D5S1\"], \"status\": \"asserted\", \"subject\": \"Them!\"}, {\"depends_on\": [\"D1\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"Them!\", \"relation\": \"director died later than director of Stolen Identity\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Them!\"}], \"note\": \"Peer R1 gave 1995; source D3S0 says 1988. Douglas died 1993, later than von Fritsch.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who died later, Stolen Identity or Them!?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D1S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"title\": \"Stolen Identity\"}, {\"source_id\": \"D2S1\", \"title\": \"Stolen Identity\"}, {\"source_id\": \"D2S2\", \"title\": \"Stolen Identity\"}, {\"source_id\": \"D3S0\", \"title\": \"Gunther von Fritsch\"}, {\"source_id\": \"D4S0\", \"title\": \"Gordon Douglas (director)\"}, {\"source_id\": \"D4S1\", \"title\": \"Gordon Douglas (director)\"}, {\"source_id\": \"D5S0\", \"title\": \"Them!\"}, {\"source_id\": \"D5S1\", \"title\": \"Them!\"}, {\"source_id\": \"D5S2\", \"title\": \"Them!\"}, {\"source_id\": \"D5S3\", \"title\": \"Them!\"}, {\"source_id\": \"D5S4\", \"title\": \"Them!\"}, {\"source_id\": \"D5S5\", \"title\": \"Them!\"}, {\"source_id\": \"D6S0\", \"title\": \"Drew Esocoff\"}, {\"source_id\": \"D7S0\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S1\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S2\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D7S3\", \"title\": \"Brian Kennedy (gallery director)\"}, {\"source_id\": \"D8S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D9S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D9S3\", \"title\": \"Abhishek Saxena\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

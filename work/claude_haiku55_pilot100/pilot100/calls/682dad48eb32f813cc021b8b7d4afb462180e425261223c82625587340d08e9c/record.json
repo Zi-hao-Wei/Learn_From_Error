@@ -1,0 +1,117 @@
+{
+  "key": "682dad48eb32f813cc021b8b7d4afb462180e425261223c82625587340d08e9c",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Thomas Carr",
+        "relation": "date of death",
+        "object": "April 23, 1997",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Thomas Carr",
+        "relation": "died earlier than",
+        "object": "Joe D'Amato",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "V2"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "Thomas Carr date of death 2001 claim (R1)",
+        "relation": "is consistent with",
+        "object": "D5S0",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [
+          "F1"
+        ],
+        "status": "disputed"
+      }
+    ],
+    "answer": "Emanuelle and the Last Cannibals",
+    "answer_claim_ids": [
+      "F2",
+      "V1",
+      "V2"
+    ],
+    "retract_ids": [],
+    "note": "Supplied D5S0 gives Carr's death as 1997, contradicting peer R1's 2001. D'Amato died 1999, so he died later.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 15014,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1219,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11169,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1219,
+      "output_tokens_details": {
+        "thinking_tokens": 746
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11169,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1219,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 11169,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11169
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0028819300000000004
+  },
+  "elapsed_seconds": 6.715674877166748,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "673cd601-d5a5-4f47-8bf8-b8c15dd10e75",
+  "model": "claude-haiku-5-5"
+}

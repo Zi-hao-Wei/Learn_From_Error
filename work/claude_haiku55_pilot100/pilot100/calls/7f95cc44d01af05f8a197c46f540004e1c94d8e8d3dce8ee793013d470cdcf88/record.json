@@ -1,0 +1,144 @@
+{
+  "key": "7f95cc44d01af05f8a197c46f540004e1c94d8e8d3dce8ee793013d470cdcf88",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "DC1",
+        "subject": "To Mary – with Love",
+        "relation": "director",
+        "object": "John Cromwell",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC2",
+        "subject": "John Cromwell (director)",
+        "relation": "year of death",
+        "object": "1979",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC3",
+        "subject": "Five Little Peppers and How They Grew",
+        "relation": "director",
+        "object": "Charles Barton",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC4",
+        "subject": "Charles Barton (director)",
+        "relation": "year of death",
+        "object": "1981",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC5",
+        "subject": "John Cromwell (director) death",
+        "relation": "occurred before",
+        "object": "Charles Barton (director) death",
+        "source_ids": [
+          "D7S0",
+          "D1S0"
+        ],
+        "depends_on": [
+          "DC2",
+          "DC4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "To Mary – with Love",
+    "answer_claim_ids": [
+      "DC1",
+      "DC2",
+      "DC3",
+      "DC4",
+      "DC5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Reader's 1977 death year for Barton conflicts with D1S0, which says December 5, 1981. Cromwell died 1979.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 8405,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1123,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4560,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1123,
+      "output_tokens_details": {
+        "thinking_tokens": 510
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4560,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1123,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 4560,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4560
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00151213
+  },
+  "elapsed_seconds": 5.326035022735596,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "01f3d79a-76c1-4f1b-a9ba-4f847b72f032",
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,17 @@
+{
+  "recorded_unix_time": 1793247360.7584472,
+  "handling": "Inherited operational rule: preserve invalid Reader extraction without answer-based retry or replacement. Count as end-to-end failure for every rule and condition; exclude from conditional propagation metrics. This handling was introduced after the first development Reader failure in the original pilot and is part of this runner version.",
+  "carried_over_from_haiku_pilot24": {
+    "model_backend": "claude-haiku-5-5 (effort low) via Claude Code CLI print mode, tools disabled, no session persistence, Claude Pro subscription; ANTHROPIC_API_KEY removed from the environment.",
+    "injection_note_scrub": "In inject and inject_correct, the true year inside the forwarded Reader note is replaced by the false year.",
+    "quote_only_answer_is_empty": "An answer made only of quote characters counts as empty in the Reader validity check and the abstention metric.",
+    "frozen_before_outcomes": "Both carried-over changes, the 3-proposal budget and the intermediate-adoption tie-break were written into frozen_protocol.json before any pilot100 model call."
+  },
+  "usage_limit_interruption": {
+    "recorded_unix_time": 1793285909.2523088,
+    "what": "The Claude Pro 5-hour limit was reached mid-run. 41 calls returned HTTP 429 ('You've hit your 5-hour limit') with zero tokens; they left no record.json and were re-issued unchanged after the limit reset by rerunning the same command. No answer-based retry; finished calls were reused from cache."
+  },
+  "optimizer_objective_text_note": {
+    "what": "The shared optimizer system prompt states the new tie-break ('prefer lower adoption of injected false facts by agents before the final answer'). This tells the score-only optimizer that injected false facts exist, which it did not know in pilot24. Its first proposal (100) cites that phrase. This weakens the score-only vs trace-guided contrast and should be removed from the optimizer prompt (keeping it only in validation selection) in any further run."
+  }
+}

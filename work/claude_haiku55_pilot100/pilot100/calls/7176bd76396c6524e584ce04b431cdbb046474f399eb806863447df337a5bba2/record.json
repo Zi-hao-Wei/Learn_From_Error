@@ -1,0 +1,72 @@
+{
+  "key": "7176bd76396c6524e584ce04b431cdbb046474f399eb806863447df337a5bba2",
+  "purpose": "optimizer",
+  "result": {
+    "rule_id": "100",
+    "reason": "Only 000 has been tested, and its inject condition (26/34) is the weakest. Rule 100 is untested and targets false-fact reuse by requiring cited sources to be checked before downstream use. Its effect on accuracy and retrievals is unevaluated."
+  },
+  "usage": {
+    "input_tokens": 5672,
+    "cached_input_tokens": 3529,
+    "output_tokens": 426,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 2141,
+      "cache_read_input_tokens": 3529,
+      "output_tokens": 426,
+      "output_tokens_details": {
+        "thinking_tokens": 265
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 2141,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 426,
+          "cache_read_input_tokens": 3529,
+          "cache_creation_input_tokens": 2141,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 2141
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0006766900000000001
+  },
+  "elapsed_seconds": 3.0816638469696045,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"rule_id\": {\"type\": \"string\", \"enum\": [\"001\", \"010\", \"011\", \"100\", \"101\", \"110\", \"111\"]}, \"reason\": {\"type\": \"string\"}}, \"required\": [\"rule_id\", \"reason\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "e1635341-38dd-4c9a-9536-8096e5ff8f9b",
+  "model": "claude-haiku-5-5"
+}

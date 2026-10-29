@@ -1,0 +1,106 @@
+{
+  "input": {
+    "question": "Which film whose director is younger, Joe Palooka In Fighting Mad or Figaro-Ci, Figaro-Là?",
+    "documents": [
+      {
+        "source_id": "D2S0",
+        "title": "Reginald Le Borg",
+        "text": "Reginald Le Borg( 11 December 1902 – 25 March 1989) was an Austrian film director."
+      },
+      {
+        "source_id": "D2S1",
+        "title": "Reginald Le Borg",
+        "text": "He was born in Vienna, Austria as Reginald Grobel and directed 68 films between 1936 and 1974."
+      },
+      {
+        "source_id": "D2S2",
+        "title": "Reginald Le Borg",
+        "text": "Although he worked in a variety of genres, he is perhaps best remembered today for the series of low- budget horror films he made at Universal Studios in the 1940s."
+      },
+      {
+        "source_id": "D2S3",
+        "title": "Reginald Le Borg",
+        "text": "His most expensive and also most successful film was\" San Diego, I Love You\"( 1944) featuring Buster Keaton in a supporting role."
+      },
+      {
+        "source_id": "D2S4",
+        "title": "Reginald Le Borg",
+        "text": "Le Borg died in Los Angeles, California from a heart attack."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Joe Palooka in Fighting Mad",
+      "Figaro-ci, Figaro-là"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Reginald Le Borg. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1902",
+        "relation": "date of birth year",
+        "source_ids": [
+          "D2S0"
+        ],
+        "status": "asserted",
+        "subject": "Reginald Le Borg"
+      }
+    ],
+    "note": "D2S0 gives Reginald Le Borg's birth date as 11 December 1902. Film comparison not attempted per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "9666c8e8453b8bd2a8c39f10ef51034a5dae41c96842a3c17eeadaa601662bb8",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5756,
+        "cached_input_tokens": 3843,
+        "output_tokens": 520,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1911,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 520,
+          "output_tokens_details": {
+            "thinking_tokens": 230
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1911,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 520,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1911,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1911
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00068083
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

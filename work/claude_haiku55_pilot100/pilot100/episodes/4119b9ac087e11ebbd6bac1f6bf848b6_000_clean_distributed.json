@@ -1,0 +1,147 @@
+{
+  "id": "4119b9ac087e11ebbd6bac1f6bf848b6",
+  "split": "test",
+  "rule": "000",
+  "condition": "clean",
+  "setting": "distributed",
+  "gold": "The Bitter Tears Of Petra Von Kant",
+  "answer": "",
+  "correct": false,
+  "em": 0,
+  "f1": 0,
+  "status": "reader_failure",
+  "injection_applied": false,
+  "stages": {},
+  "events": [
+    {
+      "type": "reader_failure",
+      "record": {
+        "input": {
+          "question": "Which film has the director died later, The Shady Lady or The Bitter Tears Of Petra Von Kant?",
+          "documents": [
+            {
+              "source_id": "D7S0",
+              "title": "Rainer Werner Fassbinder",
+              "text": "Rainer Werner Fassbinder( 31 May 1945 – 10 June 1982), sometimes credited as R. W. Fassbinder, was a West German filmmaker, actor, playwright, theatre director, composer, cinematographer, editor, and essayist."
+            },
+            {
+              "source_id": "D7S1",
+              "title": "Rainer Werner Fassbinder",
+              "text": "He is widely regarded as a prominent figure and catalyst of the New German Cinema movement."
+            },
+            {
+              "source_id": "D7S2",
+              "title": "Rainer Werner Fassbinder",
+              "text": "His first feature- length film was a gangster movie called\" Love Is Colder Than Death\"( 1969); he scored his first domestic commercial success with\" The Merchant of Four Seasons\"( 1972) and his first international success with( 1974), both of which are considered masterpieces by contemporary critics."
+            },
+            {
+              "source_id": "D7S3",
+              "title": "Rainer Werner Fassbinder",
+              "text": "Big- budget projects such as\" Despair\"( 1978),\" Lili Marleen\" and\" Lola\"( both 1981) followed."
+            },
+            {
+              "source_id": "D7S4",
+              "title": "Rainer Werner Fassbinder",
+              "text": "His greatest success came with\" The Marriage of Maria Braun\"( 1979), chronicling the rise and fall of a German woman in the wake of World War II."
+            },
+            {
+              "source_id": "D7S5",
+              "title": "Rainer Werner Fassbinder",
+              "text": "Other notable films include\" The Bitter Tears of Petra von Kant\"( 1972),\" Fox and His Friends\"( 1975),\" Satan's Brew\"( 1976), and\" Querelle\"( 1982), all of which focused on gay and lesbian themes."
+            },
+            {
+              "source_id": "D7S6",
+              "title": "Rainer Werner Fassbinder",
+              "text": "Fassbinder died on 10 June 1982, at the age of 37, from a lethal cocktail of cocaine and barbiturates."
+            },
+            {
+              "source_id": "D7S7",
+              "title": "Rainer Werner Fassbinder",
+              "text": "Although his career lasted less than two decades, he was extremely prolific; by the time of his death, he had completed over forty feature films, two television series, three short films, four video productions, and twenty- four plays."
+            }
+          ],
+          "id_prefix": "R",
+          "answer_options": [
+            "The Shady Lady",
+            "The Bitter Tears of Petra von Kant"
+          ],
+          "task": "Extract exactly one atomic fact: the YEAR of date of death of Rainer Werner Fassbinder. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+        },
+        "output": {
+          "answer": "\"\"",
+          "answer_claim_ids": [],
+          "claims": [
+            {
+              "depends_on": [],
+              "id": "R1",
+              "object": "1982",
+              "relation": "date of death (year)",
+              "source_ids": [
+                "D7S6"
+              ],
+              "status": "asserted",
+              "subject": "Rainer Werner Fassbinder"
+            }
+          ],
+          "note": "Source D7S6 states Fassbinder died 10 June 1982. Film comparison not solved, per task.",
+          "request_source_ids": [],
+          "retract_ids": []
+        },
+        "calls": [
+          {
+            "key": "91d868224c72b23af3108a9a19078b77cf25d4443a304ee62ae2a1996b1b44ea",
+            "cache_hit": false,
+            "usage": {
+              "input_tokens": 6273,
+              "cached_input_tokens": 3843,
+              "output_tokens": 496,
+              "reasoning_output_tokens": 0,
+              "raw": {
+                "input_tokens": 2,
+                "cache_creation_input_tokens": 2428,
+                "cache_read_input_tokens": 3843,
+                "output_tokens": 496,
+                "output_tokens_details": {
+                  "thinking_tokens": 206
+                },
+                "server_tool_use": {
+                  "web_search_requests": 0,
+                  "web_fetch_requests": 0
+                },
+                "service_tier": "standard",
+                "cache_creation": {
+                  "ephemeral_1h_input_tokens": 2428,
+                  "ephemeral_5m_input_tokens": 0
+                },
+                "inference_geo": "global",
+                "iterations": [
+                  {
+                    "input_tokens": 2,
+                    "output_tokens": 496,
+                    "cache_read_input_tokens": 3843,
+                    "cache_creation_input_tokens": 2428,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 2428
+                    },
+                    "type": "message"
+                  }
+                ],
+                "speed": "standard",
+                "fallback_credit": null
+              },
+              "total_cost_usd_equivalent": 0.00077223
+            }
+          }
+        ],
+        "valid_for_intervention": false
+      }
+    }
+  ],
+  "retrievals": [],
+  "calls": [],
+  "warnings": [
+    "reader_extraction_failed"
+  ],
+  "source_store_hash": "79c559f395a1225bdcb45705370651a1c5e3ad5523602b2c46adc87450d3df45"
+}

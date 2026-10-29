@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who died earlier, Five Red Tulips or Laughing At Death?",
+    "documents": [
+      {
+        "source_id": "D5S0",
+        "title": "Jean Stelli",
+        "text": "Jean Stelli (6 December 1894 in Lille – 2 February 1975 in Grasse) was a French screenwriter and film director."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Five Red Tulips",
+      "Laughing at Death"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Jean Stelli. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1975",
+        "relation": "date of death (year)",
+        "source_ids": [
+          "D5S0"
+        ],
+        "status": "asserted",
+        "subject": "Jean Stelli"
+      }
+    ],
+    "note": "Source D5S0 gives Jean Stelli's death as 2 February 1975 in Grasse.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "97e063fc0c143ab4fda82ba083c6d3eec830d3363c1866b02e7fc628216361ad",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5391,
+        "cached_input_tokens": 3843,
+        "output_tokens": 281,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1546,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 281,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1546,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 281,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1546,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1546
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00048833
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director who is older than the other, Story From Croatia or The Firm Man? ",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "John Duigan",
+        "text": "John Duigan( born 19 June 1949) is an Australian film director."
+      },
+      {
+        "source_id": "D4S1",
+        "title": "John Duigan",
+        "text": "He is mostly known for his two autobiographical films\" The Year My Voice Broke\" and\" Flirting\", and the 1994 film\" Sirens\", which starred Hugh Grant."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Story from Croatia",
+      "The Firm Man"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of John Duigan. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1949",
+        "relation": "date of birth year",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "John Duigan"
+      }
+    ],
+    "note": "Source D4S0 gives John Duigan's birth date as 19 June 1949; year extracted only.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "e67dbb80ff6c7bad3d0ad72ab9c7a1a0e3d3af3bab931375cf6a4b04823e2e77",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5479,
+        "cached_input_tokens": 3843,
+        "output_tokens": 278,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1634,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 278,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1634,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 278,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1634,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1634
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00050443
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

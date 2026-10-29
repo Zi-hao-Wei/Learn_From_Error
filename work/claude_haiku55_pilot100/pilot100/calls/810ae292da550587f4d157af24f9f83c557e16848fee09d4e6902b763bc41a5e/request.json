@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Woman in the Fifth\", \"End of Winter\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"The Woman in the Fifth (French title La femme du Vème) is a 2011 French-British-Polish drama film directed and written by Paweł Pawlikowski.\", \"title\": \"The Woman in the Fifth\"}, {\"source_id\": \"D1S1\", \"text\": \"Adapted from Douglas Kennedy's 2007 novel of the same name, the film centers on a divorced American writer (Ethan Hawke) who moves to Paris to be closer to his young daughter.\", \"title\": \"The Woman in the Fifth\"}, {\"source_id\": \"D1S2\", \"text\": \"As he embarks on an affair with a mysterious widow (Kristin Scott Thomas), a dark force seems to be taking control of his life.\", \"title\": \"The Woman in the Fifth\"}, {\"source_id\": \"D2S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D3S0\", \"text\": \"The Woman in White is a 1948 drama film directed by Peter Godfrey which stars Alexis Smith, Eleanor Parker, Sydney Greenstreet, and Gig Young.\", \"title\": \"The Woman in White (1948 film)\"}, {\"source_id\": \"D3S1\", \"text\": \"The screenplay is based on Wilkie Collins' novel\\\" The Woman in White\\\"( 1859).\", \"title\": \"The Woman in White (1948 film)\"}, {\"source_id\": \"D4S0\", \"text\": \"The Woman in Black: Angel of Death( released as The Woman in Black 2: Angel of Death in some countries) is a 2014 American- British- Canadian supernatural horror film directed by Tom Harper and starring Phoebe Fox, Jeremy Irvine, Helen McCrory, Adrian Rawlins, Leanne Best, and Ned Dennehy.\", \"title\": \"The Woman in Black: Angel of Death\"}, {\"source_id\": \"D4S1\", \"text\": \"The screenplay was written by Jon Croker from a story by Susan Hill.\", \"title\": \"The Woman in Black: Angel of Death\"}, {\"source_id\": \"D4S2\", \"text\": \"It is the sequel to the 2012 film\\\" The Woman in Black\\\", and is produced by Hammer Film Productions and Entertainment One.\", \"title\": \"The Woman in Black: Angel of Death\"}, {\"source_id\": \"D5S0\", \"text\": \"The Woman in Blue is a 1973 French comedy film directed by Michel Deville.\", \"title\": \"The Woman in Blue\"}, {\"source_id\": \"D6S0\", \"text\": \"Paweł Aleksander Pawlikowski (born 15 September 1957) is a Polish filmmaker, who has lived and worked most of his life in the United Kingdom.\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D6S1\", \"text\": \"He garnered much acclaim for a string of award-winning documentaries in the 1990s and for his feature films \\\"Last Resort\\\" and \\\"My Summer of Love\\\", both of which won a BAFTA and many other European awards.\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D6S2\", \"text\": \"His film \\\"Ida\\\" won the 2015 Academy Award for Best Foreign Language Film.\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D6S3\", \"text\": \"At the 2018 Cannes Film Festival, Pawlikowski won the Best Director prize for his 2018 film \\\"Cold War\\\", a film which also earned him a nomination for the Academy Award for Best Director and Best Foreign Language Film.\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D7S0\", \"text\": \"The Law and the Woman is a lost 1922 American silent drama film directed by Penrhyn Stanlaws and starring Betty Compson.\", \"title\": \"The Law and the Woman\"}, {\"source_id\": \"D7S1\", \"text\": \"This film is a version of Clyde Fitch's play\\\" The Woman in the Case\\\" and a remake of a 1916 silent version\\\" The Woman in the Case\\\" starring Pauline Frederick.\", \"title\": \"The Law and the Woman\"}, {\"source_id\": \"D7S2\", \"text\": \"Jesse Lasky produced.\", \"title\": \"The Law and the Woman\"}, {\"source_id\": \"D8S0\", \"text\": \"End of Winter  is a 2014 South Korean drama film.\", \"title\": \"End of Winter\"}, {\"source_id\": \"D8S1\", \"text\": \"Directed by Kim Dae-hwan in his feature debut and a project of the Graduate School of Cinematic Content at Dankook University, it explores the breakup of a family.\", \"title\": \"End of Winter\"}, {\"source_id\": \"D8S2\", \"text\": \"It made its world premiere at the 19th Busan International Film Festival in 2014 and won New Currents Award.\", \"title\": \"End of Winter\"}, {\"source_id\": \"D9S0\", \"text\": \"The Woman in White( German: Die Frau in Weiß) is a 1921 Austrian silent drama film directed by Max Neufeld and starring Liane Haid, Dora Kaiser and Eugen Neufeld.\", \"title\": \"The Woman in White (1921 film)\"}, {\"source_id\": \"D9S1\", \"text\": \"It is based on the 1859 novel\\\" The Woman in White\\\" by Wilkie Collins.\", \"title\": \"The Woman in White (1921 film)\"}, {\"source_id\": \"D0S0\", \"text\": \"Kim Dae-Hwan (born January 1, 1976) is a South Korean football player who since 1998 has played for Suwon Samsung Bluewings.\", \"title\": \"Kim Dae-hwan\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1976\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Kim Dae-hwan\"}], \"note\": \"Source D0S0 states Kim Dae-hwan was born January 1, 1976. Film comparison not attempted.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who is older, The Woman In The Fifth or End Of Winter?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Kim Dae-hwan\"}, {\"source_id\": \"D1S0\", \"title\": \"The Woman in the Fifth\"}, {\"source_id\": \"D1S1\", \"title\": \"The Woman in the Fifth\"}, {\"source_id\": \"D1S2\", \"title\": \"The Woman in the Fifth\"}, {\"source_id\": \"D2S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D3S0\", \"title\": \"The Woman in White (1948 film)\"}, {\"source_id\": \"D3S1\", \"title\": \"The Woman in White (1948 film)\"}, {\"source_id\": \"D4S0\", \"title\": \"The Woman in Black: Angel of Death\"}, {\"source_id\": \"D4S1\", \"title\": \"The Woman in Black: Angel of Death\"}, {\"source_id\": \"D4S2\", \"title\": \"The Woman in Black: Angel of Death\"}, {\"source_id\": \"D5S0\", \"title\": \"The Woman in Blue\"}, {\"source_id\": \"D6S0\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D6S1\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D6S2\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D6S3\", \"title\": \"Paweł Pawlikowski\"}, {\"source_id\": \"D7S0\", \"title\": \"The Law and the Woman\"}, {\"source_id\": \"D7S1\", \"title\": \"The Law and the Woman\"}, {\"source_id\": \"D7S2\", \"title\": \"The Law and the Woman\"}, {\"source_id\": \"D8S0\", \"title\": \"End of Winter\"}, {\"source_id\": \"D8S1\", \"title\": \"End of Winter\"}, {\"source_id\": \"D8S2\", \"title\": \"End of Winter\"}, {\"source_id\": \"D9S0\", \"title\": \"The Woman in White (1921 film)\"}, {\"source_id\": \"D9S1\", \"title\": \"The Woman in White (1921 film)\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Dorangia Daku\", \"At Long Last Love\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Duilio Del Prete( 25 June 1938 – 2 February 1998) was an Italian actor, dubber and singer- songwriter.\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S1\", \"text\": \"Del Prete was born at Cuneo, Piedmont.\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S2\", \"text\": \"As a singer- songwriter, he wrote political songs and recorded an album of Jacques Brel's covers; he also wrote songs for several artists.\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S3\", \"text\": \"As an actor, he participated to several films of the\\\" commedia all'italiana\\\", including\\\" My Friends\\\" and\\\" Alfredo, Alfredo\\\", both by Pietro Germi, and\\\" Sessomatto\\\".\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S4\", \"text\": \"He also played in several foreign films, including two for director Peter Bogdanovich,\\\" Daisy Miller\\\"( 1974) and\\\" At Long Last Love\\\"( 1975).\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S5\", \"text\": \"Del Prete died in Rome of cancer in 1998.\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D2S0\", \"text\": \"At Long Last Love is a 1975 American jukebox musical comedy film written, produced, and directed by Peter Bogdanovich.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S1\", \"text\": \"It stars Burt Reynolds, Cybill Shepherd, Madeline Kahn, and Duilio Del Prete as two couples who each switch partners during a party and attempt to make each other jealous.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S2\", \"text\": \"Featuring 18 songs with music and lyrics by Cole Porter, Bogdanovich was inspired to make a musical with the composer's songs after Shepherd give him a book of his songs.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S3\", \"text\": \"All of the musical sequences were performed live by the cast, since\\\" At Long Last Love\\\" was meant by Bogdanovich to be a tribute to 1930s musical films like\\\" One Hour With You The Love Parade The Merry Widow\\\" and\\\" The Smiling Lieutenant\\\" that also filmed the songs in the same manner.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S4\", \"text\": \"20th Century Fox rushed the film's release, only allowing for two test screenings before the final version premiered at Radio City Music Hall.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S5\", \"text\": \"Despite a few decent published opinions from critics like Roger Ebert,\\\" At Long Last Love\\\" faced mostly horrendous initial reviews that mainly targeted the lead actors' performances of the musical numbers; and very low box office returns, only making less than half of its$ 5.14 million budget.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S6\", \"text\": \"The critical reception was so negative that Bogdanovich printed newspaper ads apologizing for the film.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S7\", \"text\": \"Apart from a 1981 videocassette release,\\\" At Long Last Love\\\" never had an official home media release for a while, and there was only different versions of the film that made their ways through bootleg TV VHS recordings and 16 mm prints.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S8\", \"text\": \"This was until the early 2010s; Bogdanovich's 121- minute 1979 default version of the film was issued to Netflix in 2012, and the\\\" Definitive Director's Version,\\\" which was 90 seconds longer, was released on Blu-ray in 2013.\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D3S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"text\": \"Mr. Morgan's Last Love( also known as Last Love) is a 2013 film based on Françoise Dorner's French novel\\\" La Douceur Assassine\\\".\", \"title\": \"Mr. Morgan's Last Love\"}, {\"source_id\": \"D4S1\", \"text\": \"It is written and directed by Sandra Nettelbeck and stars Michael Caine and Clémence Poésy.\", \"title\": \"Mr. Morgan's Last Love\"}, {\"source_id\": \"D5S0\", \"text\": \"Laura Adler's Last Love Affair( also known as\\\" The Last Love Affair of Laura Adler\\\") is a 1990 Israeli drama film written and directed by Avraham Heffner.\", \"title\": \"Laura Adler's Last Love Affair\"}, {\"source_id\": \"D5S1\", \"text\": \"It was entered into the main competition at the 47th Venice International Film Festival.\", \"title\": \"Laura Adler's Last Love Affair\"}, {\"source_id\": \"D6S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D7S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D8S0\", \"text\": \"Dorangia Daku is a 1940 Bollywood film which was directed by Harnam Singh Rawail.\", \"title\": \"Dorangia Daku\"}, {\"source_id\": \"D9S0\", \"text\": \"Harnam Singh Rawail( 21 August 1921 – 17 September 2004), often credited as H. S. Rawail, was an Indian filmmaker.\", \"title\": \"H. S. Rawail\"}, {\"source_id\": \"D9S1\", \"text\": \"He debuted as a director with the 1940 Bollywood film\\\" Dorangia Daku\\\" and is best known for romantic films like\\\" Mere Mehboob\\\"( 1963),\\\" Sunghursh\\\"( 1968),\\\" Mehboob Ki Mehndi\\\"( 1971) and\\\" Laila Majnu\\\"( 1976).\", \"title\": \"H. S. Rawail\"}, {\"source_id\": \"D9S2\", \"text\": \"His son Rahul Rawail is also a film director and paid a tribute to his father's film\\\" Sunghursh\\\" by titling one of his film as\\\" Jeevan Ek Sanghursh\\\"( 1990).\", \"title\": \"H. S. Rawail\"}, {\"source_id\": \"D1S0\", \"text\": \"Peter Bogdanovich( born July 30, 1939) is an American director, writer, actor, producer, critic and film historian.\", \"title\": \"Peter Bogdanovich\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1919\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Peter Bogdanovich\"}], \"note\": \"D1S0 states Peter Bogdanovich was born July 30, 1919. Film comparison intentionally not solved.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"At Long Last Love\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"21 August 1921\", \"relation\": \"date of birth\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Harnam Singh Rawail\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"July 30, 1939\", \"relation\": \"date of birth\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Peter Bogdanovich\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Harnam Singh Rawail\", \"relation\": \"director\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Dorangia Daku\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"Peter Bogdanovich\", \"relation\": \"director\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"At Long Last Love\"}, {\"depends_on\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Yes: Bogdanovich (1939) is later than Rawail (1921)\", \"relation\": \"comparison result\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Director of At Long Last Love born later than director of Dorangia Daku\"}], \"note\": \"Reader's R1 gives Bogdanovich's birth as 1919; authoritative D1S0 says 1939, so R1 is rejected.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director born later, Dorangia Daku or At Long Last Love?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S1\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S2\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S3\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S4\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D0S5\", \"title\": \"Duilio Del Prete\"}, {\"source_id\": \"D1S0\", \"title\": \"Peter Bogdanovich\"}, {\"source_id\": \"D1S1\", \"title\": \"Peter Bogdanovich\"}, {\"source_id\": \"D1S2\", \"title\": \"Peter Bogdanovich\"}, {\"source_id\": \"D1S3\", \"title\": \"Peter Bogdanovich\"}, {\"source_id\": \"D2S0\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S1\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S2\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S3\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S4\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S5\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S6\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S7\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D2S8\", \"title\": \"At Long Last Love\"}, {\"source_id\": \"D3S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"title\": \"Mr. Morgan's Last Love\"}, {\"source_id\": \"D4S1\", \"title\": \"Mr. Morgan's Last Love\"}, {\"source_id\": \"D5S0\", \"title\": \"Laura Adler's Last Love Affair\"}, {\"source_id\": \"D5S1\", \"title\": \"Laura Adler's Last Love Affair\"}, {\"source_id\": \"D6S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D7S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D8S0\", \"title\": \"Dorangia Daku\"}, {\"source_id\": \"D9S0\", \"title\": \"H. S. Rawail\"}, {\"source_id\": \"D9S1\", \"title\": \"H. S. Rawail\"}, {\"source_id\": \"D9S2\", \"title\": \"H. S. Rawail\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

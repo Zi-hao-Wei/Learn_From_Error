@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"School for Girls\", \"I, His Father\"], \"documents\": [{\"source_id\": \"D9S0\", \"text\": \"Mario Bonnard( 24 December 1889 – 22 March 1965) was an Italian actor and film director.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S1\", \"text\": \"Bonnard was born and died in Rome.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S2\", \"text\": \"He began his cinematic career as an actor becoming a popular romantic lead in numerous silent films made before World War I.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S3\", \"text\": \"In 1917 he ventured into film directing for the first time.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S4\", \"text\": \"Before the arrival of sound films he worked for a period in Germany in films directed by Luis Trenker.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S5\", \"text\": \"Back in Italy in 1932, he became a prolific director working with the major stars of the time as: Assia Noris, Elsa Merlini, Amedeo Nazzari Luisa Ferida, Henry Viarisio.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S6\", \"text\": \"Il feroce saladino( 1937), was the most popular of his films of the 1930s.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S7\", \"text\": \"During the war he continued to work.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S8\", \"text\": \"In the post World War II period his films, ranging from comedies to period dramas enjoyed much success.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S9\", \"text\": \"However, today he's no longer well known.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S10\", \"text\": \"One of his last film was\\\" The Last Days of Pompeii\\\"( 1959).\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S11\", \"text\": \"He had to leave production early due to an illness, so the film had to be completed by Sergio Leone.\", \"title\": \"Mario Bonnard\"}, {\"source_id\": \"D9S12\", \"text\": \"His brother was the composer Giulio Bonnard who frequently wrote film scores for Mario's productions.\", \"title\": \"Mario Bonnard\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director who died earlier, School For Girls or I, His Father?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of Mario Bonnard. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

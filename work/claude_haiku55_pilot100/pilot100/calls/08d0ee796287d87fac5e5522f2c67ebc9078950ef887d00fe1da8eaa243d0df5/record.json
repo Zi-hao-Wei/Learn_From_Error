@@ -1,0 +1,110 @@
+{
+  "key": "08d0ee796287d87fac5e5522f2c67ebc9078950ef887d00fe1da8eaa243d0df5",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V6",
+        "subject": "Mario Bonnard",
+        "relation": "date of death (year)",
+        "object": "1965",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V7",
+        "subject": "William Nigh",
+        "relation": "died earlier than director of I, His Father",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V3",
+          "V6"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "School for Girls",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V6",
+      "V7"
+    ],
+    "retract_ids": [
+      "R1",
+      "V4",
+      "V5"
+    ],
+    "note": "D9S0 gives Bonnard's death as 1965, superseding peer 1953. Nigh (1955) died earlier, so School for Girls.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12323,
+    "cached_input_tokens": 3843,
+    "output_tokens": 903,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8478,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 903,
+      "output_tokens_details": {
+        "thinking_tokens": 512
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8478,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 903,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 8478,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8478
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0021857300000000003
+  },
+  "elapsed_seconds": 8.128638982772827,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "b9cb77b8-ea73-4896-8b3d-ce59eb29f168",
+  "model": "claude-haiku-5-5"
+}

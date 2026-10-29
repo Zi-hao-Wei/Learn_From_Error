@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film whose director was born first, Tout De Suite Maintenant or The Haunted House Of Horror?",
+    "documents": [
+      {
+        "source_id": "D8S0",
+        "title": "Pascal Bonitzer",
+        "text": "Pascal Bonitzer( born 1 February 1946) is a French screenwriter, film director, actor, and former film critic for\" Cahiers du cinéma\"."
+      },
+      {
+        "source_id": "D8S1",
+        "title": "Pascal Bonitzer",
+        "text": "He has written for 48 films and has appeared in 30 films since 1967."
+      },
+      {
+        "source_id": "D8S2",
+        "title": "Pascal Bonitzer",
+        "text": "He starred in Raúl Ruiz's 1978 film\" The Suspended Vocation\"."
+      },
+      {
+        "source_id": "D8S3",
+        "title": "Pascal Bonitzer",
+        "text": "He has a daughter, actress Agathe Bonitzer, with filmmaker Sophie Fillières."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Tout de suite maintenant",
+      "The Haunted House of Horror"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Pascal Bonitzer. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1946",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D8S0"
+        ],
+        "status": "asserted",
+        "subject": "Pascal Bonitzer"
+      }
+    ],
+    "note": "D8S0 states Pascal Bonitzer was born 1 February 1946. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "769d001bcc9137441f3a47d468d414453ec1e480de5d3b8e47cf42ea6974f4a0",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5654,
+        "cached_input_tokens": 3843,
+        "output_tokens": 464,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1809,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 464,
+          "output_tokens_details": {
+            "thinking_tokens": 174
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1809,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 464,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1809,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1809
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00063243
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

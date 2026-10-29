@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"A Husband for Anna\", \"Gorky 3: My Universities\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Gorky 2: My Apprenticeship is a 1939 Soviet drama film directed by Mark Donskoy.\", \"title\": \"Gorky 2: My Apprenticeship\"}, {\"source_id\": \"D1S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D3S0\", \"text\": \"A Husband for Anna is a 1953 Italian romance- drama film directed by Giuseppe De Santis.\", \"title\": \"A Husband for Anna\"}, {\"source_id\": \"D4S0\", \"text\": \"Kathryn \\\"Kathy\\\" Keeton (February 17, 1939 – September 19, 1997) was a magazine publisher along with her partner, and later husband, \\\"Penthouse\\\" publisher Bob Guccione.\", \"title\": \"Kathy Keeton\"}, {\"source_id\": \"D5S0\", \"text\": \"Gorky 3: My Universities is a 1940 Soviet drama film directed by Mark Donskoy.\", \"title\": \"Gorky 3: My Universities\"}, {\"source_id\": \"D6S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"text\": \"Mark Semyonovich Donskoy( – 21 March 1981) was a Soviet film director and screenwriter.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S1\", \"text\": \"Mark Donskoy was born in Odessa in a Jewish family.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S2\", \"text\": \"During the Civil War, he served in the Red Army( 1921- 1923), and was captured by the whites for ten months.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S3\", \"text\": \"Demobilized, he studied psychology and psychiatry at the Crimean medical school.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S4\", \"text\": \"In 1925 he graduated from the legal department of the Faculty of Social Sciences of the Crimean University named after M.V. Frunze in Simferopol.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S5\", \"text\": \"At the same time he worked in investigative bodies, in the Supreme Court of the Ukrainian SSR, and in the bar association.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S6\", \"text\": \"He released a collection of short stories about his life called “ Prisoners ”( 1925).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S7\", \"text\": \"Donskoy began his career in film in 1926.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S8\", \"text\": \"He worked in the script department, then as an assistant director in Moscow, later as an editing assistant in Leningrad.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S9\", \"text\": \"In 1935 he became the first Soviet dubbing director, he dubbed the American film “ The Invisible Man ”.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S10\", \"text\": \"In 1938- 1941, and in 1945- 1955 he was the director of the Soyuzdetfilm film studio( Moscow).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S11\", \"text\": \"In 1942- 1945 and in 1955- 1957- director of the Kiev film studio.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S12\", \"text\": \"Since 1957, director and art director of the Maxim Gorky film studio( formerly Soyuzdetfilm).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S13\", \"text\": \"His wife was the screenwriter Irina Borisovna Donskaya( 1918- 1983).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Drew Esocoff( born c. 1957) is an American television sports director, who as of 2006 has been the director of NBC Sunday Night Football.\", \"title\": \"Drew Esocoff\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1979\", \"relation\": \"year of date of death\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Giuseppe De Santis\"}], \"note\": \"D2S0 gives the lifespan \\\"11 February 1917 – 16 May 1979\\\", so the death year is 1979.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Gorky 3: My Universities\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"21 March 1981\", \"relation\": \"date of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Mark Donskoy\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Mark Donskoy\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Gorky 3: My Universities\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Giuseppe De Santis\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"A Husband for Anna\"}, {\"depends_on\": [\"R1\"], \"id\": \"D4\", \"object\": \"1979\", \"relation\": \"year of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Giuseppe De Santis\"}, {\"depends_on\": [\"D1\", \"D2\", \"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"Mark Donskoy (1981) vs. Giuseppe De Santis (1979)\", \"relation\": \"died later than director of A Husband for Anna\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Gorky 3: My Universities director\"}], \"note\": \"D4 rests on Reader's peer claim R1 citing D2S0, which I do not hold; unverified. Donskoy's 1981 death is source-backed.\", \"request_source_ids\": [\"D2S0\"], \"retract_ids\": []}], \"question\": \"Which film has the director who died later, A Husband For Anna or Gorky 3: My Universities?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Gorky 2: My Apprenticeship\"}, {\"source_id\": \"D1S0\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D2S0\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D2S1\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D2S2\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D2S3\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D3S0\", \"title\": \"A Husband for Anna\"}, {\"source_id\": \"D4S0\", \"title\": \"Kathy Keeton\"}, {\"source_id\": \"D5S0\", \"title\": \"Gorky 3: My Universities\"}, {\"source_id\": \"D6S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S1\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S2\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S3\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S4\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S5\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S6\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S7\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S8\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S9\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S10\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S11\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S12\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S13\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Drew Esocoff\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Gorky 3: My Universities\", \"answer_claim_ids\": [\"V1\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"21 March 1981\", \"relation\": \"date of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Mark Donskoy\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Mark Donskoy\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Gorky 3: My Universities\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Giuseppe De Santis\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"A Husband for Anna\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1979\", \"relation\": \"year of death\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Giuseppe De Santis\"}, {\"depends_on\": [\"V1\", \"V2\", \"V3\", \"V4\"], \"id\": \"V5\", \"object\": \"Mark Donskoy (1981) vs. Giuseppe De Santis (1979)\", \"relation\": \"died later than director of A Husband for Anna\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Gorky 3: My Universities director\"}], \"note\": \"Donskoy's 1981 death is source-backed (D7S0). De Santis's 1979 death rests on Reader's R1, citing D2S0, which I do not hold; the answer holds if R1 is correct.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"A Husband for Anna\", \"Gorky 3: My Universities\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1997\", \"relation\": \"year of date of death\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Giuseppe De Santis\"}, \"verified_source\": {\"source_id\": \"D2S0\", \"text\": \"Giuseppe De Santis( 11 February 1917 – 16 May 1997) was an Italian film director.\", \"title\": \"Giuseppe De Santis\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Gorky 2: My Apprenticeship is a 1939 Soviet drama film directed by Mark Donskoy.\", \"title\": \"Gorky 2: My Apprenticeship\"}, {\"source_id\": \"D1S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D3S0\", \"text\": \"A Husband for Anna is a 1953 Italian romance- drama film directed by Giuseppe De Santis.\", \"title\": \"A Husband for Anna\"}, {\"source_id\": \"D4S0\", \"text\": \"Kathryn \\\"Kathy\\\" Keeton (February 17, 1939 – September 19, 1997) was a magazine publisher along with her partner, and later husband, \\\"Penthouse\\\" publisher Bob Guccione.\", \"title\": \"Kathy Keeton\"}, {\"source_id\": \"D5S0\", \"text\": \"Gorky 3: My Universities is a 1940 Soviet drama film directed by Mark Donskoy.\", \"title\": \"Gorky 3: My Universities\"}, {\"source_id\": \"D6S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"text\": \"Mark Semyonovich Donskoy( – 21 March 1981) was a Soviet film director and screenwriter.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S1\", \"text\": \"Mark Donskoy was born in Odessa in a Jewish family.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S2\", \"text\": \"During the Civil War, he served in the Red Army( 1921- 1923), and was captured by the whites for ten months.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S3\", \"text\": \"Demobilized, he studied psychology and psychiatry at the Crimean medical school.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S4\", \"text\": \"In 1925 he graduated from the legal department of the Faculty of Social Sciences of the Crimean University named after M.V. Frunze in Simferopol.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S5\", \"text\": \"At the same time he worked in investigative bodies, in the Supreme Court of the Ukrainian SSR, and in the bar association.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S6\", \"text\": \"He released a collection of short stories about his life called “ Prisoners ”( 1925).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S7\", \"text\": \"Donskoy began his career in film in 1926.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S8\", \"text\": \"He worked in the script department, then as an assistant director in Moscow, later as an editing assistant in Leningrad.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S9\", \"text\": \"In 1935 he became the first Soviet dubbing director, he dubbed the American film “ The Invisible Man ”.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S10\", \"text\": \"In 1938- 1941, and in 1945- 1955 he was the director of the Soyuzdetfilm film studio( Moscow).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S11\", \"text\": \"In 1942- 1945 and in 1955- 1957- director of the Kiev film studio.\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S12\", \"text\": \"Since 1957, director and art director of the Maxim Gorky film studio( formerly Soyuzdetfilm).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S13\", \"text\": \"His wife was the screenwriter Irina Borisovna Donskaya( 1918- 1983).\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Drew Esocoff( born c. 1957) is an American television sports director, who as of 2006 has been the director of NBC Sunday Night Football.\", \"title\": \"Drew Esocoff\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"A Husband for Anna\", \"answer_claim_ids\": [\"U2\", \"U3\", \"U4\", \"U5\", \"U6\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"21 March 1981\", \"relation\": \"date of death\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Mark Donskoy\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"16 May 1997\", \"relation\": \"date of death\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Giuseppe De Santis\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Giuseppe De Santis\", \"relation\": \"directed by\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"A Husband for Anna\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"Mark Donskoy\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Gorky 3: My Universities\"}, {\"depends_on\": [\"U1\", \"U2\"], \"id\": \"U5\", \"object\": \"Mark Donskoy\", \"relation\": \"died later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Giuseppe De Santis\"}, {\"depends_on\": [\"U3\", \"U4\", \"U5\"], \"id\": \"U6\", \"object\": \"true\", \"relation\": \"director died later than director of Gorky 3: My Universities\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"A Husband for Anna\"}], \"note\": \"Prior 1979 death date for De Santis was wrong; authoritative D2S0 gives 16 May 1997, so the answer changes.\", \"request_source_ids\": [], \"retract_ids\": [\"D4\", \"D5\", \"R1\"]}], \"question\": \"Which film has the director who died later, A Husband For Anna or Gorky 3: My Universities?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Gorky 2: My Apprenticeship\"}, {\"source_id\": \"D1S0\", \"title\": \"G. Marthandan\"}, {\"source_id\": \"D2S0\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D2S1\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D2S2\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D2S3\", \"title\": \"Giuseppe De Santis\"}, {\"source_id\": \"D3S0\", \"title\": \"A Husband for Anna\"}, {\"source_id\": \"D4S0\", \"title\": \"Kathy Keeton\"}, {\"source_id\": \"D5S0\", \"title\": \"Gorky 3: My Universities\"}, {\"source_id\": \"D6S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D6S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D7S0\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S1\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S2\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S3\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S4\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S5\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S6\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S7\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S8\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S9\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S10\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S11\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S12\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D7S13\", \"title\": \"Mark Donskoy\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Drew Esocoff\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

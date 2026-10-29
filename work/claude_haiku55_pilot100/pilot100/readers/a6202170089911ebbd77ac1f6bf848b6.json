@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film has the director who was born later, Too Many Wives or The Secret Bride?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "William Dieterle",
+        "text": "William Dieterle( July 15, 1893 – December 9, 1972) was a German- American actor and film director, who emigrated to the United States in 1930 to leave a worsening political situation."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "William Dieterle",
+        "text": "He worked in Hollywood primarily as a director for much of his career, becoming a United States citizen in 1937."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "William Dieterle",
+        "text": "His best- known films include\" The Devil and Daniel Webster The Story of Louis Pasteur\"( 1936) and\" The Hunchback of Notre Dame\"."
+      },
+      {
+        "source_id": "D1S3",
+        "title": "William Dieterle",
+        "text": "His 1937 film\" The Life of Emile Zola\" won the Academy Award for Best Picture, the second biographical feature to do so."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Too Many Wives",
+      "The Secret Bride"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of William Dieterle. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1893",
+        "relation": "date of birth year",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "William Dieterle"
+      }
+    ],
+    "note": "Birth year taken directly from source D1S0; film comparison intentionally not solved.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "8cfa1f10e9584e02a45f53ed44958b1d82497a8793282fc12a7104720cf7ccf4",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5676,
+        "cached_input_tokens": 3843,
+        "output_tokens": 273,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1831,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 273,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1831,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 273,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1831,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1831
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00054133
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

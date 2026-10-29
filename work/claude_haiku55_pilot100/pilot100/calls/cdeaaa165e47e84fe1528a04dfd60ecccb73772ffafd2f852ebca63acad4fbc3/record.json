@@ -1,0 +1,143 @@
+{
+  "key": "cdeaaa165e47e84fe1528a04dfd60ecccb73772ffafd2f852ebca63acad4fbc3",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V6",
+        "subject": "Joe D'Amato",
+        "relation": "date of death",
+        "object": "23 January 1999",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V7",
+        "subject": "Emanuelle and the Last Cannibals",
+        "relation": "directed by",
+        "object": "Joe D'Amato",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V8",
+        "subject": "Hostile Country",
+        "relation": "directed by",
+        "object": "Thomas Carr",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V9",
+        "subject": "Thomas Carr (director)",
+        "relation": "date of death",
+        "object": "23 April 1997",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "V10",
+        "subject": "Emanuelle and the Last Cannibals",
+        "relation": "has the later-dying director",
+        "object": "Joe D'Amato",
+        "source_ids": [],
+        "depends_on": [
+          "V6",
+          "V7",
+          "V8",
+          "V9"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Emanuelle and the Last Cannibals",
+    "answer_claim_ids": [
+      "V6",
+      "V7",
+      "V8",
+      "V10"
+    ],
+    "retract_ids": [
+      "V4",
+      "V5"
+    ],
+    "note": "D'Amato's 1999 death is source-backed (D9S0). Carr's 1997 death rests only on peer R1; D5S0 was not supplied to me.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 15490,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1335,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11645,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1335,
+      "output_tokens_details": {
+        "thinking_tokens": 668
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11645,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1335,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 11645,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11645
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0030351300000000005
+  },
+  "elapsed_seconds": 6.397261142730713,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "b789d97f-fdc3-4fdf-ade9-9d7b6fa92d4a",
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who died earlier, Notes On The Port Of St. Francis or De Luxe Annie?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "Roland West",
+        "text": "Roland West( February 20, 1885 – March 31, 1952) was a Hollywood film director known for his innovative proto-film noir movies of the 1920s and early 1930s."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Notes on the Port of St. Francis",
+      "De Luxe Annie"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Roland West. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1952",
+        "relation": "date of death (year)",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "Roland West"
+      }
+    ],
+    "note": "D1S0 states Roland West died March 31, 1952; year extracted as 1952.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "2a79c0afbb692ec242ff808f855ab99b414fd6f73f48889a97f355c710c20260",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5410,
+        "cached_input_tokens": 3843,
+        "output_tokens": 476,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1565,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 476,
+          "output_tokens_details": {
+            "thinking_tokens": 203
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1565,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 476,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1565,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1565
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0005896300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

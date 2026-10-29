@@ -1,0 +1,139 @@
+{
+  "key": "34ed1892e69917760e6a7f7f60fbf49b9b55e036436ab847f2283b84b931c8ec",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Lloyd Ingraham",
+        "relation": "death date",
+        "object": "April 4, 1956",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Clarence G. Badger",
+        "relation": "death date",
+        "object": "June 17, 1964",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "What's Your Husband Doing?",
+        "relation": "director",
+        "object": "Lloyd Ingraham",
+        "source_ids": [
+          "D8S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "No, No, Nanette (1930 film)",
+        "relation": "director",
+        "object": "Clarence G. Badger",
+        "source_ids": [
+          "D5S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Lloyd Ingraham",
+        "relation": "died earlier than Clarence G. Badger",
+        "object": "true (1956 vs 1964)",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U2"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "What's Your Husband Doing?",
+    "answer_claim_ids": [
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Sources give Ingraham's death as 1956 and Badger's as 1964; peer's 1966 date is rejected.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13233,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1179,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 9388,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1179,
+      "output_tokens_details": {
+        "thinking_tokens": 566
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 9388,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1179,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 9388,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 9388
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0025057300000000003
+  },
+  "elapsed_seconds": 5.850184917449951,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "24bd9135-7dbf-4553-aab2-6f124d785c90",
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,139 @@
+{
+  "key": "6bdff5b77fea3499321d88bc7412b05986f12fb9854a2e0eeb881544b6f83f0e",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "Joe Palooka in Fighting Mad",
+        "relation": "director",
+        "object": "Reginald Le Borg",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Reginald Le Borg",
+        "relation": "date of birth",
+        "object": "11 December 1902",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Figaro-ci, Figaro-là",
+        "relation": "director",
+        "object": "Hervé Bromberger",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "Hervé Bromberger",
+        "relation": "date of birth",
+        "object": "11 November 1918",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D5",
+        "subject": "Hervé Bromberger",
+        "relation": "is younger than",
+        "object": "Reginald Le Borg",
+        "source_ids": [],
+        "depends_on": [
+          "D2",
+          "D4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Figaro-ci, Figaro-là",
+    "answer_claim_ids": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ],
+    "retract_ids": [],
+    "note": "Le Borg (b. 1902) directed Fighting Mad; Bromberger (b. 1918) directed Figaro-ci, so Bromberger is younger. Checked against sources.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12192,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1146,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8347,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1146,
+      "output_tokens_details": {
+        "thinking_tokens": 514
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8347,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1146,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 8347,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8347
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0022810300000000003
+  },
+  "elapsed_seconds": 5.38679575920105,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "3dcb9ea7-3611-4721-95b0-1725375fecf1",
+  "model": "claude-haiku-5-5"
+}

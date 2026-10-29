@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director died later, A Farmyard Drama or Vienna - Berlin?",
+    "documents": [
+      {
+        "source_id": "D3S0",
+        "title": "Théo Bergerat",
+        "text": "Théo Bergerat (January 29, 1876 – August 25, 1934) was a French film director of the silent era."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "A Farmyard Drama",
+      "Vienna - Berlin"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Théo Bergerat. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1934",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D3S0"
+        ],
+        "status": "asserted",
+        "subject": "Théo Bergerat"
+      }
+    ],
+    "note": "D3S0 gives Théo Bergerat's death date as August 25, 1934. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "7bef27db7bd3b88abe8b18373b55319ee2982edc5384fc2038dc5aa994324b19",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5387,
+        "cached_input_tokens": 3843,
+        "output_tokens": 428,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1542,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 428,
+          "output_tokens_details": {
+            "thinking_tokens": 139
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1542,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 428,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1542,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1542
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00056103
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

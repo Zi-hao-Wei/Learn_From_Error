@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Amsterdam Kill\", \"A Boy from Calabria\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"The Amsterdam Kill is a 1978 film directed by Robert Clouse.\", \"title\": \"The Amsterdam Kill\"}, {\"source_id\": \"D0S1\", \"text\": \"It stars Robert Mitchum and Richard Egan.\", \"title\": \"The Amsterdam Kill\"}, {\"source_id\": \"D1S0\", \"text\": \"Abhishek Saxena is an Indian Bollywood and Punjabi film director who directed the movie Phullu.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S1\", \"text\": \"The Phullu movie was released in theaters on 16 June 2017, in which film Sharib Hashmi is the lead role.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S2\", \"text\": \"Apart from these, he has also directed Patiala Dreamz, this is a Punjabi film.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S3\", \"text\": \"This film was screened in cinemas in 2014.\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D2S0\", \"text\": \"Robert Clouse( March 6, 1928 – February 4, 1997) was an American film director and producer, known primarily for his work in the action/ adventure and martial arts genres.\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S1\", \"text\": \"He died on February 4, 1997 in Oregon of kidney failure.\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S2\", \"text\": \"Clouse directed Bruce Lee in Lee's second English- speaking film starring role,( the other being\\\" Marlowe) 1973's\\\" Enter the Dragon\\\".\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S3\", \"text\": \"After Lee's death, Clouse completed Lee's final film\\\" Game of Death\\\" and released it in 1978 with a new storyline and cast.\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S4\", \"text\": \"Other projects included\\\" Black Belt Jones\\\"( 1974),\\\" Darker than Amber\\\"( 1970),\\\" China O' Brien\\\"( 1990), Jackie Chan's\\\" The Big Brawl\\\"( 1980),\\\" Gymkata\\\"( 1985),\\\" The Ultimate Warrior\\\"( 1975), among others.\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D4S0\", \"text\": \"Un ragazzo di Calabria( internationally released as A Boy from Calabria) is a 1987 Italian comedy drama film by Luigi Comencini.\", \"title\": \"A Boy from Calabria\"}, {\"source_id\": \"D4S1\", \"text\": \"It entered the main competition at the 44th Venice Film Festival in which it won the Pasinetti Award for Best Actor( to Gian Maria Volonté).\", \"title\": \"A Boy from Calabria\"}, {\"source_id\": \"D5S0\", \"text\": \"Kill or Be Killed( released as Karate Olympiad in South Africa) is a 1977 South African/ American martial arts film directed by Ivan Hall.\", \"title\": \"Kill or Be Killed (1980 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"Shot in South Africa, the film was titled\\\" Kill or Be Killed\\\" in the United States in 1980 to capitalize on the popularity of American martial arts films.\", \"title\": \"Kill or Be Killed (1980 film)\"}, {\"source_id\": \"D6S0\", \"text\": \"Boy from the Outskirts is a 1947 Soviet drama film directed by Vasily Zhuravlyov.\", \"title\": \"Boy from the Outskirts\"}, {\"source_id\": \"D7S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"text\": \"Kill or Be Killed( also known as\\\" Ringo Against Johnny Colt\\\" and\\\" Kill or Die\\\") is a 1966 Italian Spaghetti Western film directed by Tanio Boccia.\", \"title\": \"Kill or Be Killed (1966 film)\"}, {\"source_id\": \"D9S0\", \"text\": \"G. Marthandan is an Indian film director who works in Malayalam cinema.\", \"title\": \"G. Marthandan\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1995\", \"relation\": \"year of date of death\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Luigi Comencini\"}], \"note\": \"Source D3S0 gives Luigi Comencini's dates as 8 June 1916 – 6 April 1995.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died first, The Amsterdam Kill or A Boy From Calabria?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"The Amsterdam Kill\"}, {\"source_id\": \"D0S1\", \"title\": \"The Amsterdam Kill\"}, {\"source_id\": \"D1S0\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S1\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S2\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D1S3\", \"title\": \"Abhishek Saxena\"}, {\"source_id\": \"D2S0\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S1\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S2\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S3\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D2S4\", \"title\": \"Robert Clouse\"}, {\"source_id\": \"D3S0\", \"title\": \"Luigi Comencini\"}, {\"source_id\": \"D3S1\", \"title\": \"Luigi Comencini\"}, {\"source_id\": \"D3S2\", \"title\": \"Luigi Comencini\"}, {\"source_id\": \"D4S0\", \"title\": \"A Boy from Calabria\"}, {\"source_id\": \"D4S1\", \"title\": \"A Boy from Calabria\"}, {\"source_id\": \"D5S0\", \"title\": \"Kill or Be Killed (1980 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"Kill or Be Killed (1980 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"Boy from the Outskirts\"}, {\"source_id\": \"D7S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"title\": \"Kill or Be Killed (1966 film)\"}, {\"source_id\": \"D9S0\", \"title\": \"G. Marthandan\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

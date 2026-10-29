@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who was born later, Garde À Vue or Ivide Thudangunnu?",
+    "documents": [
+      {
+        "source_id": "D6S0",
+        "title": "Claude Miller",
+        "text": "Claude Miller( 20 February 1942 – 4 April 2012) was a French film director, producer and screenwriter."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Garde à Vue",
+      "Ivide Thudangunnu"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Claude Miller. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1942",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D6S0"
+        ],
+        "status": "asserted",
+        "subject": "Claude Miller"
+      }
+    ],
+    "note": "D6S0 gives Claude Miller's birth date as 20 February 1942. Film comparison not solved, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "e30b4abc0c8fb48091db2d279d19325e26886281bf33322ca02ce1ee4963e993",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5388,
+        "cached_input_tokens": 3843,
+        "output_tokens": 486,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1543,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 486,
+          "output_tokens_details": {
+            "thinking_tokens": 200
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1543,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 486,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1543,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1543
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00059023
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

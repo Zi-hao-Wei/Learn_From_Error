@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Notes on the Port of St. Francis\", \"De Luxe Annie\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Francis I or Francis the First may refer to:\", \"title\": \"Francis I\"}, {\"source_id\": \"D2S0\", \"text\": \"Francis or Frank Butler may refer to:\", \"title\": \"Frank Butler\"}, {\"source_id\": \"D3S0\", \"text\": \"Francis or Frank Foster may refer to:\", \"title\": \"Frank Foster\"}, {\"source_id\": \"D4S0\", \"text\": \"Sean Francis( or variants) may refer to:\", \"title\": \"Sean Francis\"}, {\"source_id\": \"D5S0\", \"text\": \"Frank Stauffacher( 1917 – 24 July 1955, in San Francisco, California) was an American experimental filmmaker, best known for directing the cinema series\\\" Art in Cinema\\\" at the San Francisco Museum of Modern Art from 1946 to 1954.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S1\", \"text\": \"He was the cinematographer for\\\" Mother's Day\\\"( 1948) and\\\" Adventures of Jimmy\\\"( 1950), two films by James Broughton.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S2\", \"text\": \"His brother, Jack Stauffacher, is a well- known printer and typeface creator.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S3\", \"text\": \"On December 18, 2013,\\\" Notes on the Port of St. Francis\\\" was selected for preservation in the Library of Congress's National Film Registry.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S4\", \"text\": \"From November 1948 until his death at age 38 from a brain tumor, Stauffacher was married to graphic artist Barbara Stauffacher Solomon.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D6S0\", \"text\": \"De Luxe Annie is a 1918 American silent drama film directed by Roland West and starring Norma Talmadge, Eugene O'Brien, and Frank Mills.\", \"title\": \"De Luxe Annie\"}, {\"source_id\": \"D7S0\", \"text\": \"St. Francis' Church, Church of St Francis, or variations on the name, may refer to:\", \"title\": \"St. Francis' Church\"}, {\"source_id\": \"D8S0\", \"text\": \"St. Francis or Saint Francis may refer to:\", \"title\": \"St. Francis\"}, {\"source_id\": \"D9S0\", \"text\": \"Notes on the Port of St. Francis is a 1951 short impressionistic documentary film on San Francisco, directed by Frank Stauffacher, and with narration written by Robert Louis Stevenson( 1882) and read by Vincent Price.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S1\", \"text\": \"The film opens with\\\" An Epitaph\\\" by Walter de la Mare.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S2\", \"text\": \"The film was made in 16 mm film, is 22 minutes long, and has been preserved by the Pacific Film Archive at University of California, Berkeley.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S3\", \"text\": \"Stauffacher was assisted by Hy Hirsh, Allon Schoener, Herb Gleitz, and Gene Tepper.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S4\", \"text\": \"The film was co-produced by Stauffacher, the SF Maritime Museum, and the California Historical Society.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S5\", \"text\": \"On December 18, 2013, the Library of Congress announced that this film had been selected for the National Film Registry for being\\\" culturally, historically, or aesthetically significant\\\".\", \"title\": \"Notes on the Port of St. Francis\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1952\", \"relation\": \"date of death (year)\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Roland West\"}], \"note\": \"D1S0 states Roland West died March 31, 1952; year extracted as 1952.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Notes On The Port Of St. Francis or De Luxe Annie?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Francis I\"}, {\"source_id\": \"D1S0\", \"title\": \"Roland West\"}, {\"source_id\": \"D2S0\", \"title\": \"Frank Butler\"}, {\"source_id\": \"D3S0\", \"title\": \"Frank Foster\"}, {\"source_id\": \"D4S0\", \"title\": \"Sean Francis\"}, {\"source_id\": \"D5S0\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S1\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S2\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S3\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S4\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D6S0\", \"title\": \"De Luxe Annie\"}, {\"source_id\": \"D7S0\", \"title\": \"St. Francis' Church\"}, {\"source_id\": \"D8S0\", \"title\": \"St. Francis\"}, {\"source_id\": \"D9S0\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S1\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S2\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S3\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S4\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S5\", \"title\": \"Notes on the Port of St. Francis\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"De Luxe Annie\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Frank Stauffacher\", \"relation\": \"directed by\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Notes on the Port of St. Francis\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"24 July 1955\", \"relation\": \"date of death\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Frank Stauffacher\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Roland West\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"De Luxe Annie\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1952\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Roland West\"}, {\"depends_on\": [\"DC2\", \"DC4\"], \"id\": \"DC5\", \"object\": \"1952 is before 1955\", \"relation\": \"died earlier than Frank Stauffacher\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Roland West\"}], \"note\": \"Stauffacher died 1955 (D5S0); Roland West died 1952 per peer R1, not in my sources. Accepted as premise.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Notes on the Port of St. Francis\", \"De Luxe Annie\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Francis I or Francis the First may refer to:\", \"title\": \"Francis I\"}, {\"source_id\": \"D2S0\", \"text\": \"Francis or Frank Butler may refer to:\", \"title\": \"Frank Butler\"}, {\"source_id\": \"D3S0\", \"text\": \"Francis or Frank Foster may refer to:\", \"title\": \"Frank Foster\"}, {\"source_id\": \"D4S0\", \"text\": \"Sean Francis( or variants) may refer to:\", \"title\": \"Sean Francis\"}, {\"source_id\": \"D5S0\", \"text\": \"Frank Stauffacher( 1917 – 24 July 1955, in San Francisco, California) was an American experimental filmmaker, best known for directing the cinema series\\\" Art in Cinema\\\" at the San Francisco Museum of Modern Art from 1946 to 1954.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S1\", \"text\": \"He was the cinematographer for\\\" Mother's Day\\\"( 1948) and\\\" Adventures of Jimmy\\\"( 1950), two films by James Broughton.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S2\", \"text\": \"His brother, Jack Stauffacher, is a well- known printer and typeface creator.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S3\", \"text\": \"On December 18, 2013,\\\" Notes on the Port of St. Francis\\\" was selected for preservation in the Library of Congress's National Film Registry.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S4\", \"text\": \"From November 1948 until his death at age 38 from a brain tumor, Stauffacher was married to graphic artist Barbara Stauffacher Solomon.\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D6S0\", \"text\": \"De Luxe Annie is a 1918 American silent drama film directed by Roland West and starring Norma Talmadge, Eugene O'Brien, and Frank Mills.\", \"title\": \"De Luxe Annie\"}, {\"source_id\": \"D7S0\", \"text\": \"St. Francis' Church, Church of St Francis, or variations on the name, may refer to:\", \"title\": \"St. Francis' Church\"}, {\"source_id\": \"D8S0\", \"text\": \"St. Francis or Saint Francis may refer to:\", \"title\": \"St. Francis\"}, {\"source_id\": \"D9S0\", \"text\": \"Notes on the Port of St. Francis is a 1951 short impressionistic documentary film on San Francisco, directed by Frank Stauffacher, and with narration written by Robert Louis Stevenson( 1882) and read by Vincent Price.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S1\", \"text\": \"The film opens with\\\" An Epitaph\\\" by Walter de la Mare.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S2\", \"text\": \"The film was made in 16 mm film, is 22 minutes long, and has been preserved by the Pacific Film Archive at University of California, Berkeley.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S3\", \"text\": \"Stauffacher was assisted by Hy Hirsh, Allon Schoener, Herb Gleitz, and Gene Tepper.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S4\", \"text\": \"The film was co-produced by Stauffacher, the SF Maritime Museum, and the California Historical Society.\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S5\", \"text\": \"On December 18, 2013, the Library of Congress announced that this film had been selected for the National Film Registry for being\\\" culturally, historically, or aesthetically significant\\\".\", \"title\": \"Notes on the Port of St. Francis\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"De Luxe Annie\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Frank Stauffacher\", \"relation\": \"directed by\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Notes on the Port of St. Francis\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"24 July 1955\", \"relation\": \"date of death\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Frank Stauffacher\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Roland West\", \"relation\": \"directed by\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"De Luxe Annie\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1952\", \"relation\": \"date of death (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Roland West\"}, {\"depends_on\": [\"V2\", \"V4\"], \"id\": \"V5\", \"object\": \"1952 is before 1955\", \"relation\": \"died earlier than Frank Stauffacher\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Roland West\"}], \"note\": \"Draft answer confirmed. Roland West's 1952 death year rests on peer R1; my sources do not include D1S0, so I did not verify it directly.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Notes On The Port Of St. Francis or De Luxe Annie?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Francis I\"}, {\"source_id\": \"D1S0\", \"title\": \"Roland West\"}, {\"source_id\": \"D2S0\", \"title\": \"Frank Butler\"}, {\"source_id\": \"D3S0\", \"title\": \"Frank Foster\"}, {\"source_id\": \"D4S0\", \"title\": \"Sean Francis\"}, {\"source_id\": \"D5S0\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S1\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S2\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S3\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D5S4\", \"title\": \"Frank Stauffacher\"}, {\"source_id\": \"D6S0\", \"title\": \"De Luxe Annie\"}, {\"source_id\": \"D7S0\", \"title\": \"St. Francis' Church\"}, {\"source_id\": \"D8S0\", \"title\": \"St. Francis\"}, {\"source_id\": \"D9S0\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S1\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S2\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S3\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S4\", \"title\": \"Notes on the Port of St. Francis\"}, {\"source_id\": \"D9S5\", \"title\": \"Notes on the Port of St. Francis\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

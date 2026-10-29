@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film has the director who died later, The World Apart or What Happened To Rosa?",
+    "documents": [
+      {
+        "source_id": "D7S0",
+        "title": "William Desmond Taylor",
+        "text": "William Desmond Taylor (born William Cunningham Deane-Tanner, 26 April 1872 – 1 February 1922) was an Anglo-Irish-American director and actor."
+      },
+      {
+        "source_id": "D7S1",
+        "title": "William Desmond Taylor",
+        "text": "A popular figure in the growing Hollywood motion picture colony of the 1910s and early 1920s, he directed 59 silent films between 1914 and 1922 and acted in 27 between 1913 and 1915."
+      },
+      {
+        "source_id": "D7S2",
+        "title": "William Desmond Taylor",
+        "text": "Taylor's murder on 1 February 1922, along with other Hollywood scandals, such as the Roscoe Arbuckle trial, led to a frenzy of sensationalist and often fabricated newspaper reports."
+      },
+      {
+        "source_id": "D7S3",
+        "title": "William Desmond Taylor",
+        "text": "The murder remains an official cold case."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The World Apart",
+      "What Happened to Rosa"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of William Desmond Taylor. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1922",
+        "relation": "date of death year",
+        "source_ids": [
+          "D7S0"
+        ],
+        "status": "asserted",
+        "subject": "William Desmond Taylor"
+      }
+    ],
+    "note": "Source D7S0 gives Taylor's death as 1 February 1922.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "53e8eb7c38f4ecff07a482b74a65fbbd388e376f0c98e722759970377452f03f",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5691,
+        "cached_input_tokens": 3843,
+        "output_tokens": 271,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1846,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 271,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1846,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 271,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1846,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1846
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0005433300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

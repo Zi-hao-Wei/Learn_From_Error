@@ -1,0 +1,154 @@
+{
+  "key": "c7bebe31833f84e6fd01e33d4451f687cd32bce6532190e6686b37889f79a96e",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "DC1",
+        "subject": "Operation Bullshine",
+        "relation": "director",
+        "object": "Gilbert Gunn",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC2",
+        "subject": "Gilbert Gunn",
+        "relation": "date of death",
+        "object": "6 December 1967",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC3",
+        "subject": "The Princess and the Clown",
+        "relation": "director",
+        "object": "André Hugon",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC4",
+        "subject": "André Hugon",
+        "relation": "date of death",
+        "object": "22 August 1960",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "DC5",
+        "subject": "Peer claim R1 (André Hugon died 1969)",
+        "relation": "consistency with authoritative source",
+        "object": "contradicted by D2S0 death date of 22 August 1960",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "disputed"
+      },
+      {
+        "id": "DC6",
+        "subject": "André Hugon's death (1960)",
+        "relation": "occurred earlier than",
+        "object": "Gilbert Gunn's death (1967)",
+        "source_ids": [],
+        "depends_on": [
+          "DC2",
+          "DC4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "The Princess and the Clown",
+    "answer_claim_ids": [
+      "DC1",
+      "DC2",
+      "DC3",
+      "DC4",
+      "DC6"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Authoritative D2S0 gives Hugon's death as 1960, overriding peer's 1969. Gunn died 1967.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 9133,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1419,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5288,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1419,
+      "output_tokens_details": {
+        "thinking_tokens": 663
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5288,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1419,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 5288,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5288
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0018057300000000002
+  },
+  "elapsed_seconds": 6.738847255706787,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "8b0cfbb7-e914-4d4b-9e4f-0012c410bf37",
+  "model": "claude-haiku-5-5"
+}

@@ -1,0 +1,106 @@
+{
+  "input": {
+    "question": "Which film has the director died later, Rolling In Money or Alyonka?",
+    "documents": [
+      {
+        "source_id": "D6S0",
+        "title": "Albert Parker (director)",
+        "text": "Albert Parker( May 11, 1885 – August 10, 1974) was an American film director, producer, screenwriter and actor."
+      },
+      {
+        "source_id": "D6S1",
+        "title": "Albert Parker (director)",
+        "text": "He directed 36 films between 1917 and 1938."
+      },
+      {
+        "source_id": "D6S2",
+        "title": "Albert Parker (director)",
+        "text": "In the early 1930s Parker left Hollywood for England where he continued to direct films and also opened an actors' agency office."
+      },
+      {
+        "source_id": "D6S3",
+        "title": "Albert Parker (director)",
+        "text": "One of his later clients in the 1960s was a young actress named Helen Mirren."
+      },
+      {
+        "source_id": "D6S4",
+        "title": "Albert Parker (director)",
+        "text": "He was born in New York City, USA, and died in London, England."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Rolling in Money",
+      "Alyonka"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Albert Parker (director). Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1974",
+        "relation": "year of death",
+        "source_ids": [
+          "D6S0"
+        ],
+        "status": "asserted",
+        "subject": "Albert Parker (director)"
+      }
+    ],
+    "note": "D6S0 gives Albert Parker's dates as May 11, 1885 – August 10, 1974, so death year is 1974.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "2f752bd479bdc870b1ee3710ff163998076aabc16456b2acd7921aaecf8de7f2",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5660,
+        "cached_input_tokens": 3843,
+        "output_tokens": 509,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1815,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 509,
+          "output_tokens_details": {
+            "thinking_tokens": 219
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1815,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 509,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1815,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1815
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00065613
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

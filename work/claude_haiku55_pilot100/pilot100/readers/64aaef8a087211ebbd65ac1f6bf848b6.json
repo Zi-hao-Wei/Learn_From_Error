@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film whose director is younger, Bjørnepatruljen or Legs Of Gold?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "Carsten Byhring",
+        "text": "Carsten Byhring (8 December 1918 – 6 April 1990) was a Norwegian actor."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "Carsten Byhring",
+        "text": "He is probably best known for playing Kjell in the Olsen Gang movies."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "Carsten Byhring",
+        "text": "He is the brother of actor Svein Byhring."
+      },
+      {
+        "source_id": "D1S3",
+        "title": "Carsten Byhring",
+        "text": "He died from cancer in Oslo at the age of 71, in 1990."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Bjørnepatruljen",
+      "Legs of Gold"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Carsten Byhring. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1918",
+        "relation": "date of birth (year)",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "Carsten Byhring"
+      }
+    ],
+    "note": "D1S0 gives Carsten Byhring's birth date as 8 December 1918. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "1b45964fe5b2e209bb0ccd1e098b8720ed27cb7e86bb90367069456f7c1dba25",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5582,
+        "cached_input_tokens": 3843,
+        "output_tokens": 440,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1737,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 440,
+          "output_tokens_details": {
+            "thinking_tokens": 148
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1737,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 440,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1737,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1737
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00060603
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

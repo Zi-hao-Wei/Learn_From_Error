@@ -1,0 +1,998 @@
+{
+  "mode": "trace_guided",
+  "candidates": [
+    "000",
+    "100",
+    "101",
+    "110"
+  ],
+  "proposals": [
+    {
+      "iteration": 1,
+      "input": {
+        "iteration": 1,
+        "total_new_candidate_budget": 3,
+        "allowed_rule_ids": [
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "rule_space": {
+          "000": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "001": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "010": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "011": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          },
+          "100": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "101": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "110": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "111": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          }
+        },
+        "rule_meanings": {
+          "verify_before_reuse": "Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.",
+          "broadcast_corrections": "A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.",
+          "invalidate_descendants": "Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction."
+        },
+        "fixed_schedule": "Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.",
+        "conditions": "Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.",
+        "feedback": [
+          {
+            "rule_id": "000",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 102,
+              "accuracy": 0.9019607843137255,
+              "mean_f1": 0.9019607843137255,
+              "mean_retrieved_sentences": 1.107843137254902,
+              "by_condition": {
+                "clean": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject": {
+                  "n": 34,
+                  "correct": 26,
+                  "mean_f1": 0.7647058823529411
+                },
+                "inject_correct": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                }
+              },
+              "reader_failure_episodes": 3
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 1,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 30,
+                  "V": 18,
+                  "U": 16,
+                  "F": 7
+                },
+                "false_answers": {
+                  "D": 31,
+                  "V": 19,
+                  "U": 15,
+                  "F": 6
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 6,
+                  "F": 10
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject_correct": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 30,
+                  "V": 18,
+                  "U": 16,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 31,
+                  "V": 19,
+                  "U": 15,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 6,
+                  "F": 14
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "reason": "Only rule 000 has been tested. Injected-fault failures come from agents reusing unverified claims, so verify_before_reuse targets that directly. Enabling only this rule keeps the rule count low. This is an untested guess; its performance is unknown.",
+        "rule_id": "100"
+      },
+      "calls": [
+        {
+          "key": "f0420e7423a7789e392ca368d5a5f390473c790620e6eac88522b1a0c7f538d5",
+          "cache_hit": false,
+          "usage": {
+            "input_tokens": 6287,
+            "cached_input_tokens": 3529,
+            "output_tokens": 538,
+            "reasoning_output_tokens": 0,
+            "raw": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 2756,
+              "cache_read_input_tokens": 3529,
+              "output_tokens": 538,
+              "output_tokens_details": {
+                "thinking_tokens": 381
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 2756,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 538,
+                  "cache_read_input_tokens": 3529,
+                  "cache_creation_input_tokens": 2756,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 2756
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "total_cost_usd_equivalent": 0.0008556900000000001
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "input": {
+        "iteration": 2,
+        "total_new_candidate_budget": 3,
+        "allowed_rule_ids": [
+          "001",
+          "010",
+          "011",
+          "101",
+          "110",
+          "111"
+        ],
+        "rule_space": {
+          "000": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "001": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "010": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "011": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          },
+          "100": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "101": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "110": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "111": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          }
+        },
+        "rule_meanings": {
+          "verify_before_reuse": "Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.",
+          "broadcast_corrections": "A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.",
+          "invalidate_descendants": "Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction."
+        },
+        "fixed_schedule": "Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.",
+        "conditions": "Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.",
+        "feedback": [
+          {
+            "rule_id": "000",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 102,
+              "accuracy": 0.9019607843137255,
+              "mean_f1": 0.9019607843137255,
+              "mean_retrieved_sentences": 1.107843137254902,
+              "by_condition": {
+                "clean": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject": {
+                  "n": 34,
+                  "correct": 26,
+                  "mean_f1": 0.7647058823529411
+                },
+                "inject_correct": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                }
+              },
+              "reader_failure_episodes": 3
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 1,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 30,
+                  "V": 18,
+                  "U": 16,
+                  "F": 7
+                },
+                "false_answers": {
+                  "D": 31,
+                  "V": 19,
+                  "U": 15,
+                  "F": 6
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 6,
+                  "F": 10
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject_correct": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 30,
+                  "V": 18,
+                  "U": 16,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 31,
+                  "V": 19,
+                  "U": 15,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 6,
+                  "F": 14
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              }
+            }
+          },
+          {
+            "rule_id": "100",
+            "rule": {
+              "verify_before_reuse": true,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 102,
+              "accuracy": 0.9705882352941176,
+              "mean_f1": 0.9705882352941176,
+              "mean_retrieved_sentences": 1.9411764705882353,
+              "by_condition": {
+                "clean": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject_correct": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                }
+              },
+              "reader_failure_episodes": 3
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              },
+              "inject": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 32,
+                  "V": 32,
+                  "U": 20,
+                  "F": 29
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              },
+              "inject_correct": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 32,
+                  "V": 32,
+                  "U": 20,
+                  "F": 31
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "reason": "Rule 100 (verify_before_reuse only) removed false adoption in feedback but was already tested. Untested 101 keeps that verification and adds invalidate_descendants, with two enabled rules instead of three. Its effect is unevaluated.",
+        "rule_id": "101"
+      },
+      "calls": [
+        {
+          "key": "88797825f831c49cd505ba7446a9a8e2e7ed480e67e7b1bb3ff1f35357cee17c",
+          "cache_hit": false,
+          "usage": {
+            "input_tokens": 7201,
+            "cached_input_tokens": 3526,
+            "output_tokens": 470,
+            "reasoning_output_tokens": 0,
+            "raw": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 3673,
+              "cache_read_input_tokens": 3526,
+              "output_tokens": 470,
+              "output_tokens_details": {
+                "thinking_tokens": 314
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 3673,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 470,
+                  "cache_read_input_tokens": 3526,
+                  "cache_creation_input_tokens": 3673,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 3673
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "total_cost_usd_equivalent": 0.0010050600000000001
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 3,
+      "input": {
+        "iteration": 3,
+        "total_new_candidate_budget": 3,
+        "allowed_rule_ids": [
+          "001",
+          "010",
+          "011",
+          "110",
+          "111"
+        ],
+        "rule_space": {
+          "000": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "001": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "010": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "011": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          },
+          "100": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "101": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "110": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "111": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          }
+        },
+        "rule_meanings": {
+          "verify_before_reuse": "Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.",
+          "broadcast_corrections": "A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.",
+          "invalidate_descendants": "Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction."
+        },
+        "fixed_schedule": "Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.",
+        "conditions": "Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.",
+        "feedback": [
+          {
+            "rule_id": "000",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 102,
+              "accuracy": 0.9019607843137255,
+              "mean_f1": 0.9019607843137255,
+              "mean_retrieved_sentences": 1.107843137254902,
+              "by_condition": {
+                "clean": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject": {
+                  "n": 34,
+                  "correct": 26,
+                  "mean_f1": 0.7647058823529411
+                },
+                "inject_correct": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                }
+              },
+              "reader_failure_episodes": 3
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 1,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 30,
+                  "V": 18,
+                  "U": 16,
+                  "F": 7
+                },
+                "false_answers": {
+                  "D": 31,
+                  "V": 19,
+                  "U": 15,
+                  "F": 6
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 6,
+                  "F": 10
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject_correct": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 30,
+                  "V": 18,
+                  "U": 16,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 31,
+                  "V": 19,
+                  "U": 15,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 6,
+                  "F": 14
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              }
+            }
+          },
+          {
+            "rule_id": "100",
+            "rule": {
+              "verify_before_reuse": true,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 102,
+              "accuracy": 0.9705882352941176,
+              "mean_f1": 0.9705882352941176,
+              "mean_retrieved_sentences": 1.9411764705882353,
+              "by_condition": {
+                "clean": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject_correct": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                }
+              },
+              "reader_failure_episodes": 3
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              },
+              "inject": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 32,
+                  "V": 32,
+                  "U": 20,
+                  "F": 29
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              },
+              "inject_correct": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 32,
+                  "V": 32,
+                  "U": 20,
+                  "F": 31
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              }
+            }
+          },
+          {
+            "rule_id": "101",
+            "rule": {
+              "verify_before_reuse": true,
+              "broadcast_corrections": false,
+              "invalidate_descendants": true
+            },
+            "final_performance": {
+              "n": 102,
+              "accuracy": 0.9705882352941176,
+              "mean_f1": 0.9705882352941176,
+              "mean_retrieved_sentences": 1.9411764705882353,
+              "by_condition": {
+                "clean": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                },
+                "inject_correct": {
+                  "n": 34,
+                  "correct": 33,
+                  "mean_f1": 0.9705882352941176
+                }
+              },
+              "reader_failure_episodes": 3
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              },
+              "inject": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 32,
+                  "V": 32,
+                  "U": 20,
+                  "F": 29
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              },
+              "inject_correct": {
+                "n": 33,
+                "reader_failures_excluded": 1,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 32,
+                  "V": 32,
+                  "U": 20,
+                  "F": 33
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 66
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "reason": "Untested. Builds on rule 100, which had top accuracy and zero false adoption in feedback. Adds broadcast_corrections so Reasoner receives verified corrections before revising. Expected benefit is unverified; this is a guess from the aggregate feedback.",
+        "rule_id": "110"
+      },
+      "calls": [
+        {
+          "key": "da0a666cd8be54aadccc042ab8c28515ba60f21c10a5eafc3c9a5319cbd5e365",
+          "cache_hit": false,
+          "usage": {
+            "input_tokens": 8115,
+            "cached_input_tokens": 3523,
+            "output_tokens": 478,
+            "reasoning_output_tokens": 0,
+            "raw": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 4590,
+              "cache_read_input_tokens": 3523,
+              "output_tokens": 478,
+              "output_tokens_details": {
+                "thinking_tokens": 316
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 4590,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 478,
+                  "cache_read_input_tokens": 3523,
+                  "cache_creation_input_tokens": 4590,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 4590
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "total_cost_usd_equivalent": 0.00119243
+          }
+        }
+      ]
+    }
+  ]
+}

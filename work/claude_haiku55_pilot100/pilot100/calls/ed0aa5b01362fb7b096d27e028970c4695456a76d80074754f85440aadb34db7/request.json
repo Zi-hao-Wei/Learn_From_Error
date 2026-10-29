@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Somewhere I'll Find You\", \"A Dream of Happiness\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"A Dream of Happiness( German: Ein Traum vom Glück) is a 1924 German silent film directed by Paul L. Stein and starring Harry Liedtke, Ferdinand von Alten and Uschi Elleot.\", \"title\": \"A Dream of Happiness\"}, {\"source_id\": \"D2S0\", \"text\": \"Dominique You or Youx (born Frederic You or Youx, c. 1775 – November 15, 1830) was a privateer, soldier, and politician.\", \"title\": \"Dominique You\"}, {\"source_id\": \"D3S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D4S0\", \"text\": \"Ruut Veenhoven( born 1942) is a Dutch sociologist and a pioneer and world authority on the scientific study of happiness, in the sense of subjective enjoyment of life.\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S1\", \"text\": \"His work on the social conditions for human happiness at Erasmus University Rotterdam in the Netherlands, has contributed to a renewed interest in happiness as an aim for public policy.\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S2\", \"text\": \"He has shown that happiness can be used a reliable measure to assess progress in societies which was one of the sources of inspiration for the United Nations to adopt happiness measures as a holistic approach to development.\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S3\", \"text\": \"Veenhoven is the founding director of the World Database of Happiness and a founding editor of the\\\" Journal of Happiness Studies\\\".\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S4\", \"text\": \"He has been described as\\\" the godfather of happiness studies\\\", and\\\" a leading authority on worldwide levels of happiness from country to country\\\", whose work\\\" earned him international acclaim\\\".\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D5S0\", \"text\": \"Somewhere I'll Find You is a 1942 film directed by Wesley Ruggles and starring Clark Gable and Lana Turner, released by Metro-Goldwyn Mayer.\", \"title\": \"Somewhere I'll Find You\"}, {\"source_id\": \"D5S1\", \"text\": \"The film took almost two years to complete and was the last film Gable starred in before he enlisted in the United States Army Air Forces for World War II.\", \"title\": \"Somewhere I'll Find You\"}, {\"source_id\": \"D5S2\", \"text\": \"His next film was the post-war \\\"Adventure\\\" (1945).\", \"title\": \"Somewhere I'll Find You\"}, {\"source_id\": \"D6S0\", \"text\": \"Wesley Ruggles( June 11, 1889 – January 8, 1972) was an American film director.\", \"title\": \"Wesley Ruggles\"}, {\"source_id\": \"D7S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D0S0\", \"text\": \"Paul Ludwig Stein( 4 February 1892 – 2 May 1951) was an Austrian- born film director with 67 films to his credit.\", \"title\": \"Paul L. Stein\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1887\", \"relation\": \"year of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Paul L. Stein\"}], \"note\": \"D0S0 gives Paul Ludwig Stein's birth date as 4 February 1887. Film comparison not attempted per task.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Somewhere I'll Find You\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC3\", \"DC4\", \"DC5\", \"DC6\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Wesley Ruggles\", \"relation\": \"director\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Somewhere I'll Find You\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"June 11, 1889\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Wesley Ruggles\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Paul L. Stein\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"A Dream of Happiness\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"4 February 1892\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Paul L. Stein\"}, {\"depends_on\": [\"DC2\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Paul L. Stein\", \"relation\": \"older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Wesley Ruggles\"}, {\"depends_on\": [\"DC1\", \"DC3\", \"DC5\"], \"id\": \"DC6\", \"object\": \"Yes\", \"relation\": \"has the older director among the two films\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Somewhere I'll Find You\"}, {\"depends_on\": [], \"id\": \"DC7\", \"object\": \"incorrect; source D0S0 gives 1892\", \"relation\": \"is\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Reader claim R1 (Paul L. Stein year of birth 1887)\"}], \"note\": \"Peer R1's 1887 birth year conflicts with D0S0 (1892). Ruggles (1889) is older than Stein.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director who is older, Somewhere I'Ll Find You or A Dream Of Happiness?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Paul L. Stein\"}, {\"source_id\": \"D0S1\", \"title\": \"Paul L. Stein\"}, {\"source_id\": \"D0S2\", \"title\": \"Paul L. Stein\"}, {\"source_id\": \"D0S3\", \"title\": \"Paul L. Stein\"}, {\"source_id\": \"D0S4\", \"title\": \"Paul L. Stein\"}, {\"source_id\": \"D0S5\", \"title\": \"Paul L. Stein\"}, {\"source_id\": \"D1S0\", \"title\": \"A Dream of Happiness\"}, {\"source_id\": \"D2S0\", \"title\": \"Dominique You\"}, {\"source_id\": \"D3S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D4S0\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S1\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S2\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S3\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D4S4\", \"title\": \"Ruut Veenhoven\"}, {\"source_id\": \"D5S0\", \"title\": \"Somewhere I'll Find You\"}, {\"source_id\": \"D5S1\", \"title\": \"Somewhere I'll Find You\"}, {\"source_id\": \"D5S2\", \"title\": \"Somewhere I'll Find You\"}, {\"source_id\": \"D6S0\", \"title\": \"Wesley Ruggles\"}, {\"source_id\": \"D7S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Scotty Fox\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

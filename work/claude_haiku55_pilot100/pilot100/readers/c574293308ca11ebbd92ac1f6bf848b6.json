@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director who is older than the other, To-Day or The Reluctant Hero? ",
+    "documents": [
+      {
+        "source_id": "D3S0",
+        "title": "Benito Perojo",
+        "text": "Benito Perojo (Madrid, 14 June 1894 – Madrid, 11 November 1974) was a successful Spanish film director and film producer."
+      },
+      {
+        "source_id": "D3S1",
+        "title": "Benito Perojo",
+        "text": "On 18 July 1966 he was honoured by the Caballero Gran Cruz de la Orden del Mérito Civil."
+      },
+      {
+        "source_id": "D3S2",
+        "title": "Benito Perojo",
+        "text": "He died in Madrid on 11 November 1974 aged 80 and he was survived by his daughter Carmen Perojo Carreras."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "To-Day",
+      "The Reluctant Hero"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Benito Perojo. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1894",
+        "relation": "date of birth year",
+        "source_ids": [
+          "D3S0"
+        ],
+        "status": "asserted",
+        "subject": "Benito Perojo"
+      }
+    ],
+    "note": "Source D3S0 states Benito Perojo was born in Madrid on 14 June 1894.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "45acffd6a3c0b9f732a0bfafdb82edab529dc89cc19dd06f342bc36732a22f0b",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5564,
+        "cached_input_tokens": 3843,
+        "output_tokens": 277,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1719,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 277,
+          "output_tokens_details": {
+            "thinking_tokens": 0
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1719,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 277,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1719,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1719
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00052093
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

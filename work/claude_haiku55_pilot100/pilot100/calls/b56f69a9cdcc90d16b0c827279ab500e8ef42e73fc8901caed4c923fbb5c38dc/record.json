@@ -1,0 +1,139 @@
+{
+  "key": "b56f69a9cdcc90d16b0c827279ab500e8ef42e73fc8901caed4c923fbb5c38dc",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "V1",
+        "subject": "Frank Launder",
+        "relation": "date of birth",
+        "object": "28 January 1906",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V2",
+        "subject": "Folly to Be Wise",
+        "relation": "directed by",
+        "object": "Frank Launder",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V3",
+        "subject": "The Jerk",
+        "relation": "directed by",
+        "object": "Carl Reiner",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "V4",
+        "subject": "Carl Reiner",
+        "relation": "date of birth year",
+        "object": "1922",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "V5",
+        "subject": "Frank Launder",
+        "relation": "born earlier than",
+        "object": "Carl Reiner",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Folly to Be Wise",
+    "answer_claim_ids": [
+      "V2",
+      "V3",
+      "V5"
+    ],
+    "retract_ids": [],
+    "note": "Launder's 1906 birth is sourced (D1S0). Reiner's 1922 year is peer-only; D9S0 is not in my documents, so request it to verify.",
+    "request_source_ids": [
+      "D9S0"
+    ]
+  },
+  "usage": {
+    "input_tokens": 9111,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1568,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 5266,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1568,
+      "output_tokens_details": {
+        "thinking_tokens": 946
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 5266,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1568,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 5266,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 5266
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00187583
+  },
+  "elapsed_seconds": 7.855288028717041,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "e70a32d4-bca7-4454-b8e6-89685f2f4d3b",
+  "model": "claude-haiku-5-5"
+}

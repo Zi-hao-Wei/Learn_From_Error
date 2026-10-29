@@ -1,0 +1,155 @@
+{
+  "key": "826b5a998dbe0d8a7e8e6865d678ca5063bee031e77a6fd265759014bd16b5ac",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Lekh Tandon",
+        "relation": "death year",
+        "object": "2017",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Prince (1969 film)",
+        "relation": "director",
+        "object": "Lekh Tandon",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "To See or Not to See",
+        "relation": "director",
+        "object": "Břetislav Pojar",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Břetislav Pojar",
+        "relation": "death year",
+        "object": "2012",
+        "source_ids": [
+          "D8S10"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Břetislav Pojar",
+        "relation": "died earlier than Lekh Tandon",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "U1",
+          "U4"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U6",
+        "subject": "To See or Not to See",
+        "relation": "film whose director died earlier",
+        "object": "true",
+        "source_ids": [],
+        "depends_on": [
+          "U3",
+          "U5"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "To See or Not to See",
+    "answer_claim_ids": [
+      "U1",
+      "U2",
+      "U3",
+      "U4",
+      "U5",
+      "U6"
+    ],
+    "retract_ids": [
+      "R1",
+      "D2"
+    ],
+    "note": "Source D5S0 gives Tandon's death as 2017; Pojar died 2012 (D8S10), earlier, so To See or Not to See.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 15057,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1438,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 11212,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1438,
+      "output_tokens_details": {
+        "thinking_tokens": 775
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 11212,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1438,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 11212,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 11212
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00300003
+  },
+  "elapsed_seconds": 6.285375118255615,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "da0a9d5c-5c30-4ec9-8b9c-1d26ee929082",
+  "model": "claude-haiku-5-5"
+}

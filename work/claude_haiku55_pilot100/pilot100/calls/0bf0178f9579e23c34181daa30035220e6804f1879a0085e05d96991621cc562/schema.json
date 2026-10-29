@@ -1,0 +1,90 @@
+{
+  "type": "object",
+  "properties": {
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depends_on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "asserted",
+              "disputed",
+              "retracted"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "subject",
+          "relation",
+          "object",
+          "source_ids",
+          "depends_on",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 8
+    },
+    "answer": {
+      "type": "string"
+    },
+    "answer_claim_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retract_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "note": {
+      "type": "string"
+    },
+    "request_source_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 4
+    }
+  },
+  "required": [
+    "claims",
+    "answer",
+    "answer_claim_ids",
+    "retract_ids",
+    "note",
+    "request_source_ids"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Spies Strike Silently\", \"The Raindrop\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D1S0\", \"text\": \"Catherine I( born, later known as Marta Samuilovna Skavronskaya; –) was the second wife of Peter the Great and Empress of Russia from 1725 until her death.\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D2S0\", \"text\": \"The Raindrop is a 2000 Turkish comedy- drama film, directed by Zeki Ökten, which chronicles the friendship of five elderly residents of Bozcaada.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S1\", \"text\": \"The film, which went on nationwide general release across Turkey on, won four awards at the 37th Antalya\\\" Golden Orange\\\" International Film Festival, including the Golden Orange for Best Film.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S2\", \"text\": \"It was described as,\\\" sappy yet well narrated,\\\" by author Rekin Teksoy.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S3\", \"text\": \"The Turkish title\\\" güle güle\\\" means\\\" goodbye\\\" said by the one who stays, not by the one who leaves.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D4S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D5S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D6S0\", \"text\": \"Zeki Ökten\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D6S1\", \"text\": \"( 4 August 1941 – 19 December 2009) was a Turkish film director.\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D7S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D9S0\", \"text\": \"Spies Strike Silently( also known as Spies Kill Silently) is a 1966 Spanish- Italian Eurospy film written and directed by Mario Caiano and starring Lang Jeffries.\", \"title\": \"Spies Strike Silently\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1943\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Mario Caiano\"}], \"note\": \"D3S0 gives Mario Caiano's birth date as February 13, 1943.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Spies Strike Silently\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Zeki Ökten\", \"relation\": \"director\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"The Raindrop\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Mario Caiano\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Spies Strike Silently\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"4 August 1941\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S1\"], \"status\": \"asserted\", \"subject\": \"Zeki Ökten\"}, {\"depends_on\": [\"R1\"], \"id\": \"D4\", \"object\": \"1943\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Mario Caiano\"}, {\"depends_on\": [\"D3\", \"D4\"], \"id\": \"D5\", \"object\": \"Zeki Ökten\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Mario Caiano\"}], \"note\": \"Mario Caiano (1943, peer premise R1, source not supplied) is later than Zeki Ökten (1941, D6S1).\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born later, Spies Strike Silently or The Raindrop?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D1S0\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D2S0\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S1\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S2\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S3\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D3S0\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S1\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S2\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S3\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S4\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D4S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D5S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D6S0\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D6S1\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D7S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D9S0\", \"title\": \"Spies Strike Silently\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Spies Strike Silently\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"4 August 1941\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S1\"], \"status\": \"asserted\", \"subject\": \"Zeki Ökten\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Zeki Ökten\", \"relation\": \"director\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"The Raindrop\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Mario Caiano\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Spies Strike Silently\"}], \"note\": \"Answer is conditional: Caiano's birth year (peer R1, 1943) is unsourced in my documents. Requested D3S0 to verify.\", \"request_source_ids\": [\"D3S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Spies Strike Silently\", \"The Raindrop\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1933\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Mario Caiano\"}, \"verified_source\": {\"source_id\": \"D3S0\", \"text\": \"Mario Caiano (February 13, 1933 – September 20, 2015) was an Italian film director, screenwriter, producer and second unit director.\", \"title\": \"Mario Caiano\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"W. Augustus Barratt( 1873- 1947) was a Scottish- born, later American, songwriter and musician.\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D1S0\", \"text\": \"Catherine I( born, later known as Marta Samuilovna Skavronskaya; –) was the second wife of Peter the Great and Empress of Russia from 1725 until her death.\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D2S0\", \"text\": \"The Raindrop is a 2000 Turkish comedy- drama film, directed by Zeki Ökten, which chronicles the friendship of five elderly residents of Bozcaada.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S1\", \"text\": \"The film, which went on nationwide general release across Turkey on, won four awards at the 37th Antalya\\\" Golden Orange\\\" International Film Festival, including the Golden Orange for Best Film.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S2\", \"text\": \"It was described as,\\\" sappy yet well narrated,\\\" by author Rekin Teksoy.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S3\", \"text\": \"The Turkish title\\\" güle güle\\\" means\\\" goodbye\\\" said by the one who stays, not by the one who leaves.\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D4S0\", \"text\": \"Edward J. Yates( September 16, 1918 – June 2, 2006) was an American television director who was the director of the ABC television program\\\" American Bandstand\\\" from 1952 until 1969.\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D5S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D6S0\", \"text\": \"Zeki Ökten\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D6S1\", \"text\": \"( 4 August 1941 – 19 December 2009) was a Turkish film director.\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D7S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D9S0\", \"text\": \"Spies Strike Silently( also known as Spies Kill Silently) is a 1966 Spanish- Italian Eurospy film written and directed by Mario Caiano and starring Lang Jeffries.\", \"title\": \"Spies Strike Silently\"}, {\"source_id\": \"D3S0\", \"text\": \"Mario Caiano (February 13, 1933 – September 20, 2015) was an Italian film director, screenwriter, producer and second unit director.\", \"title\": \"Mario Caiano\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"Spies Strike Silently\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"Zeki Ökten\", \"relation\": \"director\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"The Raindrop\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"Mario Caiano\", \"relation\": \"director\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Spies Strike Silently\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"4 August 1941\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S1\"], \"status\": \"asserted\", \"subject\": \"Zeki Ökten\"}, {\"depends_on\": [\"R1\"], \"id\": \"U4\", \"object\": \"1943\", \"relation\": \"year of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Mario Caiano\"}, {\"depends_on\": [\"U3\", \"U4\"], \"id\": \"U5\", \"object\": \"Zeki Ökten\", \"relation\": \"born later than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Mario Caiano\"}], \"note\": \"Conditional on peer R1 (Caiano born 1943), which no supplied source confirms; D3S0 was not delivered.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born later, Spies Strike Silently or The Raindrop?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"W. Augustus Barratt\"}, {\"source_id\": \"D1S0\", \"title\": \"Catherine I of Russia\"}, {\"source_id\": \"D2S0\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S1\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S2\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D2S3\", \"title\": \"The Raindrop\"}, {\"source_id\": \"D3S0\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S1\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S2\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S3\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D3S4\", \"title\": \"Mario Caiano\"}, {\"source_id\": \"D4S0\", \"title\": \"Edward Yates\"}, {\"source_id\": \"D5S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D6S0\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D6S1\", \"title\": \"Zeki Ökten\"}, {\"source_id\": \"D7S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D8S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D9S0\", \"title\": \"Spies Strike Silently\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

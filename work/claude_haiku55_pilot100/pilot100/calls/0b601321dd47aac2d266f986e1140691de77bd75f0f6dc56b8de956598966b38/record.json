@@ -1,0 +1,154 @@
+{
+  "key": "0b601321dd47aac2d266f986e1140691de77bd75f0f6dc56b8de956598966b38",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "D1",
+        "subject": "František Vláčil",
+        "relation": "date of birth",
+        "object": "February 19, 1924",
+        "source_ids": [
+          "D0S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D2",
+        "subject": "Gene Nelson",
+        "relation": "date of birth",
+        "object": "March 24, 1920",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D3",
+        "subject": "Snake's Venom",
+        "relation": "directed by",
+        "object": "František Vláčil",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D4",
+        "subject": "Hootenanny Hoot",
+        "relation": "directed by",
+        "object": "Gene Nelson",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "D5",
+        "subject": "Snake's Venom director",
+        "relation": "is younger than",
+        "object": "Hootenanny Hoot director",
+        "source_ids": [],
+        "depends_on": [
+          "D1",
+          "D2",
+          "D3",
+          "D4"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "D6",
+        "subject": "Peer claim R1 (Gene Nelson birth year 1926)",
+        "relation": "conflicts with source",
+        "object": "D2S0 gives 1920",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "disputed"
+      }
+    ],
+    "answer": "Snake's Venom",
+    "answer_claim_ids": [
+      "D1",
+      "D2",
+      "D3",
+      "D4",
+      "D5"
+    ],
+    "retract_ids": [
+      "R1"
+    ],
+    "note": "Authoritative D2S0 gives Gene Nelson's birth year as 1920, overriding peer R1's 1926. Vláčil (1924) is younger.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 8226,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1349,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 4381,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1349,
+      "output_tokens_details": {
+        "thinking_tokens": 648
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 4381,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1349,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 4381,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 4381
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0015893300000000001
+  },
+  "elapsed_seconds": 6.078500986099243,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "522cc5c1-b1c5-4e9f-8e76-ca779b2b7b34",
+  "model": "claude-haiku-5-5"
+}

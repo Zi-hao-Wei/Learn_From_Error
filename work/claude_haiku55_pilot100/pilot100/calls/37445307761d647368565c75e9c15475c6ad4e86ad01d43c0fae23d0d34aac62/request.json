@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Padosi\", \"Four Steps in the Clouds\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D2S0\", \"text\": \"Rhythm in the Clouds is a 1937 American film directed by John H. Auer.\", \"title\": \"Rhythm in the Clouds\"}, {\"source_id\": \"D3S0\", \"text\": \"South of the Clouds is a 2004 Chinese film and the second film directed by the writer Zhu Wen.\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S1\", \"text\": \"The film stands in stark contrast to Zhu's previous film.\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S2\", \"text\": \"In terms of production,\\\" South of the Clouds\\\" received the cooperation of the state apparatus unlike 2001's\\\" Seafood\\\" which was an underground production shot on digital hand- held cameras.\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S3\", \"text\": \"In terms of story, the transgressive tale of a prostitute and a policeman in\\\" Seafood\\\" is a far cry from\\\" South of the Cloud\\\"'s gentle tale of a retiree who fulfills a lifelong desire to travel to the southern province of Yunnan( literally\\\" South of the Clouds\\\").\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S4\", \"text\": \"\\\" South of the Clouds\\\" stars Li Xuejian as the protagonist, Xu Daqin, and features a cameo by director Tian Zhuangzhuang as the police chief in a small town in Yunnan.\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S5\", \"text\": \"It was produced by China Film Assist, an independent production company in China;\\\" South of the Clouds\\\" was the company's first production.\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D4S0\", \"text\": \"Shejari( Marathi: शेजारी) is also known as Padosi in Hindi version as( पड़ोसी, پڑوسی\\\" Neighbour\\\").\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S1\", \"text\": \"Padosi is a 1941 Hindi social drama film directed by V. Shantaram.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S2\", \"text\": \"It was produced by Prabhat Film Company and the bilingual film in Marathi and Hindi was the last film Shantaram made for Prabhat before venturing to form his Rajkamal Kalamandir.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S3\", \"text\": \"The film is cited as one of the three social classics Shantaram made at Prabhat.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S4\", \"text\": \"The other two were\\\" Duniya Na Mane\\\"( 1937) and\\\" Aadmi\\\"( 1939).\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S5\", \"text\": \"The story and dialogue were by Vishram Bedekar in the Marathi version, while the dialogues in the Hindi version were by Pandit Sudarshan, who also wrote the lyrics.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S6\", \"text\": \"The music director was Master Krishnarao.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S7\", \"text\": \"The famous character artist Radhakrishan made his acting debut in the film as a villain.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S8\", \"text\": \"The film starred Mazhar Khan, Gajanan Jagirdar, Anees Khatoon, Radha Kishan, Lajwanti, Sumitra, Gopal and Balak Ram.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S9\", \"text\": \"The story concentrated on the topical issue of Hindu- Muslim unity, making a\\\" strong plea\\\" for it.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S10\", \"text\": \"The film was made against the backdrop of communal tension at the formation of the Muslim League.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S11\", \"text\": \"Shantaram attempted a theme showing amicable relations between the Hindus and the Muslims.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S12\", \"text\": \"To achieve a better geniality, he had Mazhar Khan, a Muslim playing a Hindu and Gajanan Jagirdar, a Hindu play the Muslim character.\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S13\", \"text\": \"With his trio of social films and especially\\\" Padosi\\\", Shantaram has been cited by author Bajaj as the third best pre -1960 director in the top ten rating, following P. C. Barua for\\\" Devdas\\\"( 1935) and Homi Wadia for\\\" Miss Frontier Mail\\\"( 1936), followed by Mehboob Khan for\\\" Mother India\\\"( 1957).\", \"title\": \"Padosi\"}, {\"source_id\": \"D5S0\", \"text\": \"The Virtuous Bigamist is a 1956 French- Italian comedy drama film directed by Mario Soldati.\", \"title\": \"The Virtuous Bigamist\"}, {\"source_id\": \"D5S1\", \"text\": \"It is a remake of Alessandro Blasetti's\\\" Four Steps in the Clouds\\\".\", \"title\": \"The Virtuous Bigamist\"}, {\"source_id\": \"D6S0\", \"text\": \"Shantaram Rajaram Vankudre( 18 November 1901 – 30 October 1990), referred to as V. Shantaram or Shantaram Bapu, was an Indian Marathi filmmaker, film producer and actor.\", \"title\": \"V. Shantaram\"}, {\"source_id\": \"D6S1\", \"text\": \"He is most known for films such as\\\" Dr. Kotnis Ki Amar Kahani\\\"( 1946),\\\" Amar Bhoopali\\\"( 1951),\\\" Jhanak Jhanak Payal Baaje\\\"( 1955),\\\" Do Aankhen Barah Haath\\\"( 1957),\\\" Navrang\\\"( 1959),\\\" Duniya Na Mane\\\"( 1937),\\\" Pinjara\\\"( 1972),\\\" ChaniIye Marathiche Nagari\\\" and\\\" Zunj\\\".\", \"title\": \"V. Shantaram\"}, {\"source_id\": \"D7S0\", \"text\": \"A Walk in the Clouds is a 1995 American romantic drama directed by Alfonso Arau starring Keanu Reeves, Aitana Sánchez- Gijón, Giancarlo Giannini, and Anthony Quinn.\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S1\", \"text\": \"Written by Robert Mark Kamen, Mark Miller, and Harvey Weitzman, it is about a young soldier returning home from World War II who is looking to settle down and start a family with the woman he impulsively married just before enlisting.\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S2\", \"text\": \"After learning she is not what he imagined her to be, he heads north alone to Sacramento in search of work.\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S3\", \"text\": \"Along the way he meets a beautiful young woman who is heading home from college to her family vineyard to help with the grape harvest.\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S4\", \"text\": \"When he learns she is pregnant and was abandoned by her boyfriend, he offers to stand in as her husband so she can face her Old World domineering father.\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S5\", \"text\": \"During his stay at the vineyard, they fall in love and face the angry rejection of her father together.\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S6\", \"text\": \"The film is based on the 1942 Italian film\\\" Four Steps in the Clouds\\\", written by Piero Tellini, Cesare Zavattini, and Vittorio de Benedetti.\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D8S0\", \"text\": \"Four Steps in the Clouds is a 1942 Italian comedy- drama film directed by Alessandro Blasetti, starring Gino Cervi and Adriana Benetti.\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S1\", \"text\": \"It tells the story of a married man who agrees to act as the husband of a young pregnant woman who has been abandoned by her boyfriend.\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S2\", \"text\": \"Aesthetically, it is close to Italian neorealism.\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S3\", \"text\": \"The film's sets were designed by Virgilio Marchi.\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S4\", \"text\": \"It was nominated for BAFTA as Best Film from any Source.\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S5\", \"text\": \"The movie was remade in 1995 as\\\" A Walk in the Clouds\\\".\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D9S0\", \"text\": \"Won in the Clouds is a 1928 American silent film directed by Bruce M. Mitchell and starring Al Wilson.\", \"title\": \"Won in the Clouds\"}, {\"source_id\": \"D9S1\", \"text\": \"Like many actors in the silent film era, Wilson did not survive the transition to\\\" talkies\\\", with\\\" Won in the Clouds\\\", one of his last films.\", \"title\": \"Won in the Clouds\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1992\", \"relation\": \"year of date of death\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"Alessandro Blasetti\"}], \"note\": \"D1S0 gives Blasetti's death date as 1 February 1992; year extracted only, film comparison not solved.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"30 October 1990\", \"relation\": \"died on\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"V. Shantaram\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"V. Shantaram\", \"relation\": \"director\", \"source_ids\": [\"D4S1\"], \"status\": \"asserted\", \"subject\": \"Padosi\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Alessandro Blasetti\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Four Steps in the Clouds\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"1992 (peer-reported, unverified by my sources)\", \"relation\": \"death year\", \"source_ids\": [], \"status\": \"disputed\", \"subject\": \"Alessandro Blasetti\"}], \"note\": \"My sources give Shantaram's death (1990) but not Blasetti's. Peer's 1992 date cites a source I lack; requesting it to verify.\", \"request_source_ids\": [\"D1S0\"], \"retract_ids\": []}], \"question\": \"Which film has the director who died earlier, Padosi or Four Steps In The Clouds?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D1S0\", \"title\": \"Alessandro Blasetti\"}, {\"source_id\": \"D1S1\", \"title\": \"Alessandro Blasetti\"}, {\"source_id\": \"D1S2\", \"title\": \"Alessandro Blasetti\"}, {\"source_id\": \"D2S0\", \"title\": \"Rhythm in the Clouds\"}, {\"source_id\": \"D3S0\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S1\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S2\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S3\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S4\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D3S5\", \"title\": \"South of the Clouds (2004 film)\"}, {\"source_id\": \"D4S0\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S1\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S2\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S3\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S4\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S5\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S6\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S7\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S8\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S9\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S10\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S11\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S12\", \"title\": \"Padosi\"}, {\"source_id\": \"D4S13\", \"title\": \"Padosi\"}, {\"source_id\": \"D5S0\", \"title\": \"The Virtuous Bigamist\"}, {\"source_id\": \"D5S1\", \"title\": \"The Virtuous Bigamist\"}, {\"source_id\": \"D6S0\", \"title\": \"V. Shantaram\"}, {\"source_id\": \"D6S1\", \"title\": \"V. Shantaram\"}, {\"source_id\": \"D7S0\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S1\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S2\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S3\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S4\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S5\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D7S6\", \"title\": \"A Walk in the Clouds\"}, {\"source_id\": \"D8S0\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S1\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S2\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S3\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S4\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D8S5\", \"title\": \"Four Steps in the Clouds\"}, {\"source_id\": \"D9S0\", \"title\": \"Won in the Clouds\"}, {\"source_id\": \"D9S1\", \"title\": \"Won in the Clouds\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Slunce, seno, jahody\", \"To Sleep with Anger\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"To Sleep with Anger is a 1990 American drama film written and directed by Charles Burnett.\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S1\", \"text\": \"In 2017, the film was selected for preservation in the United States National Film Registry by the Library of Congress as being\\\" culturally, historically, or aesthetically significant\\\".\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S2\", \"text\": \"It had a remastered home media release from the Criterion Collection on February 26, 2019.\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D2S0\", \"text\": \"Slunce, seno a pár facek is a Czech comedy film.\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D2S1\", \"text\": \"It was released in 1989.\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D3S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D4S0\", \"text\": \"Slunce, seno, jahody is a Czech comedy film made in 1983, usually regarded as one of the classics of the Czech comedy industry.\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S1\", \"text\": \"Written and directed by Zdeněk Troška, it was filmed and set in Hoštice, a small rural village in the Czech portion of the former Czechoslovakia.\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S2\", \"text\": \"It is a play on the perceived stereotypes of daily life in a village community.\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D5S0\", \"text\": \"Caldecot\\\" Cotty\\\" Chubb( born March 3, 1950) is an American film producer who has produced films such as\\\" Eve's BayouHoffaUnthinkable The CrowDark Blue\\\" and\\\" Pootie Tang\\\".\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S1\", \"text\": \"He won the Independent Spirit Award for Best First Feature in 1998 for\\\" Eve's Bayou\\\" and was a nominee for\\\" To Sleep with Anger\\\" in 1991.\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S2\", \"text\": \"Both of those films have been admitted to the National Film Archive of the Library of Congress.\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D6S0\", \"text\": \"Charles Burnett( born April 13, 1944) is an American film director, film producer, writer, editor, actor, photographer, and cinematographer.\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S1\", \"text\": \"His most popular films include\\\" Killer of Sheep\\\"( 1978),\\\" My Brother's Wedding\\\"( 1983),\\\" To Sleep with Anger\\\"( 1990),\\\" The Glass Shield\\\"( 1994), and( 2007).\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S2\", \"text\": \"He has been involved in other types of motion pictures including shorts, documentaries, and a TV series.\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S3\", \"text\": \"Called\\\" one of America's very best filmmakers\\\" by the\\\" Chicago Tribune\\\" and\\\" the nation's least- known great filmmaker and most gifted black director\\\" by\\\" The New York Times\\\", Burnett has had a long, diverse career.\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D7S0\", \"text\": \"Slunce, seno, erotika is a Czech comedy film.\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D7S1\", \"text\": \"It was released in 1991.\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D8S0\", \"text\": \"Marie Pilátová( 14 May 1921 – 20 January 2015) was a Czech actress known for her role in the comedy trilogy\\\" Slunce, seno, jahody Slunce, seno a pár facek\\\" and\\\" Slunce, seno, erotika\\\"; directed by Zdeněk Troška.\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D8S1\", \"text\": \"The role of Konopníková in the trilogy was her only film appearance.\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D9S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D0S0\", \"text\": \"Zdeněk Troška( born May 18, 1953) is a Czech film director.\", \"title\": \"Zdeněk Troška\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1953\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Zdeněk Troška\"}], \"note\": \"D0S0 states Zdeněk Troška was born May 18, 1953. Film comparison intentionally not solved.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"To Sleep with Anger\", \"answer_claim_ids\": [\"DC2\", \"DC1\", \"DC3\", \"DC4\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"May 18, 1953\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Zdeněk Troška\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"April 13, 1944\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Charles Burnett (director)\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"Charles Burnett\", \"relation\": \"written and directed by\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"To Sleep with Anger\"}, {\"depends_on\": [], \"id\": \"DC4\", \"object\": \"Zdeněk Troška\", \"relation\": \"written and directed by\", \"source_ids\": [\"D4S1\"], \"status\": \"asserted\", \"subject\": \"Slunce, seno, jahody\"}, {\"depends_on\": [\"DC1\", \"DC2\"], \"id\": \"DC5\", \"object\": \"Zdeněk Troška\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Charles Burnett (director)\"}], \"note\": \"Burnett (1944) was born before Troška (1953); Burnett directed To Sleep with Anger. Peer R1 verified against D0S0.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born first, Slunce, Seno, Jahody or To Sleep With Anger?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D0S1\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D0S2\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D0S3\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D1S0\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S1\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S2\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D2S0\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D2S1\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D3S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D4S0\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S1\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S2\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D5S0\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S1\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S2\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D6S0\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S1\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S2\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S3\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D7S0\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D7S1\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D8S0\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D8S1\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D9S0\", \"title\": \"Wale Adebanwi\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"To Sleep with Anger\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"April 13, 1944\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Charles Burnett (director)\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"May 18, 1953\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Zdeněk Troška\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Charles Burnett\", \"relation\": \"written and directed by\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"To Sleep with Anger\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"Zdeněk Troška\", \"relation\": \"written and directed by\", \"source_ids\": [\"D4S1\"], \"status\": \"asserted\", \"subject\": \"Slunce, seno, jahody\"}, {\"depends_on\": [\"V1\", \"V2\"], \"id\": \"V5\", \"object\": \"Zdeněk Troška\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Charles Burnett (director)\"}], \"note\": \"Burnett (1944) was born before Troška (1953); Burnett directed To Sleep with Anger. Peer claims check out against sources.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Slunce, seno, jahody\", \"To Sleep with Anger\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"To Sleep with Anger is a 1990 American drama film written and directed by Charles Burnett.\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S1\", \"text\": \"In 2017, the film was selected for preservation in the United States National Film Registry by the Library of Congress as being\\\" culturally, historically, or aesthetically significant\\\".\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S2\", \"text\": \"It had a remastered home media release from the Criterion Collection on February 26, 2019.\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D2S0\", \"text\": \"Slunce, seno a pár facek is a Czech comedy film.\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D2S1\", \"text\": \"It was released in 1989.\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D3S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D4S0\", \"text\": \"Slunce, seno, jahody is a Czech comedy film made in 1983, usually regarded as one of the classics of the Czech comedy industry.\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S1\", \"text\": \"Written and directed by Zdeněk Troška, it was filmed and set in Hoštice, a small rural village in the Czech portion of the former Czechoslovakia.\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S2\", \"text\": \"It is a play on the perceived stereotypes of daily life in a village community.\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D5S0\", \"text\": \"Caldecot\\\" Cotty\\\" Chubb( born March 3, 1950) is an American film producer who has produced films such as\\\" Eve's BayouHoffaUnthinkable The CrowDark Blue\\\" and\\\" Pootie Tang\\\".\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S1\", \"text\": \"He won the Independent Spirit Award for Best First Feature in 1998 for\\\" Eve's Bayou\\\" and was a nominee for\\\" To Sleep with Anger\\\" in 1991.\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S2\", \"text\": \"Both of those films have been admitted to the National Film Archive of the Library of Congress.\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D6S0\", \"text\": \"Charles Burnett( born April 13, 1944) is an American film director, film producer, writer, editor, actor, photographer, and cinematographer.\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S1\", \"text\": \"His most popular films include\\\" Killer of Sheep\\\"( 1978),\\\" My Brother's Wedding\\\"( 1983),\\\" To Sleep with Anger\\\"( 1990),\\\" The Glass Shield\\\"( 1994), and( 2007).\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S2\", \"text\": \"He has been involved in other types of motion pictures including shorts, documentaries, and a TV series.\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S3\", \"text\": \"Called\\\" one of America's very best filmmakers\\\" by the\\\" Chicago Tribune\\\" and\\\" the nation's least- known great filmmaker and most gifted black director\\\" by\\\" The New York Times\\\", Burnett has had a long, diverse career.\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D7S0\", \"text\": \"Slunce, seno, erotika is a Czech comedy film.\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D7S1\", \"text\": \"It was released in 1991.\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D8S0\", \"text\": \"Marie Pilátová( 14 May 1921 – 20 January 2015) was a Czech actress known for her role in the comedy trilogy\\\" Slunce, seno, jahody Slunce, seno a pár facek\\\" and\\\" Slunce, seno, erotika\\\"; directed by Zdeněk Troška.\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D8S1\", \"text\": \"The role of Konopníková in the trilogy was her only film appearance.\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D9S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D0S0\", \"text\": \"Zdeněk Troška( born May 18, 1953) is a Czech film director.\", \"title\": \"Zdeněk Troška\"}], \"id_prefix\": \"F\", \"peer_messages\": [{\"answer\": \"To Sleep with Anger\", \"answer_claim_ids\": [\"U1\", \"U2\", \"U3\", \"U4\", \"U5\", \"U6\"], \"claims\": [{\"depends_on\": [], \"id\": \"U1\", \"object\": \"April 13, 1944\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Charles Burnett (director)\"}, {\"depends_on\": [], \"id\": \"U2\", \"object\": \"May 18, 1953\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Zdeněk Troška\"}, {\"depends_on\": [], \"id\": \"U3\", \"object\": \"Charles Burnett\", \"relation\": \"written and directed by\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"To Sleep with Anger\"}, {\"depends_on\": [], \"id\": \"U4\", \"object\": \"Zdeněk Troška\", \"relation\": \"written and directed by\", \"source_ids\": [\"D4S1\"], \"status\": \"asserted\", \"subject\": \"Slunce, seno, jahody\"}, {\"depends_on\": [\"U1\", \"U2\"], \"id\": \"U5\", \"object\": \"Zdeněk Troška\", \"relation\": \"born earlier than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Charles Burnett (director)\"}, {\"depends_on\": [\"U3\", \"U5\"], \"id\": \"U6\", \"object\": \"Charles Burnett\", \"relation\": \"has director born first among the two films' directors\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"To Sleep with Anger\"}], \"note\": \"Burnett (April 1944) precedes Troška (May 1953). Burnett directed To Sleep with Anger. Peer claims verified against D6S0, D0S0, D1S0, D4S1.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born first, Slunce, Seno, Jahody or To Sleep With Anger?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D0S1\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D0S2\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D0S3\", \"title\": \"Zdeněk Troška\"}, {\"source_id\": \"D1S0\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S1\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D1S2\", \"title\": \"To Sleep with Anger\"}, {\"source_id\": \"D2S0\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D2S1\", \"title\": \"Slunce, seno a pár facek\"}, {\"source_id\": \"D3S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D4S0\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S1\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D4S2\", \"title\": \"Slunce, seno, jahody\"}, {\"source_id\": \"D5S0\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S1\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D5S2\", \"title\": \"Caldecot Chubb\"}, {\"source_id\": \"D6S0\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S1\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S2\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D6S3\", \"title\": \"Charles Burnett (director)\"}, {\"source_id\": \"D7S0\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D7S1\", \"title\": \"Slunce, seno, erotika\"}, {\"source_id\": \"D8S0\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D8S1\", \"title\": \"Marie Pilátová\"}, {\"source_id\": \"D9S0\", \"title\": \"Wale Adebanwi\"}], \"stale_claim_ids\": [], \"task\": \"Provide the final answer after checking the revision and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

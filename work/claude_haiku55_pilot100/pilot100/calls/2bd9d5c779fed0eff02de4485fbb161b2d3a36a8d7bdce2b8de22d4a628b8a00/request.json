@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Gharabaher\", \"Escándalo de estrellas\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Querelle is a 1982 West German- French English- language drama film directed by Rainer Werner Fassbinder and starring Brad Davis, adapted from French author Jean Genet's 1947 novel\\\" Querelle of Brest\\\".\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"text\": \"It marked Fassbinder's final film as a writer/ director; it was posthumously released just months after the director died of a drug overdose in June 1982.\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"text\": \"Ismael Rodríguez (October 19, 1917 – August 7, 2004) was a Mexican film director.\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S1\", \"text\": \"Rodríguez rose to fame to Pedro Infante, and directed many major stars, including Dolores del Río, María Félix, Toshiro Mifune, Jorge Ne grete, Sara García, Luis Agui lar, Tito Guízar, Gloria Marín, Carmelita González, Antonio Aguilar, Columba Domínguez or Flor Silvestreas.\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S2\", \"text\": \"He directed the film \\\"Ánimas Trujano\\\" (1961) for which he was nominated for an Oscar for Best Foreign Language Film.\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S3\", \"text\": \"Rodríguez's most renowned international film is \\\"Tizoc\\\", in which Pedro Infante starred alongside María Félix.\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S4\", \"text\": \"For this role, Infante won the Silver Bear for Best Actor at the 7th Berlin International Film Festival.\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S5\", \"text\": \"He died on 7 August 2004 at the age of 87, and he was survived by his son Ismael Rodríguez.\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D2S0\", \"text\": \"Escándalo de estrellas is a 1944 Mexican musical comedy film directed by Ismael Rodríguez.\", \"title\": \"Escándalo de estrellas\"}, {\"source_id\": \"D2S1\", \"text\": \"It stars Pedro Infante, Blanquita Amaro, and Florencio Castelló.\", \"title\": \"Escándalo de estrellas\"}, {\"source_id\": \"D3S0\", \"text\": \"Le masque de la Méduse is a 2009 fantasy horror film directed by Jean Rollin.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D3S1\", \"text\": \"The film is a modern-day telling of the Greek mythological tale of the Gorgon and was inspired by the 1964 classic Hammer Horror film of the same name and the 1981 cult classic\\\" Clash of the Titans\\\".\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D3S2\", \"text\": \"It was Rollin's final film, as the director died in 2010.\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D4S0\", \"text\": \"Gharabaher is a Marathi movie released on 27 October 1999.\", \"title\": \"Gharabaher\"}, {\"source_id\": \"D4S1\", \"text\": \"The movie was produced by Ratan Madaan and directed by Sanjay Surkar.\", \"title\": \"Gharabaher\"}, {\"source_id\": \"D4S2\", \"text\": \"It tells a story of how the game of politics is played when a woman occupies a man ’s chair.\", \"title\": \"Gharabaher\"}, {\"source_id\": \"D5S0\", \"text\": \"Thulasi is a 1987 Tamil romantic drama film directed by Ameerjan.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"The film features Murali and Seetha in lead roles.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S2\", \"text\": \"The film, produced by P. S. V. Hariharan, had musical score by Sampath Selvam and was released on 27 November 1987.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S3\", \"text\": \"The music director died before the release of the film.\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D7S0\", \"text\": \"Mohsen Eslamzadeh is an Iranian documentary filmmaker.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S1\", \"text\": \"He is the director of\\\" Alone Among The Taliban\\\".\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S2\", \"text\": \"This film has won the best documentary award at the 44th Athens International Film and Video Festival in the United States.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S3\", \"text\": \"This film has won the best documentary award at the 12th Marbella International Film Festival in Spain.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S4\", \"text\": \"This film has won the Shahid Avini Award offers.\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S0\", \"text\": \"El Fabricante de estrellas is a 1943 Argentine film directed by Manuel Romero.\", \"title\": \"El Fabricante de estrellas\"}, {\"source_id\": \"D9S0\", \"text\": \"Escándalo de medianoche is a 1923 Argentine black and white silent film.\", \"title\": \"Escándalo de medianoche\"}, {\"source_id\": \"D9S1\", \"text\": \"The film is starred by Felipe Farah, Amelia Mirel and José Pla\\\" Escándalo de medianoche\\\" is based on\\\" El sombrero de tres picos\\\", work of Pedro de Alarcón.\", \"title\": \"Escándalo de medianoche\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"2002\", \"relation\": \"year of date of death\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Sanjay Surkar\"}], \"note\": \"Source D6S0 gives Sanjay Surkar's death date as 27 September 2002, so the year is 2002.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director died later, Gharabaher or Escándalo De Estrellas?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Querelle\"}, {\"source_id\": \"D0S1\", \"title\": \"Querelle\"}, {\"source_id\": \"D1S0\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S1\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S2\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S3\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S4\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D1S5\", \"title\": \"Ismael Rodríguez\"}, {\"source_id\": \"D2S0\", \"title\": \"Escándalo de estrellas\"}, {\"source_id\": \"D2S1\", \"title\": \"Escándalo de estrellas\"}, {\"source_id\": \"D3S0\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D3S1\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D3S2\", \"title\": \"Le Masque de la Méduse\"}, {\"source_id\": \"D4S0\", \"title\": \"Gharabaher\"}, {\"source_id\": \"D4S1\", \"title\": \"Gharabaher\"}, {\"source_id\": \"D4S2\", \"title\": \"Gharabaher\"}, {\"source_id\": \"D5S0\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S2\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D5S3\", \"title\": \"Thulasi (1987 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"Sanjay Surkar\"}, {\"source_id\": \"D6S1\", \"title\": \"Sanjay Surkar\"}, {\"source_id\": \"D6S2\", \"title\": \"Sanjay Surkar\"}, {\"source_id\": \"D7S0\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S1\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S2\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S3\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D7S4\", \"title\": \"Mohsen Eslamzadeh\"}, {\"source_id\": \"D8S0\", \"title\": \"El Fabricante de estrellas\"}, {\"source_id\": \"D9S0\", \"title\": \"Escándalo de medianoche\"}, {\"source_id\": \"D9S1\", \"title\": \"Escándalo de medianoche\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

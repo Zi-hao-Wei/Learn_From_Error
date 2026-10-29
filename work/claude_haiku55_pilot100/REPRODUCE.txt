@@ -1,0 +1,29 @@
+Claude Haiku 5.5 pilot, 100 questions (pilot100-v1)
+
+See REPORT.md for the full setup, results and analysis.
+
+Replay (Python 3.12/3.13)
+  python setup_camel.py
+  python run_pilot100_claude.py      # replays cached calls in pilot100/calls
+  This regenerates pilot100/all_results.json (committed only as all_results.json.gz,
+  because the raw file is 87 MB). It is not a new independent model run.
+
+Fresh samples
+  Start a new run directory containing only frozen_subset.json, frozen_protocol.json
+  and protocol_deviations.json, and point RUN in run_pilot100_claude.py at it.
+  Needs a logged-in Claude Code CLI (`claude`); ANTHROPIC_API_KEY is removed from the
+  environment so calls use the Claude subscription. CLAUDE_MODEL selects the model.
+  check_claude.py makes one tiny test call. Fresh runs consume subscription quota;
+  if the 5-hour limit is hit, rerun the same command after it resets.
+
+Regenerating the subset
+  pip install pyarrow; python prepare_pilot100.py
+  Reads ../smoke/dev.parquet and ../smoke/pilot24/frozen_subset.json. Refuses to
+  overwrite an existing pilot100/frozen_subset.json.
+
+Differences from work/smoke/run_pilot24.py
+  Model backend (Claude Code CLI + claude-haiku-5-5), true year scrubbed from the
+  forwarded Reader note on injected runs, quote-only answers count as empty,
+  100 questions (34/16/50) excluding pilot24 questions and people, 3 proposals per
+  optimizer, and an intermediate false-fact adoption tie-break in validation
+  selection. Details in pilot100/protocol_deviations.json.

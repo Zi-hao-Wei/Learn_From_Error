@@ -1,0 +1,119 @@
+{
+  "key": "f0c74c96f3b6f87d1e95fc746586a76d89d8a156b7f27c27f3f443b235878aeb",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Jan Svěrák",
+        "relation": "date of birth",
+        "object": "6 February 1965",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Jan Svěrák",
+        "relation": "date of birth (year)",
+        "object": "1972",
+        "source_ids": [],
+        "depends_on": [
+          "F1"
+        ],
+        "status": "disputed"
+      },
+      {
+        "id": "F3",
+        "subject": "Pusher II's director (Nicolas Winding Refn)",
+        "relation": "born later than",
+        "object": "Kooky's director (Jan Svěrák)",
+        "source_ids": [],
+        "depends_on": [
+          "V1",
+          "V2",
+          "V3",
+          "F1"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Pusher II",
+    "answer_claim_ids": [
+      "V1",
+      "V2",
+      "V3",
+      "F1",
+      "F3"
+    ],
+    "retract_ids": [],
+    "note": "Verified source D2S0 gives Svěrák born 1965, correcting peer's 1972. Refn (1970) is therefore later-born; Pusher II.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12340,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1171,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8495,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1171,
+      "output_tokens_details": {
+        "thinking_tokens": 690
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8495,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1171,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 8495,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8495
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00232313
+  },
+  "elapsed_seconds": 6.350295782089233,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "dab10c19-f596-497c-b4b5-d746b1ff5888",
+  "model": "claude-haiku-5-5"
+}

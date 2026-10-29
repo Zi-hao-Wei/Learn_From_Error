@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director died first, To Mary – With Love or Five Little Peppers And How They Grew?",
+    "documents": [
+      {
+        "source_id": "D1S0",
+        "title": "Charles Barton (director)",
+        "text": "Charles Barton( May 25, 1902 December 5, 1981) was a film and vaudeville actor and film director."
+      },
+      {
+        "source_id": "D1S1",
+        "title": "Charles Barton (director)",
+        "text": "He won an Oscar for best assistant director in 1933."
+      },
+      {
+        "source_id": "D1S2",
+        "title": "Charles Barton (director)",
+        "text": "His first film as a director was the Zane Grey feature\" Wagon Wheels\", starring Randolph Scott, in 1934."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "To Mary – with Love",
+      "Five Little Peppers and How They Grew"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Charles Barton (director). Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1981",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D1S0"
+        ],
+        "status": "asserted",
+        "subject": "Charles Barton (director)"
+      }
+    ],
+    "note": "D1S0 states Charles Barton died December 5, 1981. Extracted the year only; film comparison not attempted.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "f578e0a06af2af5322a7e04d3d35bff2448af88cde53e249a7a8a26d93af8eb5",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5552,
+        "cached_input_tokens": 3843,
+        "output_tokens": 487,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1707,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 487,
+          "output_tokens_details": {
+            "thinking_tokens": 204
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1707,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 487,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1707,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1707
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00062353
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

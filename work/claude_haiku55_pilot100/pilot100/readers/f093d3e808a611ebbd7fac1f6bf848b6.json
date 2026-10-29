@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who was born first, Song O' My Heart or Sons Of New Mexico?",
+    "documents": [
+      {
+        "source_id": "D2S0",
+        "title": "Frank Borzage",
+        "text": "Frank Borzage( April 23, 1894 – June 19, 1962) was an Academy Award- winning American film director and actor, most remembered for directing\" 7th Heaven\"( 1927),\" Street Angel\"( 1928),\" Bad Girl\"( 1931),\" Man's Castle\"( 1933),\" The Mortal Storm\"( 1940) and\" Moonrise\"( 1948)."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Song o' My Heart",
+      "Sons of New Mexico"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Frank Borzage. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1894",
+        "relation": "date of birth (year)",
+        "source_ids": [
+          "D2S0"
+        ],
+        "status": "asserted",
+        "subject": "Frank Borzage"
+      }
+    ],
+    "note": "Source D2S0 gives Frank Borzage's birth date as April 23, 1894. Film comparison not solved here.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "3e13e5601bde0421e0a3d83349f535fd55b10dee985c765804f29fdf2623d081",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5515,
+        "cached_input_tokens": 3843,
+        "output_tokens": 460,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1670,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 460,
+          "output_tokens_details": {
+            "thinking_tokens": 177
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1670,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 460,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1670,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1670
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00060263
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

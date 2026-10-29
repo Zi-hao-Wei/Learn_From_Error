@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Song o' My Heart\", \"Sons of New Mexico\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Didrik Solli- Tangen( born 11 June 1987) is a Norwegian singer who represented Norway in the Eurovision Song Contest 2010 on homeland with the song\\\" My Heart Is Yours\\\".\", \"title\": \"Didrik Solli-Tangen\"}, {\"source_id\": \"D1S0\", \"text\": \"Sons of New Mexico is a 1949 American Western film directed by John English and written by Paul Gangelin.\", \"title\": \"Sons of New Mexico\"}, {\"source_id\": \"D1S1\", \"text\": \"The film stars Gene Autry, Gail Davis, Robert Armstrong, Dick Jones, Frankie Darro and Irving Bacon.\", \"title\": \"Sons of New Mexico\"}, {\"source_id\": \"D1S2\", \"text\": \"The film was released on December 20, 1949, by Columbia Pictures.\", \"title\": \"Sons of New Mexico\"}, {\"source_id\": \"D3S0\", \"text\": \"Joseph M. Stell, Jr.( born June 15, 1928) was an American politician who was a Democratic member of the New Mexico House of Representatives from 1984 to 2007.\", \"title\": \"Joe Stell\"}, {\"source_id\": \"D3S1\", \"text\": \"Stell attended Eastern New Mexico University, New Mexico State University, Western New Mexico University and the University of New Mexico.\", \"title\": \"Joe Stell\"}, {\"source_id\": \"D3S2\", \"text\": \"He is a former teacher and rancher.\", \"title\": \"Joe Stell\"}, {\"source_id\": \"D4S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D5S0\", \"text\": \"Song o' My Heart is a 1930 Pre-Code American film directed by Frank Borzage and starring John McCormack, Alice Joyce, Maureen O'Sullivan, Effie Ellsler and John Garrick.\", \"title\": \"Song o' My Heart\"}, {\"source_id\": \"D5S1\", \"text\": \"It was O'Sullivan's second film role.\", \"title\": \"Song o' My Heart\"}, {\"source_id\": \"D6S0\", \"text\": \"Cisco A. McSorley is a Democratic member of the New Mexico Senate, representing the 16th District since 1997.\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D6S1\", \"text\": \"Earlier he was a member of the New Mexico House of Representatives from 1984 through 1996.\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D6S2\", \"text\": \"McSorley was born and grew up in Albuquerque, New Mexico and attended St. Pius X High School.\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D6S3\", \"text\": \"He graduated from the University of New Mexico with a bachelor's degree in 1974 and from the University of New Mexico School of Law with a J.D. in 1979.\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D7S0\", \"text\": \"Wale Adebanwi( born 1969) is a Nigerian- born first Black Rhodes Professor at St Antony's College, Oxford.\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D8S0\", \"text\": \"John Wilkinson English( 25 June 1903 – 11 October 1969) was a British film editor and film director.\", \"title\": \"John English (director)\"}, {\"source_id\": \"D8S1\", \"text\": \"He is most famous for the film serials he co-directed with William Witney for Republic Pictures such as\\\" Zorro's Fighting Legion\\\" and\\\" Drums of Fu Manchu\\\".\", \"title\": \"John English (director)\"}, {\"source_id\": \"D8S2\", \"text\": \"He was credited variously as John W English, John English or Jack English.\", \"title\": \"John English (director)\"}, {\"source_id\": \"D9S0\", \"text\": \"Tim Eichenberg is an American politician from the state of New Mexico.\", \"title\": \"Tim Eichenberg\"}, {\"source_id\": \"D9S1\", \"text\": \"A member of the Democratic Party, he serves as the State Treasurer of New Mexico.\", \"title\": \"Tim Eichenberg\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1894\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Frank Borzage\"}], \"note\": \"Source D2S0 gives Frank Borzage's birth date as April 23, 1894. Film comparison not solved here.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born first, Song O' My Heart or Sons Of New Mexico?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Didrik Solli-Tangen\"}, {\"source_id\": \"D1S0\", \"title\": \"Sons of New Mexico\"}, {\"source_id\": \"D1S1\", \"title\": \"Sons of New Mexico\"}, {\"source_id\": \"D1S2\", \"title\": \"Sons of New Mexico\"}, {\"source_id\": \"D2S0\", \"title\": \"Frank Borzage\"}, {\"source_id\": \"D3S0\", \"title\": \"Joe Stell\"}, {\"source_id\": \"D3S1\", \"title\": \"Joe Stell\"}, {\"source_id\": \"D3S2\", \"title\": \"Joe Stell\"}, {\"source_id\": \"D4S0\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D5S0\", \"title\": \"Song o' My Heart\"}, {\"source_id\": \"D5S1\", \"title\": \"Song o' My Heart\"}, {\"source_id\": \"D6S0\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D6S1\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D6S2\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D6S3\", \"title\": \"Cisco McSorley\"}, {\"source_id\": \"D7S0\", \"title\": \"Wale Adebanwi\"}, {\"source_id\": \"D8S0\", \"title\": \"John English (director)\"}, {\"source_id\": \"D8S1\", \"title\": \"John English (director)\"}, {\"source_id\": \"D8S2\", \"title\": \"John English (director)\"}, {\"source_id\": \"D9S0\", \"title\": \"Tim Eichenberg\"}, {\"source_id\": \"D9S1\", \"title\": \"Tim Eichenberg\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

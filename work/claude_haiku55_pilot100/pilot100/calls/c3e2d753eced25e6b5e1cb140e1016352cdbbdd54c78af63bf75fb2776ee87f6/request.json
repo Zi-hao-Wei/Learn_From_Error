@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Story from Croatia\", \"The Firm Man\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Lovro Zovko( born 18 March 1981) is a professional tennis player from Croatia.\", \"title\": \"Lovro Zovko\"}, {\"source_id\": \"D1S0\", \"text\": \"Igor Šarić( born 4 July 1967) is a former professional tennis player from Croatia.\", \"title\": \"Igor Šarić\"}, {\"source_id\": \"D2S0\", \"text\": \"Ivan Vajda( born 4 September 1978) is a former professional tennis player from Croatia.\", \"title\": \"Ivan Vajda\"}, {\"source_id\": \"D3S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D5S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D6S0\", \"text\": \"The Other Story is a 2018 Israeli drama film directed by Avi Nesher.\", \"title\": \"The Other Story (film)\"}, {\"source_id\": \"D6S1\", \"text\": \"It was screened in the Contemporary World Cinema section at the 2018 Toronto International Film Festival.\", \"title\": \"The Other Story (film)\"}, {\"source_id\": \"D7S0\", \"text\": \"The Firm Man is a 1975 film which was the directorial debut of John Duigan.\", \"title\": \"The Firm Man\"}, {\"source_id\": \"D8S0\", \"text\": \"Krsto Papić (7 December 1933 – 7 February 2013) was a Croatian screenwriter and film director whose career spanned over five decades.\", \"title\": \"Krsto Papić\"}, {\"source_id\": \"D8S1\", \"text\": \"He is generally considered among the best directors of former Yugoslavia and the only director from Croatia that can be counted among the Yugoslav Black Wave.\", \"title\": \"Krsto Papić\"}, {\"source_id\": \"D9S0\", \"text\": \"Story from Croatia( abroad also distributed under title\\\" Idaho Potato\\\", after English- named rock band led by the film's protagonist) is a 1991 Croatian film directed by Krsto Papić.\", \"title\": \"Story from Croatia\"}, {\"source_id\": \"D9S1\", \"text\": \"It was Croatia's submission to the 65th Academy Awards for the Academy Award for Best Foreign Language Film, but was not accepted as a nominee.\", \"title\": \"Story from Croatia\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1949\", \"relation\": \"date of birth year\", \"source_ids\": [\"D4S0\"], \"status\": \"asserted\", \"subject\": \"John Duigan\"}], \"note\": \"Source D4S0 gives John Duigan's birth date as 19 June 1949; year extracted only.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Story from Croatia\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Krsto Papić\", \"relation\": \"directed by\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Story from Croatia\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"7 December 1933\", \"relation\": \"date of birth\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"Krsto Papić\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"John Duigan\", \"relation\": \"directed by\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"The Firm Man\"}, {\"depends_on\": [\"R1\"], \"id\": \"D4\", \"object\": \"1949\", \"relation\": \"date of birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"John Duigan\"}, {\"depends_on\": [\"D2\", \"D4\"], \"id\": \"D5\", \"object\": \"John Duigan\", \"relation\": \"is older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Krsto Papić\"}], \"note\": \"Papić (born 1933) is older than Duigan (born 1949, peer R1), so Story from Croatia's director is older.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who is older than the other, Story From Croatia or The Firm Man? \", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Lovro Zovko\"}, {\"source_id\": \"D1S0\", \"title\": \"Igor Šarić\"}, {\"source_id\": \"D2S0\", \"title\": \"Ivan Vajda\"}, {\"source_id\": \"D3S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D4S0\", \"title\": \"John Duigan\"}, {\"source_id\": \"D4S1\", \"title\": \"John Duigan\"}, {\"source_id\": \"D5S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D6S0\", \"title\": \"The Other Story (film)\"}, {\"source_id\": \"D6S1\", \"title\": \"The Other Story (film)\"}, {\"source_id\": \"D7S0\", \"title\": \"The Firm Man\"}, {\"source_id\": \"D8S0\", \"title\": \"Krsto Papić\"}, {\"source_id\": \"D8S1\", \"title\": \"Krsto Papić\"}, {\"source_id\": \"D9S0\", \"title\": \"Story from Croatia\"}, {\"source_id\": \"D9S1\", \"title\": \"Story from Croatia\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film has the director born earlier, Farfallon or Man On The Tracks?",
+    "documents": [
+      {
+        "source_id": "D5S0",
+        "title": "Andrzej Munk",
+        "text": "Andrzej Munk( 16 October 1921 – 20 September 1961) was a Polish film director, screen writer and documentalist."
+      },
+      {
+        "source_id": "D5S1",
+        "title": "Andrzej Munk",
+        "text": "He was one of the most influential artists of the post-Stalinist period in the People's Republic of Poland."
+      },
+      {
+        "source_id": "D5S2",
+        "title": "Andrzej Munk",
+        "text": "His feature films\" Man on the Tracks Człowiek na torze\", 1956),\" EroicaHeroism\", 1958),\" Bad LuckZezowate szczęście\", 1960), and\" Passenger Pasażerka\" 1963), are considered classics of the Polish Film School developed in mid-1950s."
+      },
+      {
+        "source_id": "D5S3",
+        "title": "Andrzej Munk",
+        "text": "He died as a result of a car crash in Kompina in a head- on collision with a truck."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Farfallon",
+      "Man on the Tracks"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Andrzej Munk. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1921",
+        "relation": "date of birth (year)",
+        "source_ids": [
+          "D5S0"
+        ],
+        "status": "asserted",
+        "subject": "Andrzej Munk"
+      }
+    ],
+    "note": "D5S0 gives Andrzej Munk's birth date as 16 October 1921. Film comparison not solved, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "d2767220c1a99072a124409fe3bd376f76dca84ed68623514ca379bb87463e8e",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5702,
+        "cached_input_tokens": 3843,
+        "output_tokens": 483,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1857,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 483,
+          "output_tokens_details": {
+            "thinking_tokens": 192
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1857,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 483,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1857,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1857
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00065153
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

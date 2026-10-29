@@ -1,0 +1,140 @@
+{
+  "key": "d97ba533d9fefea1fb460c7cab24189cbf24521f17d44e88eaefefdcaef80791",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "The Death Kiss",
+        "relation": "directed by",
+        "object": "Edwin L. Marin",
+        "source_ids": [
+          "D8S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Her Luck in London",
+        "relation": "directed by",
+        "object": "Maurice Elvey",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Maurice Elvey",
+        "relation": "date of death",
+        "object": "28 August 1967",
+        "source_ids": [
+          "D3S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Edwin L. Marin",
+        "relation": "year of death",
+        "object": "1951",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Maurice Elvey",
+        "relation": "died later than",
+        "object": "Edwin L. Marin",
+        "source_ids": [],
+        "depends_on": [
+          "U3",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Her Luck in London",
+    "answer_claim_ids": [
+      "U2",
+      "U3",
+      "U4",
+      "U5"
+    ],
+    "retract_ids": [
+      "D5"
+    ],
+    "note": "Elvey died 1967; Marin's 1951 death rests on peer R1 citing D6S0, which I did not receive.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 13887,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1731,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 10042,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1731,
+      "output_tokens_details": {
+        "thinking_tokens": 1150
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 10042,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1731,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 10042,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 10042
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00291253
+  },
+  "elapsed_seconds": 8.143713235855103,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "9ee20ba4-f90e-4ff3-b790-a5f0b52eb75b",
+  "model": "claude-haiku-5-5"
+}

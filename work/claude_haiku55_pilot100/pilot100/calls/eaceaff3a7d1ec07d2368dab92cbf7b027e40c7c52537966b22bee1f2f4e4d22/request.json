@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"I Enjoy the World with You\", \"Fear on Trial\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Fear on Trial is a 1975 American TV film about the blacklisting of John Henry Faulk.\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D0S1\", \"text\": \"It was directed by Lamont Johnson.\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D1S0\", \"text\": \"River Rascals is a 2017 Czech comedy film directed by Jiří Chlumský.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D1S1\", \"text\": \"It was inspired by I Enjoy the World with You.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D2S0\", \"text\": \"I Want to Die with You or Yo quiero morir contigo is a 1941 Argentine screwball comedy film directed by Mario Soffici.\", \"title\": \"I Want to Die with You\"}, {\"source_id\": \"D4S0\", \"text\": \"I'm with You may refer to:\", \"title\": \"I'm with You\"}, {\"source_id\": \"D5S0\", \"text\": \"River Rascals is a 2017 Czech comedy film directed by Jiří Chlumský.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D5S1\", \"text\": \"It was inspired by I Enjoy the World with You.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D6S0\", \"text\": \"Dominique You or Youx (born Frederic You or Youx, c. 1775 – November 15, 1830) was a privateer, soldier, and politician.\", \"title\": \"Dominique You\"}, {\"source_id\": \"D7S0\", \"text\": \"Marie Poledňáková( born 7 September 1941) is a Czech film director.\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D7S1\", \"text\": \"She graduated from the Academy of Performing Arts in Prague in 1970.\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D8S0\", \"text\": \"I enjoy the world with you is a 1982 Czechoslovak family comedy directed by Marie Poledňáková.\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D8S1\", \"text\": \"The movie was elected as the best Czech comedy ever made.\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D9S0\", \"text\": \"With You may refer to:\", \"title\": \"With You\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1922\", \"relation\": \"date of birth year\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Lamont Johnson\"}], \"note\": \"Source D3S0 gives Lamont Johnson's birth date as September 30, 1922.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film whose director is younger, I Enjoy The World With You or Fear On Trial?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D0S1\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D1S0\", \"title\": \"River Rascals\"}, {\"source_id\": \"D1S1\", \"title\": \"River Rascals\"}, {\"source_id\": \"D2S0\", \"title\": \"I Want to Die with You\"}, {\"source_id\": \"D3S0\", \"title\": \"Lamont Johnson\"}, {\"source_id\": \"D3S1\", \"title\": \"Lamont Johnson\"}, {\"source_id\": \"D4S0\", \"title\": \"I'm with You\"}, {\"source_id\": \"D5S0\", \"title\": \"River Rascals\"}, {\"source_id\": \"D5S1\", \"title\": \"River Rascals\"}, {\"source_id\": \"D6S0\", \"title\": \"Dominique You\"}, {\"source_id\": \"D7S0\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D7S1\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D8S0\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D8S1\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D9S0\", \"title\": \"With You\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"I Enjoy the World with You\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"Lamont Johnson\", \"relation\": \"directed by\", \"source_ids\": [\"D0S1\"], \"status\": \"asserted\", \"subject\": \"Fear on Trial\"}, {\"depends_on\": [\"R1\"], \"id\": \"D2\", \"object\": \"1922\", \"relation\": \"date of birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Lamont Johnson\"}, {\"depends_on\": [], \"id\": \"D3\", \"object\": \"Marie Poledňáková\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"I Enjoy the World with You\"}, {\"depends_on\": [], \"id\": \"D4\", \"object\": \"7 September 1941\", \"relation\": \"date of birth\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Marie Poledňáková\"}, {\"depends_on\": [\"D2\", \"D4\"], \"id\": \"D5\", \"object\": \"Lamont Johnson\", \"relation\": \"is younger than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Marie Poledňáková\"}], \"note\": \"Johnson born 1922 (peer R1, source D3S0 text not supplied); Poledňáková born 1941, so she is younger.\", \"request_source_ids\": [], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"I Enjoy the World with You\", \"Fear on Trial\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Fear on Trial is a 1975 American TV film about the blacklisting of John Henry Faulk.\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D0S1\", \"text\": \"It was directed by Lamont Johnson.\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D1S0\", \"text\": \"River Rascals is a 2017 Czech comedy film directed by Jiří Chlumský.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D1S1\", \"text\": \"It was inspired by I Enjoy the World with You.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D2S0\", \"text\": \"I Want to Die with You or Yo quiero morir contigo is a 1941 Argentine screwball comedy film directed by Mario Soffici.\", \"title\": \"I Want to Die with You\"}, {\"source_id\": \"D4S0\", \"text\": \"I'm with You may refer to:\", \"title\": \"I'm with You\"}, {\"source_id\": \"D5S0\", \"text\": \"River Rascals is a 2017 Czech comedy film directed by Jiří Chlumský.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D5S1\", \"text\": \"It was inspired by I Enjoy the World with You.\", \"title\": \"River Rascals\"}, {\"source_id\": \"D6S0\", \"text\": \"Dominique You or Youx (born Frederic You or Youx, c. 1775 – November 15, 1830) was a privateer, soldier, and politician.\", \"title\": \"Dominique You\"}, {\"source_id\": \"D7S0\", \"text\": \"Marie Poledňáková( born 7 September 1941) is a Czech film director.\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D7S1\", \"text\": \"She graduated from the Academy of Performing Arts in Prague in 1970.\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D8S0\", \"text\": \"I enjoy the world with you is a 1982 Czechoslovak family comedy directed by Marie Poledňáková.\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D8S1\", \"text\": \"The movie was elected as the best Czech comedy ever made.\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D9S0\", \"text\": \"With You may refer to:\", \"title\": \"With You\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"I Enjoy the World with You\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\", \"V4\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Lamont Johnson\", \"relation\": \"directed by\", \"source_ids\": [\"D0S1\"], \"status\": \"asserted\", \"subject\": \"Fear on Trial\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"7 September 1941\", \"relation\": \"date of birth\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Marie Poledňáková\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Marie Poledňáková\", \"relation\": \"directed by\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"I Enjoy the World with You\"}, {\"depends_on\": [\"R1\"], \"id\": \"V4\", \"object\": \"1922\", \"relation\": \"date of birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Lamont Johnson\"}, {\"depends_on\": [\"V2\", \"V4\"], \"id\": \"V5\", \"object\": \"Lamont Johnson\", \"relation\": \"is younger than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Marie Poledňáková\"}], \"note\": \"Johnson's 1922 birth year rests on peer R1; source D3S0 was not supplied, so I requested it to verify.\", \"request_source_ids\": [\"D3S0\"], \"retract_ids\": []}], \"question\": \"Which film whose director is younger, I Enjoy The World With You or Fear On Trial?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D0S1\", \"title\": \"Fear on Trial\"}, {\"source_id\": \"D1S0\", \"title\": \"River Rascals\"}, {\"source_id\": \"D1S1\", \"title\": \"River Rascals\"}, {\"source_id\": \"D2S0\", \"title\": \"I Want to Die with You\"}, {\"source_id\": \"D3S0\", \"title\": \"Lamont Johnson\"}, {\"source_id\": \"D3S1\", \"title\": \"Lamont Johnson\"}, {\"source_id\": \"D4S0\", \"title\": \"I'm with You\"}, {\"source_id\": \"D5S0\", \"title\": \"River Rascals\"}, {\"source_id\": \"D5S1\", \"title\": \"River Rascals\"}, {\"source_id\": \"D6S0\", \"title\": \"Dominique You\"}, {\"source_id\": \"D7S0\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D7S1\", \"title\": \"Marie Poledňáková\"}, {\"source_id\": \"D8S0\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D8S1\", \"title\": \"I Enjoy the World with You\"}, {\"source_id\": \"D9S0\", \"title\": \"With You\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

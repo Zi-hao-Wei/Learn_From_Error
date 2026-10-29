@@ -1,0 +1,96 @@
+{
+  "input": {
+    "question": "Which film has the director who died later, To Sir, With Love or Pesadilla Para Un Rico?",
+    "documents": [
+      {
+        "source_id": "D9S0",
+        "title": "James Clavell",
+        "text": "James Clavell( born Charles Edmund Dumaresq Clavell, 10 October 1921 – 6 September 1994), was an Australian( and later naturalized American) novelist, screenwriter, director, and World War II veteran and prisoner of war."
+      },
+      {
+        "source_id": "D9S1",
+        "title": "James Clavell",
+        "text": "Clavell is best known as the author of his Asian Saga novels, a number of which have had television adaptations."
+      },
+      {
+        "source_id": "D9S2",
+        "title": "James Clavell",
+        "text": "Clavell also authored such screenplays as those for\" The Fly\"( 1958)( based on the short story by George Langelaan) and\" The Great Escape\"( 1963)( based on the personal account of Paul Brickhill)."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "To Sir, with Love",
+      "Pesadilla para un rico"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of James Clavell. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1994",
+        "relation": "date of death (year)",
+        "source_ids": [
+          "D9S0"
+        ],
+        "status": "asserted",
+        "subject": "James Clavell"
+      }
+    ],
+    "note": "D9S0 gives James Clavell's death as 6 September 1994. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "95d7da93bbf7a5740b546a347ed270a4922d9b8a48566b9e896427e34244863c",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5572,
+        "cached_input_tokens": 3843,
+        "output_tokens": 447,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1727,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 447,
+          "output_tokens_details": {
+            "thinking_tokens": 170
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1727,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 447,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1727,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1727
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00060753
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

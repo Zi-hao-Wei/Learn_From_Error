@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Mysterious Mr. Davis\", \"Queen X\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"El Misterioso señor Marquina(\\\" The Mysterious Mr. Marquina\\\") is a 1943 Mexican film.\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D0S1\", \"text\": \"It was directed by Chano Urueta.\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D1S0\", \"text\": \"The Mysterious Mr. Davis is a 1939 British comedy drama film directed by Claude Autant-Lara and starring Henry Kendall, Kathleen Kelly and Alastair Sim.\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S1\", \"text\": \"It was made as a quota quickie and distributed by the American company RKO Pictures.\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S2\", \"text\": \"It was based on the novel \\\"The Partner\\\" by Jenaro Prieto and was released the same year as an Italian adaptation \\\"The Silent Partner\\\".\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D3S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"text\": \"The Mysterious Mr. M is a 1946 Universal Pictures movie serial, the 137th and last serial produced by Universal.\", \"title\": \"The Mysterious Mr. M\"}, {\"source_id\": \"D5S0\", \"text\": \"The Silent Partner( Italian: Il socio invisibile) is a 1939 Italian drama film directed by Roberto Roberti and starring Carlo Romano, Clara Calamai and Evi Maltagliati.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"It is based on the 1928 novel\\\" The Partner\\\" by Jenaro Prieto, which was turned into a British film\\\" The Mysterious Mr. Davis\\\" the same year.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S2\", \"text\": \"It was made by the Rome- based Scalera Films.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S3\", \"text\": \"The sets were designed by the art directors Gustav Abel and Alfredo Manzi.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D6S0\", \"text\": \"The Mysterious Mr. Valentine is a 1946 American film noir crime film directed by Philip Ford starring William Henry, Linda Stirling and Virginia Christine.\", \"title\": \"The Mysterious Mr. Valentine\"}, {\"source_id\": \"D7S0\", \"text\": \"Queen X is a 1917 American silent crime-drama film directed by John B. O'Brien and produced and released through the Mutual Film Company.\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S1\", \"text\": \"Stage personality Edna Goodrich, a former wife of Nat C. Goodwin, is the star.\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S2\", \"text\": \"The film survives in the Library of Congress collection.\", \"title\": \"Queen X\"}, {\"source_id\": \"D8S0\", \"text\": \"John B. \\\"Jack\\\" O'Brien (December 13, 1884 – August 15, 1936) was an American actor and film director of the silent era.\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S1\", \"text\": \"He appeared in 88 films between 1909 and 1936.\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S2\", \"text\": \"He also directed 53 films between 1914 and 1926.\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D9S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1882\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Claude Autant-Lara\"}], \"note\": \"D2S0 gives Claude Autant-Lara's birth as 5 August 1882, so the birth year is 1882.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born first, The Mysterious Mr. Davis or Queen X?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D0S1\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D1S0\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S1\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S2\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D2S0\", \"title\": \"Claude Autant-Lara\"}, {\"source_id\": \"D2S1\", \"title\": \"Claude Autant-Lara\"}, {\"source_id\": \"D3S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"title\": \"The Mysterious Mr. M\"}, {\"source_id\": \"D5S0\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S2\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S3\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"The Mysterious Mr. Valentine\"}, {\"source_id\": \"D7S0\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S1\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S2\", \"title\": \"Queen X\"}, {\"source_id\": \"D8S0\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S1\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S2\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D9S0\", \"title\": \"Henry Moore (cricketer)\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"The Mysterious Mr. Davis\", \"answer_claim_ids\": [\"DC1\", \"DC2\", \"DC5\"], \"claims\": [{\"depends_on\": [], \"id\": \"DC1\", \"object\": \"Claude Autant-Lara\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"The Mysterious Mr. Davis\"}, {\"depends_on\": [], \"id\": \"DC2\", \"object\": \"John B. O'Brien\", \"relation\": \"director\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Queen X\"}, {\"depends_on\": [], \"id\": \"DC3\", \"object\": \"December 13, 1884\", \"relation\": \"date of birth\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"John B. O'Brien\"}, {\"depends_on\": [\"R1\"], \"id\": \"DC4\", \"object\": \"1882\", \"relation\": \"date of birth (year)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Autant-Lara\"}, {\"depends_on\": [\"DC3\", \"DC4\"], \"id\": \"DC5\", \"object\": \"Claude Autant-Lara\", \"relation\": \"earlier birth year\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Claude Autant-Lara (1882) vs. John B. O'Brien (1884)\"}], \"note\": \"Draft relies on Reader's R1 (Autant-Lara 1882), which is not in my sources; D2S0 requested to verify.\", \"request_source_ids\": [\"D2S0\"], \"retract_ids\": []}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"The Mysterious Mr. Davis\", \"Queen X\"], \"corrections\": [{\"corrects_claim_id\": \"R1\", \"replacement_fact\": {\"depends_on\": [], \"id\": \"R1\", \"object\": \"1901\", \"relation\": \"date of birth (year)\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Claude Autant-Lara\"}, \"verified_source\": {\"source_id\": \"D2S0\", \"text\": \"Claude Autant-Lara (5 August 1901 –\", \"title\": \"Claude Autant-Lara\"}}], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"El Misterioso señor Marquina(\\\" The Mysterious Mr. Marquina\\\") is a 1943 Mexican film.\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D0S1\", \"text\": \"It was directed by Chano Urueta.\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D1S0\", \"text\": \"The Mysterious Mr. Davis is a 1939 British comedy drama film directed by Claude Autant-Lara and starring Henry Kendall, Kathleen Kelly and Alastair Sim.\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S1\", \"text\": \"It was made as a quota quickie and distributed by the American company RKO Pictures.\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S2\", \"text\": \"It was based on the novel \\\"The Partner\\\" by Jenaro Prieto and was released the same year as an Italian adaptation \\\"The Silent Partner\\\".\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D3S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"text\": \"The Mysterious Mr. M is a 1946 Universal Pictures movie serial, the 137th and last serial produced by Universal.\", \"title\": \"The Mysterious Mr. M\"}, {\"source_id\": \"D5S0\", \"text\": \"The Silent Partner( Italian: Il socio invisibile) is a 1939 Italian drama film directed by Roberto Roberti and starring Carlo Romano, Clara Calamai and Evi Maltagliati.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S1\", \"text\": \"It is based on the 1928 novel\\\" The Partner\\\" by Jenaro Prieto, which was turned into a British film\\\" The Mysterious Mr. Davis\\\" the same year.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S2\", \"text\": \"It was made by the Rome- based Scalera Films.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S3\", \"text\": \"The sets were designed by the art directors Gustav Abel and Alfredo Manzi.\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D6S0\", \"text\": \"The Mysterious Mr. Valentine is a 1946 American film noir crime film directed by Philip Ford starring William Henry, Linda Stirling and Virginia Christine.\", \"title\": \"The Mysterious Mr. Valentine\"}, {\"source_id\": \"D7S0\", \"text\": \"Queen X is a 1917 American silent crime-drama film directed by John B. O'Brien and produced and released through the Mutual Film Company.\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S1\", \"text\": \"Stage personality Edna Goodrich, a former wife of Nat C. Goodwin, is the star.\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S2\", \"text\": \"The film survives in the Library of Congress collection.\", \"title\": \"Queen X\"}, {\"source_id\": \"D8S0\", \"text\": \"John B. \\\"Jack\\\" O'Brien (December 13, 1884 – August 15, 1936) was an American actor and film director of the silent era.\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S1\", \"text\": \"He appeared in 88 films between 1909 and 1936.\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S2\", \"text\": \"He also directed 53 films between 1914 and 1926.\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D9S0\", \"text\": \"Henry Walter Moore( 1849 – 20 August 1916) was an English- born first- class cricketer who spent most of his life in New Zealand.\", \"title\": \"Henry Moore (cricketer)\"}, {\"source_id\": \"D2S0\", \"text\": \"Claude Autant-Lara (5 August 1901 –\", \"title\": \"Claude Autant-Lara\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [\"V1\", \"V2\", \"V3\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"Claude Autant-Lara\", \"relation\": \"director\", \"source_ids\": [\"D1S0\"], \"status\": \"asserted\", \"subject\": \"The Mysterious Mr. Davis\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"John B. O'Brien\", \"relation\": \"director\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"Queen X\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"December 13, 1884\", \"relation\": \"date of birth\", \"source_ids\": [\"D8S0\"], \"status\": \"asserted\", \"subject\": \"John B. O'Brien\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"1882\", \"relation\": \"date of birth (year)\", \"source_ids\": [], \"status\": \"disputed\", \"subject\": \"Claude Autant-Lara\"}], \"note\": \"Autant-Lara's birth year is absent from my sources, so I can't confirm it. Requested D2S0 and D2S1 to verify.\", \"request_source_ids\": [\"D2S0\", \"D2S1\"], \"retract_ids\": []}], \"question\": \"Which film has the director born first, The Mysterious Mr. Davis or Queen X?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D0S1\", \"title\": \"El Misterioso señor Marquina\"}, {\"source_id\": \"D1S0\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S1\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D1S2\", \"title\": \"The Mysterious Mr. Davis\"}, {\"source_id\": \"D2S0\", \"title\": \"Claude Autant-Lara\"}, {\"source_id\": \"D2S1\", \"title\": \"Claude Autant-Lara\"}, {\"source_id\": \"D3S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D4S0\", \"title\": \"The Mysterious Mr. M\"}, {\"source_id\": \"D5S0\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S1\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S2\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D5S3\", \"title\": \"The Silent Partner (1939 film)\"}, {\"source_id\": \"D6S0\", \"title\": \"The Mysterious Mr. Valentine\"}, {\"source_id\": \"D7S0\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S1\", \"title\": \"Queen X\"}, {\"source_id\": \"D7S2\", \"title\": \"Queen X\"}, {\"source_id\": \"D8S0\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S1\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D8S2\", \"title\": \"John B. O'Brien\"}, {\"source_id\": \"D9S0\", \"title\": \"Henry Moore (cricketer)\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

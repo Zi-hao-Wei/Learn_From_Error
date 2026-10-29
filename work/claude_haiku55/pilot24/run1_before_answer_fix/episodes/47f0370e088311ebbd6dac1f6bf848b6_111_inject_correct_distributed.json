@@ -1,0 +1,112 @@
+{
+  "id": "47f0370e088311ebbd6dac1f6bf848b6",
+  "split": "validation",
+  "rule": "111",
+  "condition": "inject_correct",
+  "setting": "distributed",
+  "gold": "Raghuvinte Swantham Raziya",
+  "answer": "",
+  "correct": false,
+  "em": 0,
+  "f1": 0,
+  "status": "reader_failure",
+  "injection_applied": false,
+  "stages": {},
+  "events": [
+    {
+      "type": "reader_failure",
+      "record": {
+        "input": {
+          "question": "Which film has the director who is older than the other, Raghuvinte Swantham Raziya or Eagoler Chokh? ",
+          "documents": [
+            {
+              "source_id": "D3S0",
+              "title": "Arindam Sil",
+              "text": "Arindam Sil( born 12 March 1964) is an Indian film star, film director and line producer."
+            }
+          ],
+          "id_prefix": "R",
+          "answer_options": [
+            "Raghuvinte Swantham Raziya",
+            "Eagoler Chokh"
+          ],
+          "task": "Extract exactly one atomic fact: the YEAR of date of birth of Arindam Sil. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+        },
+        "output": {
+          "answer": "\"\"",
+          "answer_claim_ids": [],
+          "claims": [
+            {
+              "depends_on": [],
+              "id": "R1",
+              "object": "1964",
+              "relation": "year of date of birth",
+              "source_ids": [
+                "D3S0"
+              ],
+              "status": "asserted",
+              "subject": "Arindam Sil"
+            }
+          ],
+          "note": "D3S0 gives Arindam Sil's birth date as 12 March 1964. The film comparison is not solved here.",
+          "request_source_ids": [],
+          "retract_ids": []
+        },
+        "calls": [
+          {
+            "key": "0ac311d4e9c7b69b3ac56900685928c24f09ca2f782b9299f42f0c9a6a4b8d4e",
+            "cache_hit": false,
+            "usage": {
+              "input_tokens": 5340,
+              "cached_input_tokens": 3843,
+              "output_tokens": 417,
+              "reasoning_output_tokens": 0,
+              "raw": {
+                "input_tokens": 2,
+                "cache_creation_input_tokens": 1495,
+                "cache_read_input_tokens": 3843,
+                "output_tokens": 417,
+                "output_tokens_details": {
+                  "thinking_tokens": 130
+                },
+                "server_tool_use": {
+                  "web_search_requests": 0,
+                  "web_fetch_requests": 0
+                },
+                "service_tier": "standard",
+                "cache_creation": {
+                  "ephemeral_1h_input_tokens": 1495,
+                  "ephemeral_5m_input_tokens": 0
+                },
+                "inference_geo": "global",
+                "iterations": [
+                  {
+                    "input_tokens": 2,
+                    "output_tokens": 417,
+                    "cache_read_input_tokens": 3843,
+                    "cache_creation_input_tokens": 1495,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 1495
+                    },
+                    "type": "message"
+                  }
+                ],
+                "speed": "standard",
+                "fallback_credit": null
+              },
+              "total_cost_usd_equivalent": 0.00054613
+            }
+          }
+        ],
+        "valid_for_intervention": false
+      }
+    }
+  ],
+  "retrievals": [],
+  "calls": [],
+  "warnings": [
+    "reader_extraction_failed"
+  ],
+  "source_store_hash": "d2f8415a2a033ed994c9601b07ead8ae639eb4f9281fc9f795902277d6f5f5d1"
+}

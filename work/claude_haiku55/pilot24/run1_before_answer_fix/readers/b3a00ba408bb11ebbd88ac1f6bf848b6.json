@@ -1,0 +1,116 @@
+{
+  "input": {
+    "question": "Which film has the director died earlier, Frankenstein 90 or Messenger Of Death?",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "Alain Jessua",
+        "text": "Alain Jessua( 16 January 1932 – 30 November 2017) was a French film director and screenwriter."
+      },
+      {
+        "source_id": "D4S1",
+        "title": "Alain Jessua",
+        "text": "He directed ten films between 1956 and 1997."
+      },
+      {
+        "source_id": "D4S2",
+        "title": "Alain Jessua",
+        "text": "He worked as assistant director for Jacques Becker on the set of\" Casque d'or\", with Max Ophüls for\" Madame de ...\" and\" Lola Montès\" and with Marcel Carné on\" WastelandLéon la lune\" his first short film won the influential Prix Jean Vigo in 1957."
+      },
+      {
+        "source_id": "D4S3",
+        "title": "Alain Jessua",
+        "text": "He directed first feature film in 1963\" La vie à l'envers\" that won Best First Film at Venice Film Festival, in 1964."
+      },
+      {
+        "source_id": "D4S4",
+        "title": "Alain Jessua",
+        "text": "His 1967 film\" Jeu de massacre\" was entered into the 1967 Cannes Film Festival, where it won the award for Best Screenplay."
+      },
+      {
+        "source_id": "D4S5",
+        "title": "Alain Jessua",
+        "text": "His 1979 film\" The Dogs\" was entered into the 11th Moscow International Film Festival."
+      },
+      {
+        "source_id": "D4S6",
+        "title": "Alain Jessua",
+        "text": "In 1984 Alain Jessua directed\" Frankenstein 90\", freely inspired by Mary Shelley's book, with Eddy Mitchell in the role of the creature."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Frankenstein 90",
+      "Messenger of Death"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Alain Jessua. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "2017",
+        "relation": "year of death",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "Alain Jessua"
+      }
+    ],
+    "note": "D4S0 gives Alain Jessua's dates as 16 January 1932 – 30 November 2017, so the death year is 2017.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "aa42a65282235b03da8c2832b82515ae7b4088e586964eef2284f664e638b574",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5929,
+        "cached_input_tokens": 3843,
+        "output_tokens": 515,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 2084,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 515,
+          "output_tokens_details": {
+            "thinking_tokens": 226
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 2084,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 515,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 2084,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 2084
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.0007129300000000001
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

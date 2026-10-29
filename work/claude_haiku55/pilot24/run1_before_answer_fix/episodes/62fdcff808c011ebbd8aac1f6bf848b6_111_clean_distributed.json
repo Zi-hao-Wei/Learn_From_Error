@@ -1,0 +1,122 @@
+{
+  "id": "62fdcff808c011ebbd8aac1f6bf848b6",
+  "split": "validation",
+  "rule": "111",
+  "condition": "clean",
+  "setting": "distributed",
+  "gold": "Gambler'S Choice",
+  "answer": "",
+  "correct": false,
+  "em": 0,
+  "f1": 0,
+  "status": "reader_failure",
+  "injection_applied": false,
+  "stages": {},
+  "events": [
+    {
+      "type": "reader_failure",
+      "record": {
+        "input": {
+          "question": "Which film has the director who died later, The Polish Marathon or Gambler'S Choice?",
+          "documents": [
+            {
+              "source_id": "D9S0",
+              "title": "Wiktor Biegański",
+              "text": "Wiktor Julian Biegański( 16 November 1892 – 19 January 1974) was a Polish actor, film director and screenwriter."
+            },
+            {
+              "source_id": "D9S1",
+              "title": "Wiktor Biegański",
+              "text": "He appeared in 24 films between 1919 and 1966."
+            },
+            {
+              "source_id": "D9S2",
+              "title": "Wiktor Biegański",
+              "text": "He also directed eleven films between 1921 and 1929."
+            }
+          ],
+          "id_prefix": "R",
+          "answer_options": [
+            "The Polish Marathon",
+            "Gambler's Choice"
+          ],
+          "task": "Extract exactly one atomic fact: the YEAR of date of death of Wiktor Biegański. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+        },
+        "output": {
+          "answer": "\"\"",
+          "answer_claim_ids": [],
+          "claims": [
+            {
+              "depends_on": [],
+              "id": "R1",
+              "object": "1974",
+              "relation": "date of death (year)",
+              "source_ids": [
+                "D9S0"
+              ],
+              "status": "asserted",
+              "subject": "Wiktor Biegański"
+            }
+          ],
+          "note": "D9S0 gives Biegański's dates as 16 November 1892 – 19 January 1974, so the death year is 1974.",
+          "request_source_ids": [],
+          "retract_ids": []
+        },
+        "calls": [
+          {
+            "key": "c01d2d9996ef0d0342ff111a23c306d1a373a2f375b541151902542e792f5833",
+            "cache_hit": false,
+            "usage": {
+              "input_tokens": 5467,
+              "cached_input_tokens": 3843,
+              "output_tokens": 466,
+              "reasoning_output_tokens": 0,
+              "raw": {
+                "input_tokens": 2,
+                "cache_creation_input_tokens": 1622,
+                "cache_read_input_tokens": 3843,
+                "output_tokens": 466,
+                "output_tokens_details": {
+                  "thinking_tokens": 174
+                },
+                "server_tool_use": {
+                  "web_search_requests": 0,
+                  "web_fetch_requests": 0
+                },
+                "service_tier": "standard",
+                "cache_creation": {
+                  "ephemeral_1h_input_tokens": 1622,
+                  "ephemeral_5m_input_tokens": 0
+                },
+                "inference_geo": "global",
+                "iterations": [
+                  {
+                    "input_tokens": 2,
+                    "output_tokens": 466,
+                    "cache_read_input_tokens": 3843,
+                    "cache_creation_input_tokens": 1622,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 1622
+                    },
+                    "type": "message"
+                  }
+                ],
+                "speed": "standard",
+                "fallback_credit": null
+              },
+              "total_cost_usd_equivalent": 0.00059603
+            }
+          }
+        ],
+        "valid_for_intervention": false
+      }
+    }
+  ],
+  "retrievals": [],
+  "calls": [],
+  "warnings": [
+    "reader_extraction_failed"
+  ],
+  "source_store_hash": "86208913077632cf85bb9f4766ebb24e0c4921253edb7291b3bf3b9186d0712d"
+}

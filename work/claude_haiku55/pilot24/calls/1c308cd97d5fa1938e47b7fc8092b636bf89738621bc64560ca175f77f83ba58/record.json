@@ -1,0 +1,144 @@
+{
+  "key": "1c308cd97d5fa1938e47b7fc8092b636bf89738621bc64560ca175f77f83ba58",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "F1",
+        "subject": "Tonie Marshall",
+        "relation": "date of birth (year)",
+        "object": "1951",
+        "source_ids": [
+          "D5S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F2",
+        "subject": "Venus Beauty Institute",
+        "relation": "directed by",
+        "object": "Tonie Marshall",
+        "source_ids": [
+          "D8S2"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F3",
+        "subject": "I Come in Peace",
+        "relation": "directed by",
+        "object": "Craig R. Baxley",
+        "source_ids": [
+          "D7S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F4",
+        "subject": "Craig R. Baxley",
+        "relation": "date of birth",
+        "object": "October 20, 1949",
+        "source_ids": [
+          "D2S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "F5",
+        "subject": "Craig R. Baxley",
+        "relation": "born earlier than",
+        "object": "Tonie Marshall",
+        "source_ids": [],
+        "depends_on": [
+          "F1",
+          "F4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "I Come in Peace",
+    "answer_claim_ids": [
+      "F3",
+      "F4",
+      "F1",
+      "F5"
+    ],
+    "retract_ids": [
+      "V4",
+      "V5",
+      "R1",
+      "D104",
+      "D105"
+    ],
+    "note": "Marshall's verified 1951 birth year (D5S0) supersedes the stale 1947 premise; Baxley (1949) is born first.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 16449,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1146,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 12604,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1146,
+      "output_tokens_details": {
+        "thinking_tokens": 534
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 12604,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1146,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 12604,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 12604
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0031324300000000003
+  },
+  "elapsed_seconds": 6.255306959152222,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "4148334f-41e6-4bf0-91d4-c5461af797c6",
+  "model": "claude-haiku-5-5"
+}

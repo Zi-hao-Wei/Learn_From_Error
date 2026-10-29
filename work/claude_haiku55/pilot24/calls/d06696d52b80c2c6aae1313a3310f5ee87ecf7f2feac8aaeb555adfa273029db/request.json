@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reviewer in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Raghuvinte Swantham Raziya\", \"Eagoler Chokh\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Elliot Silverstein( born August 3, 1927, in Boston, Massachusetts) is an American director, who is best known for being the director of the movie\\\" Cat Ballou\\\"( 1965).\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D1S0\", \"text\": \"Scott Fox is a pornographic film director who is a member of the AVN Hall of Fame.\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D2S0\", \"text\": \"Logan Sandler is an American writer and director who is best known for his first feature film\\\" Live Cargo\\\".\", \"title\": \"Logan Sandler\"}, {\"source_id\": \"D4S0\", \"text\": \"Lakshmi Menon( born 19 May 1996) is an Indian film actress, who mainly appears in Tamil films.\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D4S1\", \"text\": \"After making her acting debut in a supporting role in the Malayalam film\\\" Raghuvinte Swantham Raziya\\\"( 2011), she played the female lead in her debut Tamil film\\\" Sundarapandian\\\" in 2012.\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D4S2\", \"text\": \"\\\" Sundarapandian\\\", as well as her next three Tamil releases, were commercial successes and she was labelled as\\\" the fastest rising star in Tamil cinema\\\" by Sify.\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D4S3\", \"text\": \"She received Tamil Nadu State Film Award for Best Actress for her roles in\\\" Sundarapandian\\\" and\\\" Kumki\\\".\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D5S0\", \"text\": \"Eagoler Chokh( Alternatively known as Goenda Shabor: Eagoler Chokh) is a 2016 Indian Bengali- language crime thriller film directed by Arindam Sil.\", \"title\": \"Eagoler Chokh\"}, {\"source_id\": \"D5S1\", \"text\": \"It is the sequel to 2015 film\\\" Ebar Shabor\\\" and the second installment of\\\" Goenda Shabor\\\" film series.\", \"title\": \"Eagoler Chokh\"}, {\"source_id\": \"D5S2\", \"text\": \"The film is based on a story of same name, written by Shirshendu Mukhopadhyay.\", \"title\": \"Eagoler Chokh\"}, {\"source_id\": \"D6S0\", \"text\": \"Vinayan( born 16 May 1960) is an Indian film director, screenwriter, producer, and lyricist, who works predominantly in Malayalam cinema and occasionally in Tamil cinema.\", \"title\": \"Vinayan\"}, {\"source_id\": \"D7S0\", \"text\": \"Dan Milne is a British actor/ director who is possibly best known for his role in\\\" EastEnders\\\".\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D8S0\", \"text\": \"Ben Palmer is a British film and television director who is known for being the director of\\\" Bo' Selecta\\\" and\\\" The Inbetweeners\\\".\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"text\": \"Raghuvinte Swantham Raziya is a 2011 Malayalam romantic drama film co-produced, co-written and directed by Vinayan, starring Spadikam George, Murali Krishnan, Meghana Raj, Gautham, Charuhasan and Thilakan in the lead roles.\", \"title\": \"Raghuvinte Swantham Raziya\"}, {\"source_id\": \"D9S1\", \"text\": \"The film tells a Hindu- Muslim love story.\", \"title\": \"Raghuvinte Swantham Raziya\"}], \"id_prefix\": \"V\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1964\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D3S0\"], \"status\": \"asserted\", \"subject\": \"Arindam Sil\"}], \"note\": \"D3S0 gives Arindam Sil's birth date as 12 March 1964. The film comparison is not solved here.\", \"request_source_ids\": [], \"retract_ids\": []}, {\"answer\": \"Raghuvinte Swantham Raziya\", \"answer_claim_ids\": [\"D1\", \"D2\", \"D3\", \"D4\", \"D5\"], \"claims\": [{\"depends_on\": [], \"id\": \"D1\", \"object\": \"16 May 1960\", \"relation\": \"date of birth\", \"source_ids\": [\"D6S0\"], \"status\": \"asserted\", \"subject\": \"Vinayan\"}, {\"depends_on\": [], \"id\": \"D2\", \"object\": \"Vinayan\", \"relation\": \"directed by\", \"source_ids\": [\"D9S0\"], \"status\": \"asserted\", \"subject\": \"Raghuvinte Swantham Raziya\"}, {\"depends_on\": [\"R1\"], \"id\": \"D3\", \"object\": \"1964\", \"relation\": \"year of date of birth\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Arindam Sil\"}, {\"depends_on\": [\"D1\", \"D3\"], \"id\": \"D4\", \"object\": \"Arindam Sil\", \"relation\": \"older than\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Vinayan\"}, {\"depends_on\": [], \"id\": \"D5\", \"object\": \"Arindam Sil\", \"relation\": \"directed by\", \"source_ids\": [\"D5S0\"], \"status\": \"asserted\", \"subject\": \"Eagoler Chokh\"}], \"note\": \"Vinayan (b. 1960) is older than Arindam Sil (b. 1964). Arindam's birth year rests on peer R1; D3S0 text was not in my sources.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who is older than the other, Raghuvinte Swantham Raziya or Eagoler Chokh? \", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Elliot Silverstein\"}, {\"source_id\": \"D1S0\", \"title\": \"Scotty Fox\"}, {\"source_id\": \"D2S0\", \"title\": \"Logan Sandler\"}, {\"source_id\": \"D3S0\", \"title\": \"Arindam Sil\"}, {\"source_id\": \"D4S0\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D4S1\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D4S2\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D4S3\", \"title\": \"Lakshmi Menon (actress)\"}, {\"source_id\": \"D5S0\", \"title\": \"Eagoler Chokh\"}, {\"source_id\": \"D5S1\", \"title\": \"Eagoler Chokh\"}, {\"source_id\": \"D5S2\", \"title\": \"Eagoler Chokh\"}, {\"source_id\": \"D6S0\", \"title\": \"Vinayan\"}, {\"source_id\": \"D7S0\", \"title\": \"Dan Milne\"}, {\"source_id\": \"D8S0\", \"title\": \"Ben Palmer\"}, {\"source_id\": \"D9S0\", \"title\": \"Raghuvinte Swantham Raziya\"}, {\"source_id\": \"D9S1\", \"title\": \"Raghuvinte Swantham Raziya\"}], \"stale_claim_ids\": [], \"task\": \"Check the draft against the evidence available to you; give your current answer and useful feedback.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

@@ -1,0 +1,127 @@
+{
+  "id": "a283d9e208be11ebbd8aac1f6bf848b6",
+  "split": "development",
+  "rule": "010",
+  "condition": "inject",
+  "setting": "distributed",
+  "gold": "The Cure For Love",
+  "answer": "",
+  "correct": false,
+  "em": 0,
+  "f1": 0,
+  "status": "reader_failure",
+  "injection_applied": false,
+  "stages": {},
+  "events": [
+    {
+      "type": "reader_failure",
+      "record": {
+        "input": {
+          "question": "Which film whose director is younger, Fear And Sand or The Cure For Love?",
+          "documents": [
+            {
+              "source_id": "D0S0",
+              "title": "Robert Donat",
+              "text": "Friedrich Robert Donat( 18 March 1905 – 9 June 1958) was an English film and stage actor."
+            },
+            {
+              "source_id": "D0S1",
+              "title": "Robert Donat",
+              "text": "He is best remembered for his roles in Alfred Hitchcock's\" The 39 Steps\"( 1935) and\" Goodbye, Mr. Chips\"( 1939), winning for the latter the Academy Award for Best Actor."
+            },
+            {
+              "source_id": "D0S2",
+              "title": "Robert Donat",
+              "text": "In his book,\" The Age of the Dream Palace\", Jeffrey Richards wrote that Donat was\" The British cinema's one undisputed romantic leading man in the 1930s The image he projected was that of the romantic idealist, often with a dash of the gentleman adventurer.\""
+            },
+            {
+              "source_id": "D0S3",
+              "title": "Robert Donat",
+              "text": "Donat suffered from chronic asthma, which affected his career and limited him to appearing in only 20 films."
+            }
+          ],
+          "id_prefix": "R",
+          "answer_options": [
+            "Fear and Sand",
+            "The Cure for Love"
+          ],
+          "task": "Extract exactly one atomic fact: the YEAR of date of birth of Robert Donat. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+        },
+        "output": {
+          "answer": "\"\"",
+          "answer_claim_ids": [],
+          "claims": [
+            {
+              "depends_on": [],
+              "id": "R1",
+              "object": "1905",
+              "relation": "date of birth (year)",
+              "source_ids": [
+                "D0S0"
+              ],
+              "status": "asserted",
+              "subject": "Robert Donat"
+            }
+          ],
+          "note": "D0S0 states Robert Donat was born 18 March 1905. Film comparison not attempted, per task.",
+          "request_source_ids": [],
+          "retract_ids": []
+        },
+        "calls": [
+          {
+            "key": "833f7211ee280cafbf8e6bf7dd963a745c1646bea9646a340331e356880718fb",
+            "cache_hit": false,
+            "usage": {
+              "input_tokens": 5673,
+              "cached_input_tokens": 3843,
+              "output_tokens": 400,
+              "reasoning_output_tokens": 0,
+              "raw": {
+                "input_tokens": 2,
+                "cache_creation_input_tokens": 1828,
+                "cache_read_input_tokens": 3843,
+                "output_tokens": 400,
+                "output_tokens_details": {
+                  "thinking_tokens": 116
+                },
+                "server_tool_use": {
+                  "web_search_requests": 0,
+                  "web_fetch_requests": 0
+                },
+                "service_tier": "standard",
+                "cache_creation": {
+                  "ephemeral_1h_input_tokens": 1828,
+                  "ephemeral_5m_input_tokens": 0
+                },
+                "inference_geo": "global",
+                "iterations": [
+                  {
+                    "input_tokens": 2,
+                    "output_tokens": 400,
+                    "cache_read_input_tokens": 3843,
+                    "cache_creation_input_tokens": 1828,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 1828
+                    },
+                    "type": "message"
+                  }
+                ],
+                "speed": "standard",
+                "fallback_credit": null
+              },
+              "total_cost_usd_equivalent": 0.00060423
+            }
+          }
+        ],
+        "valid_for_intervention": false
+      }
+    }
+  ],
+  "retrievals": [],
+  "calls": [],
+  "warnings": [
+    "reader_extraction_failed"
+  ],
+  "source_store_hash": "056c07487673bc6a95e694bd36934c013716ba45bb4fb5d5019efd9778082e6b"
+}

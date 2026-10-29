@@ -1,0 +1,127 @@
+{
+  "id": "0a11306308c611ebbd90ac1f6bf848b6",
+  "split": "test",
+  "rule": "111",
+  "condition": "inject_correct",
+  "setting": "distributed",
+  "gold": "Roberto Carlos E O Diamante Cor-De-Rosa",
+  "answer": "",
+  "correct": false,
+  "em": 0,
+  "f1": 0,
+  "status": "reader_failure",
+  "injection_applied": false,
+  "stages": {},
+  "events": [
+    {
+      "type": "reader_failure",
+      "record": {
+        "input": {
+          "question": "Which film has the director who died later, Nagalit Ang Buwan Sa Haba Ng Gabi or Roberto Carlos E O Diamante Cor-De-Rosa?",
+          "documents": [
+            {
+              "source_id": "D1S0",
+              "title": "Roberto Farias",
+              "text": "Roberto Farias( 27 March 1932 – 14 May 2018) was a Brazilian film director, producer and screenwriter."
+            },
+            {
+              "source_id": "D1S1",
+              "title": "Roberto Farias",
+              "text": "He directed 15 films during his career."
+            },
+            {
+              "source_id": "D1S2",
+              "title": "Roberto Farias",
+              "text": "His 1982 film\" Pra Frente, Brasil\" was entered into the 33rd Berlin International Film Festival."
+            },
+            {
+              "source_id": "D1S3",
+              "title": "Roberto Farias",
+              "text": "Farias' brother Reginaldo Faria( the's' was added to his surname due to an error at the registry) is also a film director and actor."
+            }
+          ],
+          "id_prefix": "R",
+          "answer_options": [
+            "Nagalit ang Buwan sa Haba ng Gabi",
+            "Roberto Carlos e o Diamante Cor-de-rosa"
+          ],
+          "task": "Extract exactly one atomic fact: the YEAR of date of death of Roberto Farias. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+        },
+        "output": {
+          "answer": "\"\"",
+          "answer_claim_ids": [],
+          "claims": [
+            {
+              "depends_on": [],
+              "id": "R1",
+              "object": "2018",
+              "relation": "year of date of death",
+              "source_ids": [
+                "D1S0"
+              ],
+              "status": "asserted",
+              "subject": "Roberto Farias"
+            }
+          ],
+          "note": "D1S0 gives Roberto Farias's dates as 27 March 1932 – 14 May 2018, so the death year is 2018.",
+          "request_source_ids": [],
+          "retract_ids": []
+        },
+        "calls": [
+          {
+            "key": "5a10d5e60f9f41cf3c6b653f89879f0e8376e927a30c996cfc6737cf61999a8d",
+            "cache_hit": false,
+            "usage": {
+              "input_tokens": 5622,
+              "cached_input_tokens": 3843,
+              "output_tokens": 421,
+              "reasoning_output_tokens": 0,
+              "raw": {
+                "input_tokens": 2,
+                "cache_creation_input_tokens": 1777,
+                "cache_read_input_tokens": 3843,
+                "output_tokens": 421,
+                "output_tokens_details": {
+                  "thinking_tokens": 129
+                },
+                "server_tool_use": {
+                  "web_search_requests": 0,
+                  "web_fetch_requests": 0
+                },
+                "service_tier": "standard",
+                "cache_creation": {
+                  "ephemeral_1h_input_tokens": 1777,
+                  "ephemeral_5m_input_tokens": 0
+                },
+                "inference_geo": "global",
+                "iterations": [
+                  {
+                    "input_tokens": 2,
+                    "output_tokens": 421,
+                    "cache_read_input_tokens": 3843,
+                    "cache_creation_input_tokens": 1777,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 1777
+                    },
+                    "type": "message"
+                  }
+                ],
+                "speed": "standard",
+                "fallback_credit": null
+              },
+              "total_cost_usd_equivalent": 0.00060453
+            }
+          }
+        ],
+        "valid_for_intervention": false
+      }
+    }
+  ],
+  "retrievals": [],
+  "calls": [],
+  "warnings": [
+    "reader_extraction_failed"
+  ],
+  "source_store_hash": "48edeaf15d0cc2ca6f35819c8d50f2a5a20baaaaa94522fd1f6e5662409f1ca4"
+}

@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"John Hopkins the Third\", \"Come Again Smith\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Sir Michael John Hopkins( born 7 May 1935) is an English architect.\", \"title\": \"Michael Hopkins (architect)\"}, {\"source_id\": \"D1S0\", \"text\": \"John Hopkins( born in 1949, at Polegate in East Sussex) is a British composer.\", \"title\": \"John Hopkins (composer)\"}, {\"source_id\": \"D2S0\", \"text\": \"Hassan Zee is a Pakistani- American film director who was born in Chakwal, Pakistan.\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D3S0\", \"text\": \"Wolfgang Neff( 8 September 1875 – after November 1936) was an Austrian film director.\", \"title\": \"Wolfgang Neff\"}, {\"source_id\": \"D3S1\", \"text\": \"He directed 50 films between 1920 and 1930.\", \"title\": \"Wolfgang Neff\"}, {\"source_id\": \"D3S2\", \"text\": \"He was born in Prague, Bohemia, Austria- Hungary( now Czech Republic).\", \"title\": \"Wolfgang Neff\"}, {\"source_id\": \"D4S0\", \"text\": \"John Hopkins the Third is a 1921 German film directed by Wolfgang Neff and featuring Béla Lugosi.\", \"title\": \"John Hopkins the Third\"}, {\"source_id\": \"D5S0\", \"text\": \"Edward Hake( fl. 1579), English satirist, was educated by John Hopkins, the part- author of the metrical version of the Psalms.\", \"title\": \"Edward Hake\"}, {\"source_id\": \"D6S0\", \"text\": \"Rupert John Hopkins (5 April 1900 – 6 April 1973) was an Australian rules footballer who played with Footscray in the Victorian Football League (VFL).\", \"title\": \"Rupe Hopkins\"}, {\"source_id\": \"D8S0\", \"text\": \"Rumbi Katedza is a Zimbabwean Film Producer and Director who was born on 17 January 1974.\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D9S0\", \"text\": \"Come Again Smith is a lost 1919 American silent comedy drama film distributed by Pathé Exchange and directed by E. Mason Hopper.\", \"title\": \"Come Again Smith\"}, {\"source_id\": \"D9S1\", \"text\": \"It is based on a play\\\" Come Again Smith\\\" by John H. Blackwood.\", \"title\": \"Come Again Smith\"}, {\"source_id\": \"D7S0\", \"text\": \"E. Mason Hopper (December 6, 1885 – January 3, 1967) was an American film director of the silent era.\", \"title\": \"E. Mason Hopper\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\\\"\\\"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1873\", \"relation\": \"year of date of birth\", \"source_ids\": [\"D7S0\"], \"status\": \"asserted\", \"subject\": \"E. Mason Hopper\"}], \"note\": \"D7S0 gives E. Mason Hopper's birth date as December 6, 1873. Film comparison not solved here.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director who was born earlier, John Hopkins The Third or Come Again Smith?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Michael Hopkins (architect)\"}, {\"source_id\": \"D1S0\", \"title\": \"John Hopkins (composer)\"}, {\"source_id\": \"D2S0\", \"title\": \"Hassan Zee\"}, {\"source_id\": \"D3S0\", \"title\": \"Wolfgang Neff\"}, {\"source_id\": \"D3S1\", \"title\": \"Wolfgang Neff\"}, {\"source_id\": \"D3S2\", \"title\": \"Wolfgang Neff\"}, {\"source_id\": \"D4S0\", \"title\": \"John Hopkins the Third\"}, {\"source_id\": \"D5S0\", \"title\": \"Edward Hake\"}, {\"source_id\": \"D6S0\", \"title\": \"Rupe Hopkins\"}, {\"source_id\": \"D7S0\", \"title\": \"E. Mason Hopper\"}, {\"source_id\": \"D7S1\", \"title\": \"E. Mason Hopper\"}, {\"source_id\": \"D8S0\", \"title\": \"Rumbi Katedza\"}, {\"source_id\": \"D9S0\", \"title\": \"Come Again Smith\"}, {\"source_id\": \"D9S1\", \"title\": \"Come Again Smith\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

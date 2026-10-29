@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Frankenstein 90\", \"Messenger of Death\"], \"documents\": [{\"source_id\": \"D4S0\", \"text\": \"Alain Jessua( 16 January 1932 – 30 November 2017) was a French film director and screenwriter.\", \"title\": \"Alain Jessua\"}, {\"source_id\": \"D4S1\", \"text\": \"He directed ten films between 1956 and 1997.\", \"title\": \"Alain Jessua\"}, {\"source_id\": \"D4S2\", \"text\": \"He worked as assistant director for Jacques Becker on the set of\\\" Casque d'or\\\", with Max Ophüls for\\\" Madame de ...\\\" and\\\" Lola Montès\\\" and with Marcel Carné on\\\" WastelandLéon la lune\\\" his first short film won the influential Prix Jean Vigo in 1957.\", \"title\": \"Alain Jessua\"}, {\"source_id\": \"D4S3\", \"text\": \"He directed first feature film in 1963\\\" La vie à l'envers\\\" that won Best First Film at Venice Film Festival, in 1964.\", \"title\": \"Alain Jessua\"}, {\"source_id\": \"D4S4\", \"text\": \"His 1967 film\\\" Jeu de massacre\\\" was entered into the 1967 Cannes Film Festival, where it won the award for Best Screenplay.\", \"title\": \"Alain Jessua\"}, {\"source_id\": \"D4S5\", \"text\": \"His 1979 film\\\" The Dogs\\\" was entered into the 11th Moscow International Film Festival.\", \"title\": \"Alain Jessua\"}, {\"source_id\": \"D4S6\", \"text\": \"In 1984 Alain Jessua directed\\\" Frankenstein 90\\\", freely inspired by Mary Shelley's book, with Eddy Mitchell in the role of the creature.\", \"title\": \"Alain Jessua\"}], \"id_prefix\": \"R\", \"question\": \"Which film has the director died earlier, Frankenstein 90 or Messenger Of Death?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of death of Alain Jessua. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

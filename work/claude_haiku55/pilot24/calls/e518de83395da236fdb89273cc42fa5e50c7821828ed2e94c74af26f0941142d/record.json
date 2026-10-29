@@ -1,0 +1,141 @@
+{
+  "key": "e518de83395da236fdb89273cc42fa5e50c7821828ed2e94c74af26f0941142d",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U101",
+        "subject": "Napoleon at Saint Helena",
+        "relation": "directed by",
+        "object": "Lupu Pick",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U102",
+        "subject": "Lupu Pick",
+        "relation": "date of birth",
+        "object": "2 January 1886",
+        "source_ids": [
+          "D3S1"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U103",
+        "subject": "The Great American Broadcast",
+        "relation": "directed by",
+        "object": "Archie Mayo",
+        "source_ids": [
+          "D6S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U104",
+        "subject": "Archie Mayo",
+        "relation": "year of birth",
+        "object": "1884",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U105",
+        "subject": "Director of Napoleon at Saint Helena",
+        "relation": "born later than",
+        "object": "Director of The Great American Broadcast",
+        "source_ids": [],
+        "depends_on": [
+          "U101",
+          "U102",
+          "U103",
+          "U104"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Napoleon at Saint Helena",
+    "answer_claim_ids": [
+      "U101",
+      "U102",
+      "U103",
+      "U104",
+      "U105"
+    ],
+    "retract_ids": [],
+    "note": "Pick's 1886 birth is source-verified; Mayo's 1884 rests on peer R1, whose source D8S0 I lack.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 12481,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1599,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8636,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1599,
+      "output_tokens_details": {
+        "thinking_tokens": 953
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8636,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1599,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 8636,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8636
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.0025653299999999998
+  },
+  "elapsed_seconds": 7.435085773468018,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "45106130-e916-44ff-90a5-9323930b3516",
+  "model": "claude-haiku-5-5"
+}

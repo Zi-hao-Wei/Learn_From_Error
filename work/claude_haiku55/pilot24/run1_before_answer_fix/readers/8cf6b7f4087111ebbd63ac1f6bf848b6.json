@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director born later, Napoleon At Saint Helena or The Great American Broadcast?",
+    "documents": [
+      {
+        "source_id": "D8S0",
+        "title": "Archie Mayo",
+        "text": "Archibald L.\" Archie\" Mayo( January 29, 1891 – December 4, 1968) was a film director, screenwriter and actor."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Napoleon at Saint Helena",
+      "The Great American Broadcast"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Archie Mayo. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1891",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D8S0"
+        ],
+        "status": "asserted",
+        "subject": "Archie Mayo"
+      }
+    ],
+    "note": "D8S0 states Archie Mayo was born January 29, 1891. Film comparison not solved, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "018e4d20246cfc5d13a46fd4c13f32708c8c0c710c8dbb174ba4c461a7cbb029",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5351,
+        "cached_input_tokens": 3843,
+        "output_tokens": 423,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1506,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 423,
+          "output_tokens_details": {
+            "thinking_tokens": 139
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1506,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 423,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1506,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1506
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00055133
+      }
+    }
+  ],
+  "valid_for_intervention": false
+}

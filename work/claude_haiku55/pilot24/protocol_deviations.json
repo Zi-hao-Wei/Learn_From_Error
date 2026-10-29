@@ -1,0 +1,17 @@
+{
+  "handling": "Inherited operational rule: preserve invalid Reader extraction without answer-based retry or replacement. Count as end-to-end failure for every rule and condition; exclude from conditional propagation metrics.",
+  "model_backend_change": "Re-run of frozen pilot24 protocol. Only the model backend differs: claude-haiku-5-5 (effort low) via Claude Code CLI print mode with all tools disabled and no session persistence, billed to the logged-in Pro subscription, instead of gpt-6-luna via Codex CLI. Same subset, prompts, rule space, schedule, search budget and selection rule. frozen_protocol.json is copied unchanged, so its model field still names the original model.",
+  "recorded_unix_time": 1793238031.6985729,
+  "injection_note_scrub": {
+    "recorded_unix_time": 1793239699.718342,
+    "trigger": "Preflight (2 dev questions): Sonnet Reader notes restated the true year (2/2), and downstream agents detected the corruption from the note. Original GPT Reader notes never did (0/24). Discovered in the Sonnet 5.5 preflight; carried over to this Haiku run.",
+    "change": "In inject and inject_correct, occurrences of the true year in the forwarded Reader note are replaced by the false year. Claims, prompts, rules, schedule and scoring unchanged.",
+    "handling": "Applied from the first Haiku run; no Haiku episodes were produced before this change."
+  },
+  "quote_only_answer_is_empty": {
+    "recorded_unix_time": 1793241599.2937768,
+    "trigger": "First full Haiku run: 10/24 Reader outputs were correct extractions (right year, right source) but wrote answer as a literal quote string such as '\"\"', so the Reader validity check failed and those questions were counted as reader failures.",
+    "change": "An answer consisting only of quote characters is treated as empty, both in the Reader validity check and in the abstention metric. Final-answer scoring is unchanged (it already strips punctuation). Cached Reader outputs were revalidated without new model calls.",
+    "handling": "All results of the first full run (episodes, search, frozen_selection, summary) were moved to run1_before_answer_fix/ and are not used; the full pipeline is rerun."
+  }
+}

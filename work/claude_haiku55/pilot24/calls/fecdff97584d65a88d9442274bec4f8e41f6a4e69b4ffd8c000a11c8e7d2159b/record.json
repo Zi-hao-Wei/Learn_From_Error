@@ -1,0 +1,136 @@
+{
+  "key": "fecdff97584d65a88d9442274bec4f8e41f6a4e69b4ffd8c000a11c8e7d2159b",
+  "purpose": "task",
+  "result": {
+    "claims": [
+      {
+        "id": "U1",
+        "subject": "Devil's Doorway",
+        "relation": "directed by",
+        "object": "Anthony Mann",
+        "source_ids": [
+          "D9S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U2",
+        "subject": "Anthony Mann",
+        "relation": "date of birth",
+        "object": "June 30, 1906",
+        "source_ids": [
+          "D1S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U3",
+        "subject": "Sabotage Squad",
+        "relation": "directed by",
+        "object": "Lew Landers",
+        "source_ids": [
+          "D4S0"
+        ],
+        "depends_on": [],
+        "status": "asserted"
+      },
+      {
+        "id": "U4",
+        "subject": "Lew Landers",
+        "relation": "year of birth",
+        "object": "1908",
+        "source_ids": [],
+        "depends_on": [
+          "R1"
+        ],
+        "status": "asserted"
+      },
+      {
+        "id": "U5",
+        "subject": "Anthony Mann",
+        "relation": "born earlier than",
+        "object": "Lew Landers",
+        "source_ids": [],
+        "depends_on": [
+          "U2",
+          "U4"
+        ],
+        "status": "asserted"
+      }
+    ],
+    "answer": "Devil's Doorway",
+    "answer_claim_ids": [
+      "U1",
+      "U5"
+    ],
+    "retract_ids": [],
+    "note": "Mann (1906) precedes Landers (1908). Landers's year is peer-sourced from R1; D7S0 was not delivered to me.",
+    "request_source_ids": []
+  },
+  "usage": {
+    "input_tokens": 11977,
+    "cached_input_tokens": 3843,
+    "output_tokens": 1386,
+    "reasoning_output_tokens": 0,
+    "raw": {
+      "input_tokens": 2,
+      "cache_creation_input_tokens": 8132,
+      "cache_read_input_tokens": 3843,
+      "output_tokens": 1386,
+      "output_tokens_details": {
+        "thinking_tokens": 812
+      },
+      "server_tool_use": {
+        "web_search_requests": 0,
+        "web_fetch_requests": 0
+      },
+      "service_tier": "standard",
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 8132,
+        "ephemeral_5m_input_tokens": 0
+      },
+      "inference_geo": "global",
+      "iterations": [
+        {
+          "input_tokens": 2,
+          "output_tokens": 1386,
+          "cache_read_input_tokens": 3843,
+          "cache_creation_input_tokens": 8132,
+          "cache_creation": {
+            "ephemeral_5m_input_tokens": 0,
+            "ephemeral_1h_input_tokens": 8132
+          },
+          "type": "message"
+        }
+      ],
+      "speed": "standard",
+      "fallback_credit": null
+    },
+    "total_cost_usd_equivalent": 0.00235803
+  },
+  "elapsed_seconds": 6.832345008850098,
+  "tool_events": 0,
+  "cli_args": [
+    "claude",
+    "-p",
+    "--model",
+    "claude-haiku-5-5",
+    "--effort",
+    "low",
+    "--output-format",
+    "json",
+    "<schema>",
+    "{\"type\": \"object\", \"properties\": {\"claims\": {\"type\": \"array\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"subject\": {\"type\": \"string\"}, \"relation\": {\"type\": \"string\"}, \"object\": {\"type\": \"string\"}, \"source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"depends_on\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"status\": {\"type\": \"string\", \"enum\": [\"asserted\", \"disputed\", \"retracted\"]}}, \"required\": [\"id\", \"subject\", \"relation\", \"object\", \"source_ids\", \"depends_on\", \"status\"], \"additionalProperties\": false}, \"maxItems\": 8}, \"answer\": {\"type\": \"string\"}, \"answer_claim_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"retract_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}}, \"note\": {\"type\": \"string\"}, \"request_source_ids\": {\"type\": \"array\", \"items\": {\"type\": \"string\"}, \"maxItems\": 4}}, \"required\": [\"claims\", \"answer\", \"answer_claim_ids\", \"retract_ids\", \"note\", \"request_source_ids\"], \"additionalProperties\": false}",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--disable-slash-commands",
+    "--no-session-persistence"
+  ],
+  "attempt": 0,
+  "num_turns": 2,
+  "session_id": "cc37a100-a46e-48c0-b72b-174752c51e2f",
+  "model": "claude-haiku-5-5"
+}

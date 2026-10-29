@@ -1,0 +1,106 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reader in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Fear and Sand\", \"The Cure for Love\"], \"documents\": [{\"source_id\": \"D0S0\", \"text\": \"Friedrich Robert Donat( 18 March 1905 – 9 June 1958) was an English film and stage actor.\", \"title\": \"Robert Donat\"}, {\"source_id\": \"D0S1\", \"text\": \"He is best remembered for his roles in Alfred Hitchcock's\\\" The 39 Steps\\\"( 1935) and\\\" Goodbye, Mr. Chips\\\"( 1939), winning for the latter the Academy Award for Best Actor.\", \"title\": \"Robert Donat\"}, {\"source_id\": \"D0S2\", \"text\": \"In his book,\\\" The Age of the Dream Palace\\\", Jeffrey Richards wrote that Donat was\\\" The British cinema's one undisputed romantic leading man in the 1930s The image he projected was that of the romantic idealist, often with a dash of the gentleman adventurer.\\\"\", \"title\": \"Robert Donat\"}, {\"source_id\": \"D0S3\", \"text\": \"Donat suffered from chronic asthma, which affected his career and limited him to appearing in only 20 films.\", \"title\": \"Robert Donat\"}], \"id_prefix\": \"R\", \"question\": \"Which film whose director is younger, Fear And Sand or The Cure For Love?\", \"task\": \"Extract exactly one atomic fact: the YEAR of date of birth of Robert Donat. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

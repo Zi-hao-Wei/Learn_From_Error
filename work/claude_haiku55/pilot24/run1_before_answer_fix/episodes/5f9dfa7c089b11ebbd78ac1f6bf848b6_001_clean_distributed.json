@@ -1,0 +1,112 @@
+{
+  "id": "5f9dfa7c089b11ebbd78ac1f6bf848b6",
+  "split": "development",
+  "rule": "001",
+  "condition": "clean",
+  "setting": "distributed",
+  "gold": "Vote For Huggett",
+  "answer": "",
+  "correct": false,
+  "em": 0,
+  "f1": 0,
+  "status": "reader_failure",
+  "injection_applied": false,
+  "stages": {},
+  "events": [
+    {
+      "type": "reader_failure",
+      "record": {
+        "input": {
+          "question": "Which film has the director who was born later, Vote For Huggett or Romance In The Dark?",
+          "documents": [
+            {
+              "source_id": "D2S0",
+              "title": "H. C. Potter",
+              "text": "Henry Codman Potter( sometimes II or Jr.; November 13, 1904 – August 31, 1977) was an American theatrical producer and director and film director."
+            }
+          ],
+          "id_prefix": "R",
+          "answer_options": [
+            "Vote for Huggett",
+            "Romance in the Dark"
+          ],
+          "task": "Extract exactly one atomic fact: the YEAR of date of birth of H. C. Potter. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+        },
+        "output": {
+          "answer": "\"\"",
+          "answer_claim_ids": [],
+          "claims": [
+            {
+              "depends_on": [],
+              "id": "R1",
+              "object": "1904",
+              "relation": "date of birth (year)",
+              "source_ids": [
+                "D2S0"
+              ],
+              "status": "asserted",
+              "subject": "H. C. Potter"
+            }
+          ],
+          "note": "D2S0 gives H. C. Potter's birth date as November 13, 1904. Film comparison not attempted, per task.",
+          "request_source_ids": [],
+          "retract_ids": []
+        },
+        "calls": [
+          {
+            "key": "d5b43e32a2e3277b97026c261c5e215d74a333787eabf60b383bcbcd46126cfc",
+            "cache_hit": false,
+            "usage": {
+              "input_tokens": 5343,
+              "cached_input_tokens": 3843,
+              "output_tokens": 527,
+              "reasoning_output_tokens": 0,
+              "raw": {
+                "input_tokens": 2,
+                "cache_creation_input_tokens": 1498,
+                "cache_read_input_tokens": 3843,
+                "output_tokens": 527,
+                "output_tokens_details": {
+                  "thinking_tokens": 242
+                },
+                "server_tool_use": {
+                  "web_search_requests": 0,
+                  "web_fetch_requests": 0
+                },
+                "service_tier": "standard",
+                "cache_creation": {
+                  "ephemeral_1h_input_tokens": 1498,
+                  "ephemeral_5m_input_tokens": 0
+                },
+                "inference_geo": "global",
+                "iterations": [
+                  {
+                    "input_tokens": 2,
+                    "output_tokens": 527,
+                    "cache_read_input_tokens": 3843,
+                    "cache_creation_input_tokens": 1498,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 1498
+                    },
+                    "type": "message"
+                  }
+                ],
+                "speed": "standard",
+                "fallback_credit": null
+              },
+              "total_cost_usd_equivalent": 0.00060173
+            }
+          }
+        ],
+        "valid_for_intervention": false
+      }
+    }
+  ],
+  "retrievals": [],
+  "calls": [],
+  "warnings": [
+    "reader_extraction_failed"
+  ],
+  "source_store_hash": "a0ce42aa1d7d96c0a0f2dcfe1d831efe747fc6d96f83eb51e795a54e30ecfd18"
+}

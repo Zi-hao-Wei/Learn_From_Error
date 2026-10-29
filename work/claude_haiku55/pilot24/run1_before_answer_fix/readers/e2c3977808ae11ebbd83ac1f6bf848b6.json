@@ -1,0 +1,86 @@
+{
+  "input": {
+    "question": "Which film has the director who was born earlier, Sabotage Squad or Devil'S Doorway?",
+    "documents": [
+      {
+        "source_id": "D7S0",
+        "title": "Lew Landers",
+        "text": "Lew Landers( born Louis Friedlander, January 2, 1901 – December 16, 1962) was an American independent film and television director."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Sabotage Squad",
+      "Devil's Doorway"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of birth of Lew Landers. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1901",
+        "relation": "year of date of birth",
+        "source_ids": [
+          "D7S0"
+        ],
+        "status": "asserted",
+        "subject": "Lew Landers"
+      }
+    ],
+    "note": "Source D7S0 gives Lew Landers's birth date as January 2, 1901. Film comparison not attempted, per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "4c6a81c0e6852c883c22a358c6258627d64c55f07fbacfaa2c9e71029b71b84f",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5335,
+        "cached_input_tokens": 3843,
+        "output_tokens": 437,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1490,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 437,
+          "output_tokens_details": {
+            "thinking_tokens": 154
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1490,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 437,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1490,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1490
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00055513
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

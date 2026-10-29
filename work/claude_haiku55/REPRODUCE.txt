@@ -1,0 +1,31 @@
+Claude Haiku 5.5 re-run of the frozen pilot24 protocol (24 questions)
+
+What this is
+  The same 24 frozen 2WikiMultihopQA questions, rule space, schedule, search budget
+  and selection rule as work/smoke/pilot24, re-run with claude-haiku-5-5 (effort low)
+  through Claude Code CLI print mode (tools disabled, no session persistence),
+  billed to a Claude Pro subscription. work/smoke is unchanged.
+
+Differences from work/smoke/run_pilot24.py (see pilot24/protocol_deviations.json)
+  1. Model backend: Codex CLI + gpt-6-luna  ->  Claude Code CLI + claude-haiku-5-5.
+  2. Injection also replaces the true year inside the forwarded Reader note
+     (found in a Sonnet 5.5 preflight; a no-op for the original GPT readers).
+  3. An answer made only of quote characters (e.g. '""') counts as empty in the
+     Reader validity check and the abstention metric.
+  pilot24/frozen_subset.json keeps the original CRLF bytes so its SHA-256 matches
+  frozen_protocol.json. requirements-lock.txt marks pywin32 as Windows-only.
+  pilot24/run1_before_answer_fix/ holds the first full run, invalidated by item 3.
+
+Replay (Python 3.12/3.13)
+  python setup_camel.py
+  python run_pilot24_claude.py        # replays cached calls in pilot24/calls
+  Fresh samples: start a new run directory containing only frozen_subset.json,
+  frozen_protocol.json and protocol_deviations.json. Needs a logged-in
+  Claude Code CLI (`claude`); ANTHROPIC_API_KEY is removed from the environment.
+  CLAUDE_MODEL selects the model. check_claude.py makes one tiny test call.
+
+Headline (held-out test, 12 questions, no Reader failures)
+  Final answer accuracy 12/12 in clean, inject and inject_correct for baseline (000),
+  score-only (selected 100), trace-guided (selected 000) and manual (111).
+  Injected-fact endorsement by stage D/V/U/F under inject: 000 -> 12/5/5/0;
+  100 and 111 -> 0/0/0/0. Exploratory: one search seed, two proposals per optimizer.

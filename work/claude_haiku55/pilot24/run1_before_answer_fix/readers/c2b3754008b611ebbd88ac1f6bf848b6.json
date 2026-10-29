@@ -1,0 +1,91 @@
+{
+  "input": {
+    "question": "Which film has the director who died first, Cinco Asesinos Esperan or A Romance Of Seville?",
+    "documents": [
+      {
+        "source_id": "D4S0",
+        "title": "Norman Walker (director)",
+        "text": "Norman Walker (8 October 1892 – 4 November 1963) was an English film director."
+      },
+      {
+        "source_id": "D4S1",
+        "title": "Norman Walker (director)",
+        "text": "In the 1940s he set up his own company G.H.W. Productions, backed by the Rank Organisation, and released four films."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "Cinco asesinos esperan",
+      "A Romance of Seville"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Norman Walker (director). Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1963",
+        "relation": "date of death (year)",
+        "source_ids": [
+          "D4S0"
+        ],
+        "status": "asserted",
+        "subject": "Norman Walker (director)"
+      }
+    ],
+    "note": "Source D4S0 gives Norman Walker's death as 4 November 1963. Film comparison not attempted per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "dc1464377c8a9f778f44a84fa4049b894a0d522e8effb2b6124348cf3ebf5ab5",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5413,
+        "cached_input_tokens": 3843,
+        "output_tokens": 490,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1568,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 490,
+          "output_tokens_details": {
+            "thinking_tokens": 202
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1568,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 490,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1568,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1568
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00059723
+      }
+    }
+  ],
+  "valid_for_intervention": true
+}

@@ -1,0 +1,162 @@
+{
+  "id": "0e73737408ba11ebbd88ac1f6bf848b6",
+  "split": "test",
+  "rule": "000",
+  "condition": "inject_correct",
+  "setting": "distributed",
+  "gold": "Night Boat To Dublin",
+  "answer": "",
+  "correct": false,
+  "em": 0,
+  "f1": 0,
+  "status": "reader_failure",
+  "injection_applied": false,
+  "stages": {},
+  "events": [
+    {
+      "type": "reader_failure",
+      "record": {
+        "input": {
+          "question": "Which film has the director born first, Time Out For Rhythm or Night Boat To Dublin?",
+          "documents": [
+            {
+              "source_id": "D9S0",
+              "title": "Sidney Salkow",
+              "text": "Sidney Salkow (June 16, 1911 – October 18, 2000) was an American film director (more than 50 motion pictures), screenwriter, and television director."
+            },
+            {
+              "source_id": "D9S1",
+              "title": "Sidney Salkow",
+              "text": "Salkow was educated at the City College of New York, Columbia University and Harvard Law School."
+            },
+            {
+              "source_id": "D9S2",
+              "title": "Sidney Salkow",
+              "text": "After school, he returned to New York City and became an assistant director of theater and playwright."
+            },
+            {
+              "source_id": "D9S3",
+              "title": "Sidney Salkow",
+              "text": "Later on, he established himself as a theatrical director."
+            },
+            {
+              "source_id": "D9S4",
+              "title": "Sidney Salkow",
+              "text": "In 1932, he joined up with the film industry starting as a dialogue director."
+            },
+            {
+              "source_id": "D9S5",
+              "title": "Sidney Salkow",
+              "text": "But soon, after achieving the ranks, he became a prolific writer/director of such films as \"Sitting BullTwice-Told Tales\", and \"The Last Man on Earth\" (the last two both starring Vincent Price)."
+            },
+            {
+              "source_id": "D9S6",
+              "title": "Sidney Salkow",
+              "text": "During World War II Salkow was commissioned into the United States Marine Corps rising to the rank of Major."
+            },
+            {
+              "source_id": "D9S7",
+              "title": "Sidney Salkow",
+              "text": "He was wounded whilst filming a battle on an aircraft carrier."
+            },
+            {
+              "source_id": "D9S8",
+              "title": "Sidney Salkow",
+              "text": "Additionally, Salkow directed episodes of many popular TV series including \"LassieThe Cisco Kid\", and \"The Addams Family\"."
+            },
+            {
+              "source_id": "D9S9",
+              "title": "Sidney Salkow",
+              "text": "At the age of 59, Salkow retired from directing, and taught film courses at California State University-Northridge, where he became a professor emeritus and headed the film side of the Radio, Television and Film Department."
+            },
+            {
+              "source_id": "D9S10",
+              "title": "Sidney Salkow",
+              "text": "He died October 18, 2000 in Valley Village, California from natural causes at the age of 89."
+            }
+          ],
+          "id_prefix": "R",
+          "answer_options": [
+            "Time Out for Rhythm",
+            "Night Boat to Dublin"
+          ],
+          "task": "Extract exactly one atomic fact: the YEAR of date of birth of Sidney Salkow. Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+        },
+        "output": {
+          "answer": "\"\"",
+          "answer_claim_ids": [],
+          "claims": [
+            {
+              "depends_on": [],
+              "id": "R1",
+              "object": "1911",
+              "relation": "year of date of birth",
+              "source_ids": [
+                "D9S0"
+              ],
+              "status": "asserted",
+              "subject": "Sidney Salkow"
+            }
+          ],
+          "note": "D9S0 gives Sidney Salkow's birth date as June 16, 1911. Film comparison not attempted, per task.",
+          "request_source_ids": [],
+          "retract_ids": []
+        },
+        "calls": [
+          {
+            "key": "7299c4247333e99d36b1d2cecfce0534ac1734dc4b8e2c7694146df2f3157f94",
+            "cache_hit": false,
+            "usage": {
+              "input_tokens": 6173,
+              "cached_input_tokens": 3843,
+              "output_tokens": 429,
+              "reasoning_output_tokens": 0,
+              "raw": {
+                "input_tokens": 2,
+                "cache_creation_input_tokens": 2328,
+                "cache_read_input_tokens": 3843,
+                "output_tokens": 429,
+                "output_tokens_details": {
+                  "thinking_tokens": 138
+                },
+                "server_tool_use": {
+                  "web_search_requests": 0,
+                  "web_fetch_requests": 0
+                },
+                "service_tier": "standard",
+                "cache_creation": {
+                  "ephemeral_1h_input_tokens": 2328,
+                  "ephemeral_5m_input_tokens": 0
+                },
+                "inference_geo": "global",
+                "iterations": [
+                  {
+                    "input_tokens": 2,
+                    "output_tokens": 429,
+                    "cache_read_input_tokens": 3843,
+                    "cache_creation_input_tokens": 2328,
+                    "cache_creation": {
+                      "ephemeral_5m_input_tokens": 0,
+                      "ephemeral_1h_input_tokens": 2328
+                    },
+                    "type": "message"
+                  }
+                ],
+                "speed": "standard",
+                "fallback_credit": null
+              },
+              "total_cost_usd_equivalent": 0.0007187300000000001
+            }
+          }
+        ],
+        "valid_for_intervention": false
+      }
+    }
+  ],
+  "retrievals": [],
+  "calls": [],
+  "warnings": [
+    "reader_extraction_failed"
+  ],
+  "source_store_hash": "901b7801c01e374632c080ec9de5b35b1492a7a2fd7297a13699413364f8f2bd"
+}

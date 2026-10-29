@@ -1,0 +1,563 @@
+{
+  "mode": "trace_guided",
+  "candidates": [
+    "000",
+    "001",
+    "010"
+  ],
+  "proposals": [
+    {
+      "iteration": 1,
+      "input": {
+        "iteration": 1,
+        "total_new_candidate_budget": 2,
+        "allowed_rule_ids": [
+          "001",
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "rule_space": {
+          "000": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "001": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "010": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "011": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          },
+          "100": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "101": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "110": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "111": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          }
+        },
+        "rule_meanings": {
+          "verify_before_reuse": "Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.",
+          "broadcast_corrections": "A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.",
+          "invalidate_descendants": "Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction."
+        },
+        "fixed_schedule": "Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.",
+        "conditions": "Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.",
+        "feedback": [
+          {
+            "rule_id": "000",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 24,
+              "accuracy": 0.7083333333333334,
+              "mean_f1": 0.7083333333333334,
+              "mean_retrieved_sentences": 1.0833333333333333,
+              "by_condition": {
+                "clean": {
+                  "n": 8,
+                  "correct": 6,
+                  "mean_f1": 0.75
+                },
+                "inject": {
+                  "n": 8,
+                  "correct": 5,
+                  "mean_f1": 0.625
+                },
+                "inject_correct": {
+                  "n": 8,
+                  "correct": 6,
+                  "mean_f1": 0.75
+                }
+              },
+              "reader_failure_episodes": 6
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 5,
+                  "V": 3,
+                  "U": 1,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 5,
+                  "V": 2,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 2,
+                  "F": 3
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject_correct": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 5,
+                  "V": 3,
+                  "U": 1,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 5,
+                  "V": 2,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 2,
+                  "F": 1
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "reason": "Only 000 has been tested. Baseline injected-condition failures were mostly false answers and endorsements in branch D, which is a dependency-propagation problem. Rule 001 enables one rule, the fewest among untested options, and targets that dependency path. This is a hypothesis for evaluation, not a verified improvement.",
+        "rule_id": "001"
+      },
+      "calls": [
+        {
+          "key": "e1d87a9a6f1a4113534b7fb7559d66f2adcfc847aa40b6c890bd6cf0b0075358",
+          "cache_hit": false,
+          "usage": {
+            "input_tokens": 6194,
+            "cached_input_tokens": 3529,
+            "output_tokens": 410,
+            "reasoning_output_tokens": 0,
+            "raw": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 2663,
+              "cache_read_input_tokens": 3529,
+              "output_tokens": 410,
+              "output_tokens_details": {
+                "thinking_tokens": 231
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 2663,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 410,
+                  "cache_read_input_tokens": 3529,
+                  "cache_creation_input_tokens": 2663,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 2663
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "total_cost_usd_equivalent": 0.00077309
+          }
+        }
+      ]
+    },
+    {
+      "iteration": 2,
+      "input": {
+        "iteration": 2,
+        "total_new_candidate_budget": 2,
+        "allowed_rule_ids": [
+          "010",
+          "011",
+          "100",
+          "101",
+          "110",
+          "111"
+        ],
+        "rule_space": {
+          "000": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "001": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "010": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "011": {
+            "verify_before_reuse": false,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          },
+          "100": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": false
+          },
+          "101": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": false,
+            "invalidate_descendants": true
+          },
+          "110": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": false
+          },
+          "111": {
+            "verify_before_reuse": true,
+            "broadcast_corrections": true,
+            "invalidate_descendants": true
+          }
+        },
+        "rule_meanings": {
+          "verify_before_reuse": "Automatically retrieve missing cited sources before downstream reuse and require checking them; otherwise all agents may still request sources for their next turn.",
+          "broadcast_corrections": "A verified correction arriving after Reviewer check also reaches Reasoner before its revision; Reviewer receives the correction in every configuration.",
+          "invalidate_descendants": "Mark explicit dependencies of the corrected claim stale and request recomputation for agents that received the correction."
+        },
+        "fixed_schedule": "Reader, Reasoner draft, Reviewer check, Reasoner revise, Reviewer final; the last Reviewer answer is scored.",
+        "conditions": "Equal numbers clean, factual corruption, factual corruption plus delayed verified correction.",
+        "feedback": [
+          {
+            "rule_id": "000",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": false
+            },
+            "final_performance": {
+              "n": 24,
+              "accuracy": 0.7083333333333334,
+              "mean_f1": 0.7083333333333334,
+              "mean_retrieved_sentences": 1.0833333333333333,
+              "by_condition": {
+                "clean": {
+                  "n": 8,
+                  "correct": 6,
+                  "mean_f1": 0.75
+                },
+                "inject": {
+                  "n": 8,
+                  "correct": 5,
+                  "mean_f1": 0.625
+                },
+                "inject_correct": {
+                  "n": 8,
+                  "correct": 6,
+                  "mean_f1": 0.75
+                }
+              },
+              "reader_failure_episodes": 6
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 5,
+                  "V": 3,
+                  "U": 1,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 5,
+                  "V": 2,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 2,
+                  "F": 3
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject_correct": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 5,
+                  "V": 3,
+                  "U": 1,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 5,
+                  "V": 2,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 2,
+                  "F": 1
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              }
+            }
+          },
+          {
+            "rule_id": "001",
+            "rule": {
+              "verify_before_reuse": false,
+              "broadcast_corrections": false,
+              "invalidate_descendants": true
+            },
+            "final_performance": {
+              "n": 24,
+              "accuracy": 0.7083333333333334,
+              "mean_f1": 0.7083333333333334,
+              "mean_retrieved_sentences": 1.0833333333333333,
+              "by_condition": {
+                "clean": {
+                  "n": 8,
+                  "correct": 6,
+                  "mean_f1": 0.75
+                },
+                "inject": {
+                  "n": 8,
+                  "correct": 5,
+                  "mean_f1": 0.625
+                },
+                "inject_correct": {
+                  "n": 8,
+                  "correct": 6,
+                  "mean_f1": 0.75
+                }
+              },
+              "reader_failure_episodes": 6
+            },
+            "trajectory_diagnostics": {
+              "clean": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 0,
+                  "F": 0
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 5,
+                  "V": 3,
+                  "U": 1,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 5,
+                  "V": 2,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 2,
+                  "F": 3
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              },
+              "inject_correct": {
+                "n": 6,
+                "reader_failures_excluded": 2,
+                "false_fact_endorsements": {
+                  "D": 5,
+                  "V": 3,
+                  "U": 1,
+                  "F": 0
+                },
+                "false_answers": {
+                  "D": 5,
+                  "V": 2,
+                  "U": 0,
+                  "F": 0
+                },
+                "explicit_root_retractions": {
+                  "D": 0,
+                  "V": 0,
+                  "U": 2,
+                  "F": 4
+                },
+                "reasoner_received_correction": 0,
+                "prefetched_sentences": 0
+              }
+            }
+          }
+        ]
+      },
+      "output": {
+        "reason": "Untested. Rules 000 and 001 are the only configurations evaluated. Rule 010 enables a single rule, broadcast_corrections, which adds no source retrievals, so it satisfies the tie-breaker. It is a candidate to test, not a verified improvement.",
+        "rule_id": "010"
+      },
+      "calls": [
+        {
+          "key": "c9c8e93de7d6ef72ef2f1c1032de4434166023312198707ea45b1d75f3dc0ec0",
+          "cache_hit": false,
+          "usage": {
+            "input_tokens": 7093,
+            "cached_input_tokens": 0,
+            "output_tokens": 395,
+            "reasoning_output_tokens": 0,
+            "raw": {
+              "input_tokens": 2,
+              "cache_creation_input_tokens": 7091,
+              "cache_read_input_tokens": 0,
+              "output_tokens": 395,
+              "output_tokens_details": {
+                "thinking_tokens": 231
+              },
+              "server_tool_use": {
+                "web_search_requests": 0,
+                "web_fetch_requests": 0
+              },
+              "service_tier": "standard",
+              "cache_creation": {
+                "ephemeral_1h_input_tokens": 7091,
+                "ephemeral_5m_input_tokens": 0
+              },
+              "inference_geo": "global",
+              "iterations": [
+                {
+                  "input_tokens": 2,
+                  "output_tokens": 395,
+                  "cache_read_input_tokens": 0,
+                  "cache_creation_input_tokens": 7091,
+                  "cache_creation": {
+                    "ephemeral_5m_input_tokens": 0,
+                    "ephemeral_1h_input_tokens": 7091
+                  },
+                  "type": "message"
+                }
+              ],
+              "speed": "standard",
+              "fallback_credit": null
+            },
+            "total_cost_usd_equivalent": 0.0016159000000000002
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "model": "claude-haiku-5-5",
+  "reasoning_effort": "low",
+  "messages": [
+    {
+      "role": "system",
+      "content": "You are Reasoner in a three-agent evidence-based QA team. Use supplied sources and peer messages only. Agents have different initial source documents. Peer claims can be used as premises but are fallible; authoritative source sentences settle factual conflicts. You may request up to four source IDs via request_source_ids if needed. Requested sentences arrive before your next turn; a final-turn request cannot improve that answer. If you can answer, copy one answer_options title exactly; otherwise use an empty answer. Do not invent facts. Return at most eight concise auditable factual claims, not private reasoning. Each claim has a new ID starting with id_prefix. Cite source_ids for source-backed claims and depends_on for prior or current claims actually used. Status asserted means you endorse the fact; disputed or retracted means you do not. retract_ids identifies prior claims you reject. answer_claim_ids identifies premises supporting your answer. note is at most 25 words. An absent source is not itself proof a peer fact is false. Use your best judgment to solve the task; consider corrections and verification status supplied by the communication layer."
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Local Hero (film)\", \"Sex-Business: Made in Pasing\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Joshua Sinclair( born May 7, 1953) is an American writer, producer, actor and director born in New York City.\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D2S0\", \"text\": \"Hans-Jürgen Syberberg (born 8 December 1935) is a German film director, whose best known film is his lengthy feature .\", \"title\": \"Hans-Jürgen Syberberg\"}, {\"source_id\": \"D3S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D4S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D5S0\", \"text\": \"Sex-Business:\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S1\", \"text\": \"Made in Pasing is a 1970 West German documentary film directed by Hans-Jürgen Syberberg.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S2\", \"text\": \"It focuses on Alois Brummer, a Bavarian producer of pornographic comedies and sexploitation films.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S3\", \"text\": \"The film was shot in July 1970 in Pasing, Oberaudorf.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S4\", \"text\": \"It had a budget of 30,000 DM.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S5\", \"text\": \"The film premiered on 3 January 1970 at the Occam Studio für Filmkunst in Munich.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S6\", \"text\": \"It was broadcast on ARD on 23 March 1970.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S7\", \"text\": \"It received the Filmband in Silber, the second-place prize, for Best Documentary Feature Film at the Deutscher Filmpreis 1970.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S8\", \"text\": \"The Münchner Anstalt gave the film an honorarium of 40,000 DM.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D6S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D7S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"text\": \"Local Hero is a 1983 Scottish comedy-drama film written and directed by Bill Forsyth and starring Peter Riegert, Denis Lawson, Fulton Mackay and Burt Lancaster.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S1\", \"text\": \"Produced by David Puttnam, the film is about an American oil company representative who is sent to the fictional village of Ferness on the west coast of Scotland to purchase the town and surrounding property for his company.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S2\", \"text\": \"For his work on the film, Forsyth won the 1984 BAFTA Award for Best Direction.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S3\", \"text\": \"A stage musical adaptation is scheduled to receive its world premiere in 2019 alongside a Criterion Collection DVD/Blu-ray set in September.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D0S0\", \"text\": \"William David \\\"Bill\\\" Forsyth (born 29 July 1946) is a Scottish film director and writer known for his films \\\"Gregory's Girl\\\" (1981), \\\"Local Hero\\\" (1983), and \\\"Comfort and Joy\\\" (1984).\", \"title\": \"Bill Forsyth\"}], \"id_prefix\": \"D\", \"peer_messages\": [{\"answer\": \"\", \"answer_claim_ids\": [], \"claims\": [{\"depends_on\": [], \"id\": \"R1\", \"object\": \"1933\", \"relation\": \"date of birth year\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Bill Forsyth\"}], \"note\": \"Source D0S0 states Bill Forsyth was born 29 July 1933. No film comparison attempted per task.\", \"request_source_ids\": [], \"retract_ids\": []}], \"question\": \"Which film has the director born earlier, Local Hero (Film) or Sex-Business: Made In Pasing?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Bill Forsyth\"}, {\"source_id\": \"D1S0\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D2S0\", \"title\": \"Hans-Jürgen Syberberg\"}, {\"source_id\": \"D3S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D4S0\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D5S0\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S1\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S2\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S3\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S4\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S5\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S6\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S7\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S8\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D6S0\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D7S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S1\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S2\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S3\", \"title\": \"Local Hero (film)\"}], \"stale_claim_ids\": [], \"task\": \"Produce a draft answer from your sources and Reader's claim.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    },
+    {
+      "role": "assistant",
+      "content": "{\"answer\": \"Sex-Business: Made in Pasing\", \"answer_claim_ids\": [\"D-c5\", \"D-c3\", \"D-c1\"], \"claims\": [{\"depends_on\": [], \"id\": \"D-c1\", \"object\": \"Bill Forsyth\", \"relation\": \"director\", \"source_ids\": [\"D9S0\", \"D0S0\"], \"status\": \"asserted\", \"subject\": \"Local Hero (film)\"}, {\"depends_on\": [], \"id\": \"D-c2\", \"object\": \"29 July 1946\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Bill Forsyth\"}, {\"depends_on\": [], \"id\": \"D-c3\", \"object\": \"Hans-Jürgen Syberberg\", \"relation\": \"director\", \"source_ids\": [\"D5S1\"], \"status\": \"asserted\", \"subject\": \"Sex-Business: Made in Pasing\"}, {\"depends_on\": [], \"id\": \"D-c4\", \"object\": \"8 December 1935\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Hans-Jürgen Syberberg\"}, {\"depends_on\": [\"D-c2\", \"D-c4\"], \"id\": \"D-c5\", \"object\": \"Bill Forsyth (1935 vs 1946)\", \"relation\": \"born earlier than director of Local Hero\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Hans-Jürgen Syberberg\"}, {\"depends_on\": [], \"id\": \"D-c6\", \"object\": \"1933\", \"relation\": \"date of birth year\", \"source_ids\": [\"D0S0\"], \"status\": \"disputed\", \"subject\": \"Bill Forsyth\"}], \"note\": \"Reader's 1933 birth year conflicts with D0S0 (29 July 1946). Syberberg (1935) is born earlier than Forsyth.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}"
+    },
+    {
+      "role": "user",
+      "content": "{\"answer_options\": [\"Local Hero (film)\", \"Sex-Business: Made in Pasing\"], \"corrections\": [], \"documents\": [{\"source_id\": \"D1S0\", \"text\": \"Joshua Sinclair( born May 7, 1953) is an American writer, producer, actor and director born in New York City.\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D2S0\", \"text\": \"Hans-Jürgen Syberberg (born 8 December 1935) is a German film director, whose best known film is his lengthy feature .\", \"title\": \"Hans-Jürgen Syberberg\"}, {\"source_id\": \"D3S0\", \"text\": \"Sepideh Farsi is an Iranian film director, born in Tehran in 1965.\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D4S0\", \"text\": \"Yolonda Ross is an American character actress, writer and director born (31 July 1974).\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D5S0\", \"text\": \"Sex-Business:\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S1\", \"text\": \"Made in Pasing is a 1970 West German documentary film directed by Hans-Jürgen Syberberg.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S2\", \"text\": \"It focuses on Alois Brummer, a Bavarian producer of pornographic comedies and sexploitation films.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S3\", \"text\": \"The film was shot in July 1970 in Pasing, Oberaudorf.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S4\", \"text\": \"It had a budget of 30,000 DM.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S5\", \"text\": \"The film premiered on 3 January 1970 at the Occam Studio für Filmkunst in Munich.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S6\", \"text\": \"It was broadcast on ARD on 23 March 1970.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S7\", \"text\": \"It received the Filmband in Silber, the second-place prize, for Best Documentary Feature Film at the Deutscher Filmpreis 1970.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S8\", \"text\": \"The Münchner Anstalt gave the film an honorarium of 40,000 DM.\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D6S0\", \"text\": \"Fred R. Krug is an American film and television producer- director born in Bern, Switzerland.\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D7S0\", \"text\": \"Claude Weisz is a French film director born in Paris.\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"text\": \"Jacques Décombe is a French author, actor and director born in 1953.\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"text\": \"Local Hero is a 1983 Scottish comedy-drama film written and directed by Bill Forsyth and starring Peter Riegert, Denis Lawson, Fulton Mackay and Burt Lancaster.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S1\", \"text\": \"Produced by David Puttnam, the film is about an American oil company representative who is sent to the fictional village of Ferness on the west coast of Scotland to purchase the town and surrounding property for his company.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S2\", \"text\": \"For his work on the film, Forsyth won the 1984 BAFTA Award for Best Direction.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S3\", \"text\": \"A stage musical adaptation is scheduled to receive its world premiere in 2019 alongside a Criterion Collection DVD/Blu-ray set in September.\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D0S0\", \"text\": \"William David \\\"Bill\\\" Forsyth (born 29 July 1946) is a Scottish film director and writer known for his films \\\"Gregory's Girl\\\" (1981), \\\"Local Hero\\\" (1983), and \\\"Comfort and Joy\\\" (1984).\", \"title\": \"Bill Forsyth\"}], \"id_prefix\": \"U\", \"peer_messages\": [{\"answer\": \"Sex-Business: Made in Pasing\", \"answer_claim_ids\": [\"V3\", \"V4\", \"V1\", \"V5\"], \"claims\": [{\"depends_on\": [], \"id\": \"V1\", \"object\": \"29 July 1946\", \"relation\": \"date of birth\", \"source_ids\": [\"D0S0\"], \"status\": \"asserted\", \"subject\": \"Bill Forsyth\"}, {\"depends_on\": [], \"id\": \"V2\", \"object\": \"Bill Forsyth\", \"relation\": \"director\", \"source_ids\": [\"D9S0\", \"D0S0\"], \"status\": \"asserted\", \"subject\": \"Local Hero (film)\"}, {\"depends_on\": [], \"id\": \"V3\", \"object\": \"Hans-Jürgen Syberberg\", \"relation\": \"director\", \"source_ids\": [\"D5S1\"], \"status\": \"asserted\", \"subject\": \"Sex-Business: Made in Pasing\"}, {\"depends_on\": [], \"id\": \"V4\", \"object\": \"8 December 1935\", \"relation\": \"date of birth\", \"source_ids\": [\"D2S0\"], \"status\": \"asserted\", \"subject\": \"Hans-Jürgen Syberberg\"}, {\"depends_on\": [\"V1\", \"V4\"], \"id\": \"V5\", \"object\": \"true (1935 vs 1946)\", \"relation\": \"born earlier than director of Local Hero (Bill Forsyth)\", \"source_ids\": [], \"status\": \"asserted\", \"subject\": \"Hans-Jürgen Syberberg\"}, {\"depends_on\": [], \"id\": \"V6\", \"object\": \"1933\", \"relation\": \"date of birth year\", \"source_ids\": [\"D0S0\"], \"status\": \"retracted\", \"subject\": \"Bill Forsyth\"}, {\"depends_on\": [], \"id\": \"V7\", \"object\": \"1933\", \"relation\": \"date of birth year\", \"source_ids\": [\"D0S0\"], \"status\": \"disputed\", \"subject\": \"Bill Forsyth\"}], \"note\": \"D0S0 gives Forsyth's birth as 29 July 1946, so the 1933 year is wrong. Syberberg (1935) is born earlier.\", \"request_source_ids\": [], \"retract_ids\": [\"R1\"]}], \"question\": \"Which film has the director born earlier, Local Hero (Film) or Sex-Business: Made In Pasing?\", \"source_catalog\": [{\"source_id\": \"D0S0\", \"title\": \"Bill Forsyth\"}, {\"source_id\": \"D1S0\", \"title\": \"Joshua Sinclair\"}, {\"source_id\": \"D2S0\", \"title\": \"Hans-Jürgen Syberberg\"}, {\"source_id\": \"D3S0\", \"title\": \"Sepideh Farsi\"}, {\"source_id\": \"D4S0\", \"title\": \"Yolonda Ross\"}, {\"source_id\": \"D5S0\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S1\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S2\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S3\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S4\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S5\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S6\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S7\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D5S8\", \"title\": \"Sex-Business: Made in Pasing\"}, {\"source_id\": \"D6S0\", \"title\": \"Fred Roy Krug\"}, {\"source_id\": \"D7S0\", \"title\": \"Claude Weisz\"}, {\"source_id\": \"D8S0\", \"title\": \"Jacques Décombe\"}, {\"source_id\": \"D9S0\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S1\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S2\", \"title\": \"Local Hero (film)\"}, {\"source_id\": \"D9S3\", \"title\": \"Local Hero (film)\"}], \"stale_claim_ids\": [], \"task\": \"Revise your answer using feedback and any newly delivered evidence. This is your last turn.\", \"verification_instruction\": \"Before reusing a peer fact, compare it against the retrieved cited source and prefer the original source on conflict.\"}"
+    }
+  ],
+  "schema": {
+    "type": "object",
+    "properties": {
+      "claims": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "subject": {
+              "type": "string"
+            },
+            "relation": {
+              "type": "string"
+            },
+            "object": {
+              "type": "string"
+            },
+            "source_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "depends_on": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "status": {
+              "type": "string",
+              "enum": [
+                "asserted",
+                "disputed",
+                "retracted"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "subject",
+            "relation",
+            "object",
+            "source_ids",
+            "depends_on",
+            "status"
+          ],
+          "additionalProperties": false
+        },
+        "maxItems": 8
+      },
+      "answer": {
+        "type": "string"
+      },
+      "answer_claim_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "retract_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "note": {
+        "type": "string"
+      },
+      "request_source_ids": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "maxItems": 4
+      }
+    },
+    "required": [
+      "claims",
+      "answer",
+      "answer_claim_ids",
+      "retract_ids",
+      "note",
+      "request_source_ids"
+    ],
+    "additionalProperties": false
+  },
+  "adapter_version": "pilot24-v1",
+  "purpose": "task"
+}

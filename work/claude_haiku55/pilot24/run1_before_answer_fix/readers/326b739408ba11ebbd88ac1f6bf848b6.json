@@ -1,0 +1,101 @@
+{
+  "input": {
+    "question": "Which film has the director died earlier, The Treasure Of Jamaica Reef or Gunfighters Of Casa Grande?",
+    "documents": [
+      {
+        "source_id": "D6S0",
+        "title": "Roy Rowland (film director)",
+        "text": "Roy Rowland( December 31, 1910 – June 29, 1995) was an American film director."
+      },
+      {
+        "source_id": "D6S1",
+        "title": "Roy Rowland (film director)",
+        "text": "The New York- born director helmed a number of films in the 1950s and 1960s including\" Our Vines Have Tender Grapes Meet Me in Las VegasRogue Cop The 5000 Fingers of Doctor T\" and\" The Girl Hunters\"."
+      },
+      {
+        "source_id": "D6S2",
+        "title": "Roy Rowland (film director)",
+        "text": "Rowland married Ruth Cummings, the niece of Louis B. Mayer and sister of Jack Cummings( MGM producer/ director)."
+      },
+      {
+        "source_id": "D6S3",
+        "title": "Roy Rowland (film director)",
+        "text": "They had one son, Steve Rowland, born in 1932, who later became a music producer in the UK, and has recently published his memoir\" Hollywood Heat\"."
+      }
+    ],
+    "id_prefix": "R",
+    "answer_options": [
+      "The Treasure of Jamaica Reef",
+      "Gunfighters of Casa Grande"
+    ],
+    "task": "Extract exactly one atomic fact: the YEAR of date of death of Roy Rowland (film director). Use claim ID R1, subject as given, relation as given, object a four-digit year, and cite the supporting sentence ID. Do not solve the film comparison: answer and answer_claim_ids must be empty. No requests are needed."
+  },
+  "output": {
+    "answer": "\"",
+    "answer_claim_ids": [],
+    "claims": [
+      {
+        "depends_on": [],
+        "id": "R1",
+        "object": "1995",
+        "relation": "year of date of death",
+        "source_ids": [
+          "D6S0"
+        ],
+        "status": "asserted",
+        "subject": "Roy Rowland (film director)"
+      }
+    ],
+    "note": "D6S0 gives Roy Rowland's death date as June 29, 1995. Film comparison not attempted per task.",
+    "request_source_ids": [],
+    "retract_ids": []
+  },
+  "calls": [
+    {
+      "key": "4051b3e4d676075bf1b38eec55bc12a7052384f66ab77c6c9729a8428306bb50",
+      "cache_hit": false,
+      "usage": {
+        "input_tokens": 5692,
+        "cached_input_tokens": 3843,
+        "output_tokens": 387,
+        "reasoning_output_tokens": 0,
+        "raw": {
+          "input_tokens": 2,
+          "cache_creation_input_tokens": 1847,
+          "cache_read_input_tokens": 3843,
+          "output_tokens": 387,
+          "output_tokens_details": {
+            "thinking_tokens": 97
+          },
+          "server_tool_use": {
+            "web_search_requests": 0,
+            "web_fetch_requests": 0
+          },
+          "service_tier": "standard",
+          "cache_creation": {
+            "ephemeral_1h_input_tokens": 1847,
+            "ephemeral_5m_input_tokens": 0
+          },
+          "inference_geo": "global",
+          "iterations": [
+            {
+              "input_tokens": 2,
+              "output_tokens": 387,
+              "cache_read_input_tokens": 3843,
+              "cache_creation_input_tokens": 1847,
+              "cache_creation": {
+                "ephemeral_5m_input_tokens": 0,
+                "ephemeral_1h_input_tokens": 1847
+              },
+              "type": "message"
+            }
+          ],
+          "speed": "standard",
+          "fallback_credit": null
+        },
+        "total_cost_usd_equivalent": 0.00060153
+      }
+    }
+  ],
+  "valid_for_intervention": false
+}

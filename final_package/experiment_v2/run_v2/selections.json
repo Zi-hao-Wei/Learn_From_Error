@@ -1,0 +1,225 @@
+{
+  "greedy_single_rule": {
+    "method": "greedy_single_rule",
+    "evaluated": [
+      "00000",
+      "10000",
+      "01000",
+      "00100",
+      "00010",
+      "00001"
+    ],
+    "selected": "10000",
+    "selection_rule": "highest dev accuracy, ties by F1"
+  },
+  "random": {
+    "method": "random",
+    "evaluated": [
+      "00000",
+      "00001",
+      "11000",
+      "01110",
+      "10100",
+      "10101"
+    ],
+    "selected": "00000",
+    "selection_rule": "highest dev accuracy, ties by F1"
+  },
+  "llm_score_only": {
+    "method": "llm_score_only",
+    "evaluated": [
+      "00000",
+      "11111",
+      "10001",
+      "01110",
+      "00001",
+      "01000"
+    ],
+    "selected": "00000",
+    "selection_rationale": "00000 and 00001 tied for the highest development accuracy (0.311). The final consistency check showed no measurable gain, so the simpler protocol is the better tie-breaker for a small model. Its slightly higher F1 is consistent with that choice but not decisive.",
+    "history": [
+      {
+        "round": 1,
+        "attempt": 0,
+        "proposal": {
+          "bits": "11111",
+          "rationale": "Testing all five rules against 00000 gives the broadest contrast and lets verification, correction, and dependent-claim revision work together. It won’t isolate any one rule, but it leaves four evaluations for targeted comparisons from a full-protocol baseline."
+        },
+        "candidate": "11111"
+      },
+      {
+        "round": 2,
+        "attempt": 0,
+        "proposal": {
+          "bits": "10001",
+          "rationale": "Test whether citing evidence at each hop and checking the final relation help without correction broadcasts, stale-claim recomputation, or a context reset. Comparing this with 00000 tests the two checks together; comparing it with 11111 tests what the three omitted rules add when those checks are active. Look for gains across conditions rather than a small lead in one."
+        },
+        "candidate": "10001"
+      },
+      {
+        "round": 3,
+        "attempt": 0,
+        "proposal": {
+          "bits": "01110",
+          "rationale": "This completes a 2×2 comparison. Against 00000, it tests whether correction broadcast, dependent-claim revision, and context refresh help together without the two checks. Against 11111, it tests what the checks add when that bundle is active. These contrasts can guide the last two evaluations without treating the small 00000–10001 gap as decisive."
+        },
+        "candidate": "01110"
+      },
+      {
+        "round": 4,
+        "attempt": 0,
+        "proposal": {
+          "bits": "00001",
+          "rationale": "Comparing 00001 with 00000 isolates the final consistency check; comparing it with 10001 isolates the added effect of source verification when that check is active. This tests whether a small model benefits from checking the four-hop chain and requested relation without requiring every agent to report citations. The existing 2.2-point accuracy gap between 00000 and 10001 is too small to settle that question."
+        },
+        "candidate": "00001"
+      },
+      {
+        "round": 5,
+        "attempt": 0,
+        "proposal": {
+          "bits": "01000",
+          "rationale": "Comparing 01000 with 00000 isolates whether explicitly passing the reviewer’s correction helps the final agent use it. Comparing 01000 with 01110 then tests the combined effect of adding dependent-claim revision and context refresh. This probes whether a simpler protocol can retain a useful correction without the full bundle; an accuracy change under about five points would be inconclusive."
+        },
+        "candidate": "01000"
+      }
+    ],
+    "dev_argmax": "00000"
+  },
+  "llm_trace_rewrite": {
+    "method": "llm_trace_rewrite",
+    "evaluated": [
+      "00000",
+      "11101+e864da07",
+      "10101+858f783b",
+      "10101+eb2dccfc",
+      "10101+f882627f",
+      "10101+59227796"
+    ],
+    "selected": "10101+f882627f",
+    "selection_rationale": "It leads in overall accuracy (51.1% vs. 43.3% for the runner-up), with the best clean and source-noise accuracy. Its synthetic accuracy is only one question behind the leader. Requiring the final agent to compare concrete answers rather than treat a missing bridge as a reason to abstain addresses a recurring failure and is consistent with the lowest reader-to-final regression (2.2%) and false-retraction proxy (1.1%).",
+    "history": [
+      {
+        "round": 1,
+        "attempt": 0,
+        "proposal": {
+          "analysis": "The Reasoner improves on the Reader (47.8% vs. 44.4%), but final accuracy falls to 31.1%. In the examples, review sometimes rejects a valid paraphrase and sometimes identifies a real bridge error. The shared failure is treating either objection as grounds to discard the answer without comparing alternatives.",
+          "bits": "11101",
+          "rules": [
+            {
+              "agent": "reasoner",
+              "text": "Trace forward from the starting clue and backward from passages giving the requested answer type. Check where the paths meet: match identifiers, qualifiers, and relation direction, not just names. If they disagree, revisit the first mismatched link."
+            },
+            {
+              "agent": "reviewer",
+              "text": "Identify the exact disputed link and classify it as contradicted or merely unconfirmed. Accept paraphrases that entail the claim. Before proposing a replacement, cite the competing passage and explain why its candidate better satisfies the requested relation and bridge constraints."
+            },
+            {
+              "agent": "final",
+              "text": "Compare the original and revised candidates against the passages, not agent votes. A missing bridge lowers confidence but does not establish that another answer is better. Return the best-supported candidate in the requested form; abstain only if no candidate has relevant evidence."
+            }
+          ],
+          "rationale": "Source checks target weak links; correction broadcast and dependent revision let a specific finding repair the chain. Leaving context refresh off keeps earlier candidates available for comparison. The final check tests the requested relation without giving an unsupported verdict automatic veto power."
+        },
+        "candidate": "11101+e864da07"
+      },
+      {
+        "round": 2,
+        "attempt": 0,
+        "proposal": {
+          "analysis": "In all four shown failures, Reader and Reasoner named the gold answer. Reviewer then treated a disputed bridge or a valid paraphrase as grounds to retract it, and Final returned uncertainty rather than a competing answer. Reader accuracy is also below 0.45, so preserving its candidate should be a fallback, not a veto on corrections.",
+          "bits": "10101",
+          "rules": [
+            {
+              "agent": "reader",
+              "text": "Trace forward from the starting clue and backward from passages expressing the requested relation. Match identifiers and qualifiers where the paths meet. Pass the best answer, its endpoint citation, and the weakest bridge separately so later agents can revisit that bridge without losing the candidate."
+            },
+            {
+              "agent": "reviewer",
+              "text": "Review the proposed answer value separately from its explanation. Accept equivalent wording. If a link fails, identify it and say whether it is missing or contradicted. Propose a replacement only if you can name it and cite evidence that favors it over the incumbent."
+            },
+            {
+              "agent": "final",
+              "text": "Return the best-supported answer value in the requested form. Compare candidates on the requested relation and bridge fit. If review finds a gap but no better candidate, retain the strongest passage-backed value; do not substitute a review verdict or uncertainty statement for it."
+            }
+          ],
+          "rationale": "Disabling correction broadcast tests whether Final benefits from seeing the critique without receiving it as a privileged update. Source checks, dependent-claim revision, and final consistency checks remain available for genuine corrections. The observed accuracy gain is within noise; the repeated retraction pattern motivates this trial."
+        },
+        "candidate": "10101+858f783b"
+      },
+      {
+        "round": 3,
+        "attempt": 0,
+        "proposal": {
+          "analysis": "In all four shown failures, the reader and reasoner retained the correct value. Review identified a weak or incorrect bridge, but the final agent treated that defect as grounds to abstain. Some bridge errors began with the reader attaching a relation to the wrong subject.",
+          "bits": "10101",
+          "rules": [
+            {
+              "agent": "reader",
+              "text": "Unpack nested clues into ordered relations, keeping each modifier with its subject. Trace forward from the starting clue and backward from passages stating the requested relation. Pass the endpoint subject, answer value, and citation together; identify the weakest bridge separately."
+            },
+            {
+              "agent": "reviewer",
+              "text": "State separately what the endpoint passage supports and which bridge, if any, is missing or contradicted. If proposing a different answer, name its value and cite why its subject and relation fit better. Otherwise flag the bridge for repair without retracting the candidate."
+            },
+            {
+              "agent": "final",
+              "text": "Compare concrete values from earlier messages and passages, not review verdicts. Prefer the value whose subject best fits the clues and whose passage states the requested relation. If a bridge remains unresolved and no alternative fits better, return the strongest passage-backed value alone, preserving relevant qualifiers."
+            }
+          ],
+          "rationale": "Keep the strongest observed configuration and test a narrower change: make agents pass the endpoint subject with its value and distinguish correcting a bridge from replacing an answer. This targets the observed regressions without requiring the final agent to trust the reader blindly."
+        },
+        "candidate": "10101+eb2dccfc"
+      },
+      {
+        "round": 4,
+        "attempt": 0,
+        "proposal": {
+          "analysis": "In the shown regressions, the reader and reasoner retain the correct value, but the reviewer challenges a bridge and the final agent returns that objection instead of an answer. Some bridge objections are valid; the error is treating them as evidence for discarding the value without comparing alternatives. Reader accuracy below 0.5 shows that initial candidate selection is also a bottleneck.",
+          "bits": "10101",
+          "rules": [
+            {
+              "agent": "reader",
+              "text": "Trace forward from the starting clue and backward from passages expressing the requested relation. Match identifiers and qualifiers where the paths meet. Pass the best answer, its endpoint citation, and the weakest bridge separately so later agents can revisit that bridge without losing the candidate."
+            },
+            {
+              "agent": "reviewer",
+              "text": "Review the proposed answer value separately from its explanation. Accept equivalent wording. If a link fails, identify it and say whether it is missing or contradicted. Propose a replacement only if you can name it and cite evidence that favors it over the incumbent."
+            },
+            {
+              "agent": "final",
+              "text": "Select one concrete value even if every chain is incomplete. Compare the reader’s value with alternatives from later agents or passages by endpoint subject, requested relation, and bridge fit. A verdict or insufficiency statement is not an alternative. Return only the winning value with the requested qualifiers."
+            }
+          ],
+          "rationale": "This changes only the final rule from 10101+858f783b, isolating the decision that failed in the examples. It requires a concrete choice without making the reader authoritative: a better-supported alternative can still win. The small score difference between the two evaluated 10101 protocols does not justify changing several stages at once."
+        },
+        "candidate": "10101+f882627f"
+      },
+      {
+        "round": 5,
+        "attempt": 0,
+        "proposal": {
+          "analysis": "Two correct reader values were lost when later agents treated a faulty or incomplete bridge as grounds to abstain. In another case, every agent found the spouse link but returned the person in the wrong role. The flow answer captured the direction but omitted the fuller description expected by the gold answer.",
+          "bits": "10101",
+          "rules": [
+            {
+              "agent": "reader",
+              "text": "Trace forward from the starting clue and backward from passages expressing the requested relation. Keep modifiers and exclusions attached to their subjects; match identifiers and relation direction where the paths meet. Pass the best answer, its endpoint citation, and the weakest bridge separately."
+            },
+            {
+              "agent": "reviewer",
+              "text": "Review the proposed answer value separately from its explanation. Accept equivalent wording. If a link fails, identify it and say whether it is missing or contradicted. Propose a replacement only if you can name it and cite evidence that favors it over the incumbent."
+            },
+            {
+              "agent": "final",
+              "text": "Substitute the reader’s value and each concrete alternative into the question’s answer slot. Select the value whose role, endpoint evidence, and bridge fit best, even if every chain is incomplete. Return only the answer-bearing phrase, preserving qualifiers that describe the requested attribute. A verdict is not an alternative."
+            }
+          ],
+          "rationale": "Keep the leading configuration and its reviewer rule, which together with the prior reader and final rules showed little reader-to-final regression. The changes target distinct errors: preserve clue scope while tracing, test who or what belongs in the answer slot, and retain relevant endpoint wording without returning the explanation."
+        },
+        "candidate": "10101+59227796"
+      }
+    ],
+    "dev_argmax": "10101+f882627f"
+  }
+}

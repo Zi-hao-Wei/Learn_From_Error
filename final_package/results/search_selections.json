@@ -1,0 +1,62 @@
+{
+  "score_only": {
+    "config": "10000",
+    "rationale": "Source verification is the only enabled mechanism, and this configuration has the strongest observed overall performance: tied-best accuracy (0.250) and the highest F1 (0.330). Its simpler communication pattern is also less likely to introduce compounding revision or consistency errors on held-out multi-hop tasks."
+  },
+  "trace_guided": {
+    "config": "10000",
+    "rationale": "This configuration has the strongest overall held-out signal: tied-best accuracy (0.250), highest F1 (0.330), solid Reader and Reasoner scores (0.350 each), moderate regression (0.150), and zero false-retraction proxy. It therefore offers the best balance of effectiveness and robustness for multi-hop generalization."
+  },
+  "random": [
+    {
+      "rep": 0,
+      "candidates": [
+        "00110",
+        "10100",
+        "01010"
+      ],
+      "config": "00110",
+      "dev_accuracy": 0.15
+    },
+    {
+      "rep": 1,
+      "candidates": [
+        "00001",
+        "11000",
+        "11101"
+      ],
+      "config": "00001",
+      "dev_accuracy": 0.25
+    },
+    {
+      "rep": 2,
+      "candidates": [
+        "00101",
+        "11101",
+        "10001"
+      ],
+      "config": "00101",
+      "dev_accuracy": 0.2
+    },
+    {
+      "rep": 3,
+      "candidates": [
+        "01000",
+        "10010",
+        "00001"
+      ],
+      "config": "00001",
+      "dev_accuracy": 0.25
+    },
+    {
+      "rep": 4,
+      "candidates": [
+        "01010",
+        "10000",
+        "10010"
+      ],
+      "config": "10000",
+      "dev_accuracy": 0.25
+    }
+  ]
+}

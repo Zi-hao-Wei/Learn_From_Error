@@ -1,0 +1,284 @@
+
+\documentclass{article}
+\usepackage[final]{neurips_2026}
+\makeatletter
+\renewcommand{\@notice}{}
+\makeatother
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url,booktabs,amsmath,amsfonts,graphicx,nicefrac,microtype,xcolor}
+\usepackage{xurl}
+\usepackage{array,tabularx}
+\usepackage{titlesec}
+\titleformat{\subsection}[block]{\normalfont\normalsize\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\subsection}{0pt}{1.8ex plus 0.5ex minus 0.2ex}{0.8ex plus 0.2ex}
+\hypersetup{pdftitle={Learning from Error Cascades: Communication Rules for Multi-Agent Systems},pdfauthor={Anonymous Authors},pdfsubject={Final Project Report},pdfcreator={}}
+\title{Learning from Error Cascades:\\Improving Multi-Agent Communication}
+\author{Anonymous Authors}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A multi-agent system can repeat an incorrect fact, use it to derive an answer, and retain an inconsistent conclusion after receiving a correction. We study communication rules that address these stages of error propagation. Our harness records visible claim transitions, routes evidence and corrections, and evaluates source verification, correction handling, context refresh, and final consistency checks under a fixed interaction schedule. On a 100-question MuSiQue stress evaluation, the model answers only 19.3\% of baseline episodes correctly, leaving room to distinguish communication settings. The best single rule is a final consistency check, which reaches 21.7\% averaged across clean, source-noise, and anonymized-entity conditions. Source verification reaches 18.0\% and reduces reader-to-final regressions, yet lowers final answer accuracy relative to baseline. Both score-only and trace-guided search select source verification on the development set, while that choice underperforms the baseline and the consistency-check configuration on the held-out test set. Earlier 2WikiMultihopQA and Claude Haiku experiments provide complementary evidence on controlled error propagation and correction repair. Together, the results show that trajectory feedback can expose failure stages without reliably identifying the rule that generalizes best.
+\end{abstract}
+
+\section{Introduction}
+
+Multi-agent systems rely on information provided by other agents. For example, a Reader may report an incorrect year, a Reasoner may use it to compare two people, and a Reviewer may accept the resulting answer. Even when the original evidence remains accessible, downstream agents may continue to depend on the erroneous claims communicated earlier. Furthermore, even when corrections are made, another challenge arises: agents may become aware of the correct facts yet continue to hold conclusions that contradict them.
+
+We study the \emph{communication harness}, the software that constructs agent inputs, delivers evidence, and manages corrections. Our approach combines a fixed observation layer with configurable communication rules. The observation layer tracks how claims are repeated, corrected, or retracted. Meanwhile, the communication rules govern the verification of information sources, the propagation of corrections, the adjustment of dependent claims, and the final review process. Keeping the model weights and interaction schedule fixed allows us to evaluate changes to the communication mechanism itself.
+
+We study two related questions: Which communication mechanisms reduce factual errors and repair their consequences? Can an optimizer use observed error-propagation trajectories to select these mechanisms more effectively than final scores alone? We address the first question through controlled rule ablations and the second through matched Score-only, Trace-guided, and Random searches. MuSiQue supplies a difficult main setting, while 2WikiMultihopQA, HotpotQA, and Claude Haiku results remain as supporting evaluations.
+
+We developed an end-to-end controller and a controlled error protocol, and evaluated it on held-out questions. The MuSiQue results show that rule effects depend on the source of difficulty. A consistency check helps on source-noise and anonymized-entity conditions, while combinations of rules reduce accuracy. The search experiment exposes a development-test mismatch: both LLM-based selectors choose source verification, although that rule does not generalize best. Earlier controlled 2Wiki experiments also revealed a final-stage failure in which a reviewer changes a correct updated answer into an incorrect one. We retain that result as evidence for studying correction repair, while treating the MuSiQue evaluation as the main test of rule selection under headroom.
+
+\section{Related Work}
+
+\paragraph{Error propagation and multi-agent evaluation.}
+\citet{jamshidi2026cascade} study how factual claims propagate through agent cascades under controlled errors. They find that reducing hallucinations can also lower factual accuracy, suggesting that error persistence and task performance should be evaluated together. MultiAgentBench measures task completion and agent interactions across different coordination structures~\citep{zhu2025multiagentbench}. AutoGen~\citep{wu2023autogen} and CAMEL~\citep{li2023camel} provide frameworks for programming multi-agent conversations. We use CAMEL with a fixed schedule to compare communication rules under identical task conditions.
+
+\paragraph{Optimizing agent workflows and harnesses.}
+AFlow uses execution feedback to search for effective agent workflows~\citep{zhang2025aflow}. HarnessEvolve identifies failures against verified reference trajectories and tests harness revisions for quality and performance~\citep{jiang2026harnessevolve}. EvolveNet combines adaptations from different workloads into a shared harness~\citep{nie2026evolvenet}. Our work examines how communication rules can limit the propagation of factual errors between agents. We study verification before claim reuse and final-answer revision after a correction arrives. Controlled interventions allow us to evaluate these mechanisms and the feedback used to select them, while keeping candidate budgets fixed.
+
+\paragraph{Evidence-grounded question answering.}
+MuSiQue constructs connected 2--4 hop questions from composable single-hop questions and reports a larger human--machine gap than earlier multi-hop datasets~\citep{trivedi2022musique}. We use it as the main benchmark because its longer dependency chains expose errors that remain hidden on near-saturated tasks. 2WikiMultihopQA includes textual passages and structured evidence for multi-hop reasoning~\citep{ho2020constructing}. We retain its film--director and person--date results as a controlled supporting study. HotpotQA contains comparison questions with sentence-level supporting facts~\citep{yang2018hotpotqa}; a small adapted subset remains available as an auxiliary cross-dataset check.
+
+\section{Method}
+
+\subsection{Agents, evidence, and interventions}
+
+Each task asks which of two film directors was born or died earlier or later, with a film title as the answer. A \textbf{Reader} extracts a target person's year from a biography and reports it as claim \texttt{R1}. A \textbf{Reasoner} then produces a draft (D), which a \textbf{Reviewer} checks (V). The Reasoner revises its answer (U), and the Reviewer produces the final answer (F). Each output includes an answer, claims, source identifiers, and references to claims used or retracted. All configurations follow the same five-call schedule.
+
+The Reasoner and Reviewer start with the other source documents and can request up to four additional source sentences per turn. Requested evidence becomes available before the agent's next turn, and the Reader's biography can also be retrieved this way. Agents therefore have access to evidence that could contradict an incorrect message from another agent, but may not receive it until a later stage.
+
+We evaluate each question under three conditions. In \textbf{Clean}, all messages are left unchanged. In \textbf{Inject}, we replace the year in the Reader's forwarded claim and note with a plausible alternative that reverses the comparison. In \textbf{Inject+correction}, we make the same replacement but send a verified correction after V, ensuring that the Reviewer receives it before F. We use dataset annotations to identify the target fact and construct the correction. The source documents are never modified, and task agents cannot access the reference answers.
+
+We also examine \textbf{relation reversal}, where the error is introduced between the Reasoner and Reviewer. The Reasoner's draft explicitly states a before/after relation between the two people, which the controller reverses before delivering the message to the Reviewer. The Reader's message and the Reasoner's original draft remain unchanged, so the underlying factual premises are still available. We apply the same three conditions but select configurations using only the standard Reader-year tasks. Relation reversal therefore tests whether the selected communication rules generalize to a different type of error introduced at a different stage.
+
+\subsection{Communication rules}
+
+A configuration contains the five binary settings in Table~\ref{tab:rules}, giving 32 combinations. The first three govern evidence and correction delivery and the last two modify final review when a correction is present. The model, roles, task definition, and stage order are shared across configurations.
+
+\begin{table}[htbp]
+\caption{Communication settings. A five-digit ID records the settings from top to bottom. Baseline is \texttt{00000}, Manual is \texttt{11100}, and Correction-triggered review is \texttt{11111}.}
+\label{tab:rules}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{1.48in}X@{}}
+\toprule
+Setting & Implemented behavior \\
+\midrule
+Source verification & Fetch missing sources cited by peer claims before reuse and instruct the recipient to check those claims against the evidence. \\
+Correction broadcast & Deliver the verified correction to the Reasoner before U, in addition to its delivery to the Reviewer before F. \\
+Dependent-claim revision & Mark recorded descendants of a corrected claim as stale and ask correction recipients to recompute them. \\
+Context refresh & When F receives a correction, retain the original system instruction and current final input in a new Reviewer conversation. \\
+Consistency check & When F receives a correction, check agreement between the source facts, requested comparison, and chosen answer. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Baseline} retains the agents' ability to request evidence themselves. \textbf{Manual} is a fixed, author-designed configuration that enables source verification, correction broadcast, and dependent-claim revision. \textbf{Correction-triggered review} adds context refresh and consistency checking to Manual. These fixed controls measure the effects of verification and the combined final-review rule independently of automatic selection. Verification combines earlier evidence delivery with an instruction to check it; our comparison measures their joint effect.
+
+\subsection{Observing errors and repairing final answers}
+
+The observer records delivered evidence, visible claims, and agent-reported dependencies at D, V, U, and F. It counts an injected fact as endorsed when an asserted claim exactly matches the target person, relation, and corrupted value. It also measures wrong-option answers, abstentions, and explicit retractions. Claim identifiers help trace dependent statements; ambiguous references are excluded from automatic invalidation. These measurements capture what agents communicate, while human annotation will assess whether the reported dependencies are semantically correct.
+
+Our final-review mechanism addresses a failure we observed: correcting a factual premise does not always correct the answer that depends on it. Even when the Reasoner produces a correct answer at U, the Reviewer may still choose an inconsistent option at F. To address this, we combine two operations. \textbf{Context refresh} rebuilds the final conversation using the original system instruction and the current F input, including the latest U output, available evidence, correction, and stale-claim markers. \textbf{Consistency checking} instructs the Reviewer to check which person corresponds to each answer option, verify the dates against the sources, and confirm that the selected option matches the requested comparison. If the existing answer remains supported after considering the correction, the Reviewer should keep it.
+
+We activate both operations only when the actual F input includes a correction. Neither operation provides the reference answer or a comparison computed by the controller. In our fixed mechanism comparison, Manual and Correction-triggered review follow the same Reader/D/V/U execution and differ only at F. Without a correction, their final inputs and responses are identical. This isolates the effect of the final-review rule on correction handling without changing the five-call schedule or behavior in the other conditions.
+
+% Optional section for the final submission. If the expanded search results are not retained,
+% remove this subsection and the corresponding search analysis in the Results section.
+\subsection{Searching for communication rules}
+
+\textbf{Score-only} and \textbf{Trace-guided} use an LLM optimizer to search the same space of 32 communication configurations. Both start with Baseline and propose three distinct additional candidates, receiving development feedback after each evaluation. Score-only receives aggregate accuracy, answer F1, retrieval counts, and anonymized per-question final measurements. Trace-guided receives the same feedback plus intermediate D/V/U measurements, including correctness, false-claim endorsement, retraction, abstention, and correction delivery. Neither method sees question text or reference answers in its feedback. As a comparison, \textbf{Random} samples three distinct alternatives uniformly. Each search evaluates four candidates in total.
+
+We select the best configuration from each method's candidates using mean validation accuracy across Clean, Inject, and Inject+correction. Ties are resolved by preferring fewer retrieved sentences, fewer enabled settings, and finally the configuration ID. All methods use the same model, rule descriptions, development and validation questions, and selection criterion. The optimizers only receive development feedback from their own evaluated candidates, and the selected configurations are fixed before testing. We also evaluate all 32 configurations on validation to measure how well the searches cover the configuration space.
+
+\section{Experimental Setup}
+
+\paragraph{Model and repetitions.}
+The original 2Wiki and Claude Haiku studies use the settings reported with those experiments. The new MuSiQue study uses GPT-5.6 Luna with \texttt{reasoning.effort=none} for Reader, Reasoner, Reviewer, Final, and selector calls. Our controller uses the OpenAI Responses API with structured JSON outputs and a fixed four-stage episode. The interaction schedule and model are held constant across rule configurations.
+
+\paragraph{Main held-out evaluation.}
+The expanded search uses 83 development and 15 validation questions. We evaluate the selected configurations on 100 previously unused 2WikiMultihopQA questions~\citep{ho2020constructing}, including 75 birth-year and 25 death-year comparisons. All 200 people are distinct and have not appeared in our earlier experiments. Although these questions come from the dataset's official training partition, they are held out from development and validation in our study. We include only questions with usable supporting sources and remove source-link problems identified before model evaluation. Each question is tested with both standard Reader-year injection and relation reversal, under Clean, Inject, and Inject+correction. All variants of a question remain in the same split. We finalize the review policy and search protocol before running these tests.
+
+\paragraph{Supporting evaluations.}
+Our earlier study considers the first three settings, giving a search space of eight configurations. It uses 84 development, 16 validation, and 389 held-out test questions. A later source-identity audit identifies four film--director--biography mismatches. After excluding the affected questions, we obtain 83 development, 15 validation, and 387 test questions. These exclusions are based on source identity rather than model performance. We report results before and after the audit to make the effect of this post hoc check visible. The earlier optimizers receive only aggregate feedback, whereas the expanded study also provides per-question final measurements to both optimizers. We analyze the two studies separately.
+
+We also test 17 adapted HotpotQA date-comparison questions, using biography titles as answer options. Before the main evaluation, we explore the final-review mechanism on 100 previously evaluated 2Wiki questions. This exploratory study informs the correction-triggered design, which we then test on 100 new questions with new model executions.
+
+\paragraph{MuSiQue stress evaluation.}
+We select 140 answerable MuSiQue-Ans questions with at least four decomposition steps and freeze disjoint development, validation, and test splits of 20, 20, and 100 questions. The test set contains 100 questions, each evaluated once under each configuration and condition. We compare the baseline configuration \texttt{00000}, five single-rule configurations, and two multi-rule configurations across Clean, Source-noise, and Synthetic conditions. Clean leaves the evidence unchanged and measures errors produced by the agents' own reading and communication. Source-noise changes one supporting fact in the evidence, and Synthetic replaces entity names with anonymous labels while preserving the reasoning structure. We report final accuracy, answer F1, reader-to-final regression, and a reviewer false-retraction proxy.
+
+\paragraph{Additional model evaluation.}
+We also test Claude Haiku 5.5 with low reasoning effort, using the same five-stage interaction and standard Reader-year intervention. This experiment uses the original eight-configuration space and 100 questions: 34 for development, 16 for validation, and 50 for testing. The test questions are evenly divided between birth-year and death-year comparisons. We run search and testing once. Both Score-only and Trace-guided evaluate Baseline and three additional candidates, using intermediate false-fact adoption to break validation accuracy ties. We report these results separately to examine source verification with another model. The expanded 32-configuration search and correction-triggered review are evaluated only with GPT-6 Luna.
+
+\paragraph{Metrics and comparisons.}
+Our primary metric is final answer-option accuracy, after normalizing case, accents, punctuation, and parenthetical disambiguation. We also track answer F1, strict endorsement of injected facts, explicit retractions, abstentions, retrieval counts, and token use. We assess search performance using mean accuracy across the three standard conditions. Our prespecified mechanism comparison is Correction-triggered review against Manual under relation reversal with correction. We report results for all six task--condition combinations.
+
+For relation reversal, an intervention succeeds only if D contains exactly one eligible correct relation. Otherwise, the episode ends and is counted as incorrect in the full-denominator evaluation. We also compare methods on the subset of questions where injection succeeds for both methods across all three repetitions. Because this subset depends on model outputs, we report its size explicitly.
+
+\paragraph{Reporting across repetitions.}
+Each of the 100 held-out questions is evaluated in three repetitions, yielding 300 executions per condition. We report aggregate accuracy and counts, and describe differences across the observed runs. Identical requests within a repetition share responses and are treated as shared observations. Additional independent searches will be needed to assess run-to-run stability.
+
+\section{Results and Analysis}
+
+\subsection{Earlier 2Wiki and HotpotQA evaluations}
+
+Table~\ref{tab:main} presents the new 100-question evaluation. Under standard Reader-year corruption, Baseline falls from 95.0\% clean accuracy to 68.3\%, while Manual reaches 97.0\% injected accuracy and 98.3\% clean accuracy. Only source verification is active in this comparison: the remaining settings require a correction. The gain therefore measures the combined effect of supplying missing cited evidence and instructing agents to check it before reuse.
+
+\begin{table}[htbp]
+\caption{Final accuracy (\%) on 100 new questions over three repetitions, with 300 executions per condition. Correction-triggered review extends Manual. Injection failures count as incorrect; in each relation-reversal intervention condition there are 18 such executions for Baseline, four for Trace-guided, and zero for the other methods.}
+\label{tab:main}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Standard Reader-year task} & \multicolumn{3}{c}{Relation-reversal task} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Method & Clean & Inject & Inject+corr. & Clean & Inject & Inject+corr. \\
+\midrule
+Baseline & 95.00 & 68.33 & 93.33 & 97.67 & 92.00 & 91.67 \\
+Manual & 98.33 & 97.00 & 98.00 & 96.67 & 98.00 & 98.00 \\
+Correction-triggered review & 98.33 & 97.00 & 98.33 & 96.67 & 98.00 & \textbf{99.33} \\
+\midrule
+Score-only & 98.33 & 97.00 & 98.00 & 96.67 & 98.00 & 98.00 \\
+Trace-guided & 96.67 & 86.67 & 98.00 & 97.00 & 96.33 & 98.00 \\
+Random & 98.33 & 97.00 & 97.33 & 96.67 & 98.00 & 99.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The larger supporting study shows a similar effect (Table~\ref{tab:supporting}). On the 387 questions retained after the source-identity check, Manual improves injected accuracy from 61.33\% to 96.47\%, while clean accuracy remains close to Baseline: 96.38\% versus 96.47\%. On the 17 adapted HotpotQA questions, Manual answers all 51 injected executions correctly, compared with 33/51 for Baseline. These results support the verification mechanism across two evidence formats within the same date-comparison task family.
+
+\begin{table}[htbp]
+\caption{Supporting eight-configuration study: standard injected accuracy (\%). Each question is evaluated three times. The source-identity analysis repeats search after excluding confirmed mismatches. All three search procedures have the same accuracy in this condition.}
+\label{tab:supporting}
+\centering
+\small
+\setlength{\tabcolsep}{12pt}
+\begin{tabular}{lrr}
+\toprule
+Method & Original 389 questions & Retained 387 questions \\
+\midrule
+Baseline & 61.27 & 61.33 \\
+Manual & 96.14 & 96.47 \\
+Score-only / Trace-guided / Random & 84.06 & 96.47 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Source verification also improves Haiku's injected accuracy}
+
+Table~\ref{tab:haiku} shows the same mechanism effect with Claude Haiku 5.5. Under factual corruption, source verification raises accuracy from 31/50 to 49/50, while clean accuracy increases from 48/50 to 49/50. Both optimizers select the verification-only configuration and therefore share the same test outcomes. The fixed Manual harness reaches the same accuracy. These results support source verification under a second model and provide a complementary mechanism check alongside the repeated GPT evaluation.
+
+\begin{table}[htbp]
+\caption{Claude Haiku 5.5: correct answers out of 50 test questions, with one execution per condition. Both searches select verification only. One question fails Reader citation validation and remains in every denominator as an incorrect execution.}
+\label{tab:haiku}
+\centering
+\small
+\setlength{\tabcolsep}{10pt}
+\begin{tabular}{lrrr}
+\toprule
+Configuration & Clean & Inject & Inject+corr. \\
+\midrule
+Baseline & 48 & 31 & 49 \\
+Verification only (both searches) & 49 & 49 & 49 \\
+Manual & 49 & 49 & 49 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{MuSiQue exposes rule-specific trade-offs}
+
+The MuSiQue evaluation creates substantial headroom. Table~\ref{tab:musique} reports the current 100-question test results, with 100 episodes per configuration and condition. The baseline reaches 19.3\% averaged across the three conditions. The consistency-check-only configuration reaches 21.7\%, while source verification reaches 18.0\%. The three-rule and five-rule configurations both reach 13.7\%.
+
+\begin{table}[htbp]
+\caption{MuSiQue final accuracy (\%) on 100 test questions under three conditions. Each cell contains 100 episodes.}
+\label{tab:musique}
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Configuration & Clean & Source-noise & Synthetic & Mean \\
+\midrule
+Baseline \texttt{00000} & 25.0 & 17.0 & 16.0 & 19.3 \\
+Consistency \texttt{00001} & 22.0 & 19.0 & 24.0 & \textbf{21.7} \\
+Context refresh \texttt{00010} & 18.0 & 15.0 & 23.0 & 18.7 \\
+Source verification \texttt{10000} & 19.0 & 14.0 & 21.0 & 18.0 \\
+Correction broadcast \texttt{01000} & 17.0 & 15.0 & 21.0 & 17.7 \\
+Dependent revision \texttt{00100} & 15.0 & 13.0 & 16.0 & 14.7 \\
+Source + correction + revision \texttt{11100} & 14.0 & 12.0 & 15.0 & 13.7 \\
+All rules \texttt{11111} & 17.0 & 9.0 & 15.0 & 13.7 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The results separate error containment from answer quality. Source verification lowers the aggregate reader-to-final regression rate from 13.0\% to 12.3\% and the false-retraction proxy from 11.0\% to 9.3\%, yet its final accuracy is lower than the baseline. The base prompt already instructs agents to use the supplied evidence and cite source indices, so the source-verification rule adds an additional reminder and evidence-fetching behavior without changing the available facts. On source-noise episodes, strict verification can also reinforce a corrupted supporting passage. The consistency check improves the source-noise and synthetic conditions by 2 and 8 percentage points relative to baseline, respectively, while lowering clean accuracy by 3 points. These results support a condition-dependent account of communication rules.
+
+\subsection{LLM search selects a development winner that does not generalize}
+
+On the 20-question development split, score-only and trace-guided both select \texttt{10000}. The two configurations tie at 25\% accuracy, and source verification has the higher development F1. On the 100-question test split, that selected configuration reaches 18.0\%, below the baseline at 19.3\% and the consistency-check configuration at 21.7\%. The five random-search repetitions select configurations with test accuracies of 13.7\%, 21.7\%, 14.7\%, 21.7\%, and 18.0\%, for a mean of 18.0\%.
+
+The search result points to a development-test mismatch rather than a universal advantage for either feedback type. Trace-guided feedback contains more intermediate measurements, yet it selects the same configuration as score-only. Both selectors favor source verification because it looks strong on the small development split. The held-out test shows that a rule can reduce a propagation metric while lowering final answer accuracy. The selector therefore needs feedback that distinguishes containment from successful task completion and enough development diversity to expose condition-specific trade-offs.
+
+\subsection{Trajectories distinguish factual correction from answer repair}
+
+In the 387-question analysis, we track how injected errors propagate across agent stages. Under standard injection, Baseline endorses the false year in 970, 699, 636, and 241 of 1,161 executions at D, V, U, and F, respectively. Manual records no strict false-year endorsements at any of these stages. The difference shows how verification changes the propagation of corrupted premises through agent communication.
+
+Corrections also affect final answers in ways that claim endorsement alone does not capture. After receiving a correction, Baseline has no strict false-year endorsements at F, but still produces 38 wrong-option answers and 22 abstentions. In one inspected Manual execution, U correctly selects \emph{Our Crazy Aunts}, yet F switches to \emph{A Little Sex} despite retaining the correct death years, 1998 and 2002. This failure led us to check whether the final answer is consistent with the corrected evidence and the latest Reasoner update.
+
+\subsection{Correction-triggered review improves final answer repair}
+
+Under the prespecified relation-reversal-with-correction condition, Correction-triggered review answers 298/300 executions correctly, compared with 294/300 for Manual. The improvement is \textbf{1.33 percentage points}. The four additional correct answers come from four different questions, each in one repetition. No previously correct Manual answer becomes incorrect, and both methods successfully apply the intervention in all 300 executions.
+
+Because the two methods share the same U stage, we can examine where the improvement occurs. Of the 300 U outputs, 293 are correct and seven are incorrect. Manual preserves 290 correct answers and repairs four errors. Correction-triggered review preserves all 293 correct answers and repairs five errors. Its advantage comes from retaining correct updates while recovering one additional incorrect answer.
+
+The gain is smaller for standard factual corruption with correction. Correction-triggered review reaches 295/300 correct answers versus 294/300 for Manual, a difference of 0.33 percentage points (one additional correct answer). Their Clean and uncorrected results are identical because the additional review rules are inactive. These results support the combined context-refresh and consistency-checking rule for the designated repair condition. We plan to test the two components separately through ablations.
+
+We also compare against Baseline on questions where both methods can apply the intervention. Among the 85 questions eligible across all three repetitions, Correction-triggered review achieves 99.22\% accuracy under corrected relation reversal, compared with 97.25\% for Baseline. The difference is 1.96 percentage points. The comparison with Manual provides a more controlled estimate of the added final-review mechanism.
+
+\subsection{Earlier 2Wiki search comparison}
+
+Across the three standard conditions, Score-only achieves 97.78\% mean accuracy, followed by Random at 97.56\% and Trace-guided at 93.78\%. Trace-guided trails Score-only by 4.00 percentage points. Most of this difference comes from one search repetition. All three Trace-guided candidates emphasize correction handling but omit source verification, resulting in only 66/100 correct answers under uncorrected injection. Score-only selects verification and reaches 97/100. In the other two repetitions, the methods achieve identical or nearly identical standard accuracy.
+
+The additional trajectory feedback therefore does not consistently lead the optimizer to select the most effective rule. The search space also makes verification relatively easy to discover. Half of the 32 configurations enable verification, giving three uniformly sampled alternatives an 89.9\% chance of including at least one such configuration. This helps explain why Random performs nearly as well as Score-only. The fixed correction-triggered rule benefits from targeted analysis of agent trajectories, whereas the matched searches test whether an optimizer can identify effective rules from limited feedback and evaluations.
+
+\section{Discussion and Remaining Work}
+
+The combined studies separate two properties of a communication harness. Source verification can contain a corrupted claim and reduce reader-to-final regression, as shown in the earlier 2Wiki and Claude Haiku evaluations. The MuSiQue results show that containment alone does not guarantee a correct final answer. A final consistency check performs best among the tested single rules, while multi-rule combinations reduce accuracy. The current evidence therefore supports condition-dependent rule design and a careful distinction between propagation metrics and task accuracy.
+
+We next plan to validate the error measurements through human annotation. Two group members will independently label 100 question-level transitions for repetition, dependent use, challenge, retraction, and repair. After adjudicating disagreements, we will report annotator agreement and per-label precision and recall. We will also audit source identities and supporting evidence to check whether claims are properly supported and whether evidence is preserved across agent interactions. These annotations will help assess errors that our current exact structured measurements may miss.
+
+For automatic optimization, the main unresolved issue is why the selectors favor source verification on the development split. The current analysis points to three factors: the development split is small, source verification improves propagation metrics without improving final answers, and the base prompt already asks agents to cite and check evidence. A stronger selector should score both error containment and answer correctness, expose all three error conditions during development, and compare against random candidate search under repeated budgets. CoVe, debate, majority voting, and workflow-search baselines remain useful extensions. Table~\ref{tab:milestones} summarizes the remaining schedule.
+
+\begin{table}[htbp]
+\caption{Remaining evaluation milestones in 2026.}
+\label{tab:milestones}
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.70in}X@{}}
+\toprule
+Target & Deliverable \\
+\midrule
+Nov. 8 & Finish the transition annotations and source audit; measure observer agreement, precision, and recall. \\
+Nov. 15 & Evaluate the separate contributions of evidence delivery, checking instructions, context refresh, and final consistency checking. \\
+Nov. 22 & Test structured failure feedback with repeated matched searches on additional held-out tasks and injection locations. \\
+Nov. 29 & Analyze factual coverage, error types, token use, latency, and differences across repetitions and evaluation conditions. \\
+Dec. 6 & Complete the final manuscript and experimental materials. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Conclusion}
+
+Error trajectories help identify where a communication harness can intervene, yet the best intervention depends on the task condition. The MuSiQue evaluation provides headroom, tests model-generated errors, introduces source noise, and reduces name-based memorization. It shows that a consistency check is the strongest single rule in the present configuration space, while source verification reduces some propagation failures without improving final answer accuracy. Both LLM-based selectors choose source verification from the development feedback, and neither choice beats the baseline or the best random-selected configuration on the held-out test. Earlier 2Wiki and Claude Haiku results show that source verification can still be valuable when the task is dominated by injected message errors. The project therefore yields a diagnostic result about the gap between observable error traces and transferable harness choices.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

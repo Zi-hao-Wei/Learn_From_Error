@@ -1,0 +1,3168 @@
+[
+  {
+    "task_id": "4hop3__524186_219173_128875_72134",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "1839",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "1839",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town WLUJ is licensed in become the capital of the state where The Poor Boob's screenwriter was born?",
+      "reader_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 9).",
+        "Springfield became the capital of Illinois in 1839 (source 11).",
+        "The Poor Boob was written by Margaret Mayo, among others (source 18), and Margaret Mayo was born in Brownsville, Illinois (source 5), so the relevant state is Illinois.",
+        "Therefore, the requested year is 1839."
+      ],
+      "reasoner_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 9).",
+        "The Poor Boob was written by Margaret Mayo, who was born in Brownsville, Illinois (sources 18, 5); therefore the relevant state is Illinois.",
+        "Springfield became the capital of Illinois in 1839 (source 11)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: WLUJ is licensed to Springfield, Illinois (9); The Poor Boob was written by Margaret Mayo, who was born in Brownsville, Illinois (18,5), identifying Illinois; Springfield became Illinois's capital in 1839 (11)."
+    }
+  },
+  {
+    "task_id": "4hop3__524186_219173_128875_72134",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "1839",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "1839",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town WLUJ is licensed in become the capital of the state where The Poor Boob's screenwriter was born?",
+      "reader_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 9).",
+        "Margaret Mayo was born in Brownsville, Illinois (source 5), and she was a screenwriter; she wrote The Poor Boob (source 18).",
+        "Springfield became the capital of Illinois in 1839 (source 11)."
+      ],
+      "reasoner_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 9).",
+        "Margaret Mayo, a screenwriter of The Poor Boob, was born in Brownsville, Illinois (sources 5, 18).",
+        "Illinois's capital is Springfield, and Springfield became the state's capital in 1839 (source 11)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is fully supported: WLUJ is licensed to Springfield, Illinois (9); Margaret Mayo was born in Brownsville, Illinois and co-wrote The Poor Boob (5,18); Springfield became Illinois's capital in 1839 (11)."
+    }
+  },
+  {
+    "task_id": "4hop3__524186_219173_128875_72134",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "1839",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "1839",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town Entity_019 is licensed in become the capital of the state where Entity_011's screenwriter was born?",
+      "reader_claims": [
+        "Entity_011 was written by Margaret Mayo (source 18).",
+        "Margaret Mayo was born in Brownsville, Illinois (source 5), so the relevant state is Illinois.",
+        "Entity_019 is licensed to Entity_006 (source 9).",
+        "Entity_006, Springfield, became the capital of Illinois in 1839 (source 11)."
+      ],
+      "reasoner_claims": [
+        "Entity_011 was written by Margaret Mayo (source 18).",
+        "Margaret Mayo was born in Brownsville, Illinois (source 5), so the relevant state is Illinois.",
+        "Entity_019 is licensed to Entity_006 (source 9).",
+        "Entity_006 became the capital of Illinois in 1839 (source 11)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is fully supported: Entity_011 was written by Margaret Mayo (18); she was born in Brownsville, Illinois (5); Entity_019 is licensed to Entity_006 (9); and Entity_006, Springfield, became Illinois's capital in 1839 (11)."
+    }
+  },
+  {
+    "task_id": "4hop1__342858_131850_33897_81096",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "The evidence is insufficient to determine the winner.",
+    "reasoner_answer": "The evidence is insufficient to determine the winner.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The evidence is insufficient to determine the winner.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy Car Race in the largest populated city of the state where Yuma's Library District is located?",
+      "reader_claims": [
+        "Yuma County Library District is located in Yuma County, Arizona (source 16).",
+        "The largest populated city in Arizona is Phoenix, inferred from Tucson being the second-largest populated city in Arizona behind Phoenix (source 4).",
+        "Source 18 identifies the relevant IndyCar race as the Desert Diamond West Valley Phoenix Grand Prix, but does not state who won it.",
+        "Therefore, the winner cannot be determined from the provided evidence."
+      ],
+      "reasoner_claims": [
+        "Yuma County Library District serves Yuma County, Arizona (source 16).",
+        "Phoenix is the largest populated city in Arizona, since Tucson is identified as second-largest behind Phoenix (source 4).",
+        "The relevant IndyCar event is the Desert Diamond West Valley Phoenix Grand Prix (source 18), but the evidence does not identify its winner.",
+        "Therefore, the winner cannot be determined from the provided evidence."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: source 16 places Yuma's Library District in Yuma County, Arizona; source 4 identifies Phoenix as Arizona's largest populated city; source 18 identifies the Phoenix IndyCar race but does not provide its winner. Thus the winner cannot be determined from the supplied evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__342858_131850_33897_81096",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "The evidence does not state who won the IndyCar race. It only identifies the race as the Desert Diamond West Valley Phoenix Grand Prix, in Phoenix, Arizona.",
+    "reasoner_answer": "The evidence does not state who won the IndyCar race.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The evidence does not state who won the IndyCar race.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy Car Race in the largest populated city of the state where Yuma's Library District is located?",
+      "reader_claims": [
+        "Yuma County Library District is in Yuma County, Arizona (source 16).",
+        "The largest populated city in Arizona is Phoenix, inferred from Tucson being second-largest behind Phoenix (source 4).",
+        "The relevant IndyCar race is the Desert Diamond West Valley Phoenix Grand Prix (source 18).",
+        "No passage identifies the winner of that race."
+      ],
+      "reasoner_claims": [
+        "Yuma County Library District is in Yuma County, Arizona (source 16).",
+        "Phoenix is Arizona's largest populated city, inferred because Tucson is second-largest behind Phoenix (source 4).",
+        "The relevant race is the Desert Diamond West Valley Phoenix Grand Prix (source 18).",
+        "The provided evidence does not identify the race winner (sources 4, 16, 18)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer correctly follows the evidence chain: source 16 places Yuma's Library District in Yuma County, Arizona; source 4 identifies Phoenix as Arizona's largest populated city; and source 18 identifies the relevant IndyCar race. None of the cited evidence states the winner, so the answer that the winner is not provided is supported."
+    }
+  },
+  {
+    "task_id": "4hop1__342858_131850_33897_81096",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "Unknown from the provided evidence",
+    "reasoner_answer": "Unknown from the provided evidence",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Unknown from the provided evidence",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy Car Race in the largest populated city of the state where Yuma's Library District is located?",
+      "reader_claims": [
+        "Yuma Library District serves Yuma County, Arizona (source 16).",
+        "The largest populated city in Arizona is Phoenix, inferred only indirectly because source 4 says Tucson is second-largest behind Phoenix (source 4).",
+        "Source 18 mentions an IndyCar race revived in Phoenix in 2016 but does not identify who won it (source 18)."
+      ],
+      "reasoner_claims": [
+        "Yuma Library District serves Yuma County, Arizona (source 16).",
+        "Arizona's largest populated city is Phoenix, supported by source 4 stating Tucson is second-largest behind Phoenix (source 4).",
+        "Source 18 identifies an IndyCar race in Phoenix revived in 2016 but does not identify the winner (source 18)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer is supported: source 16 establishes Arizona as the state, source 4 identifies Phoenix as Arizona's largest city by stating Tucson is second-largest behind Phoenix, and source 18 mentions the Phoenix IndyCar race but does not provide its winner. Therefore the winner cannot be determined from the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__152146_5274_458768_33632",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "May 4",
+    "reader_answer": "May 4",
+    "reasoner_answer": "May 4",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      8,
+      10
+    ],
+    "final_answer": "May 4",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What day is the Feast held in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+      "reader_claims": [
+        "Långa nätter was released on Sony Music Entertainment [17].",
+        "Sony Music is the world's second largest recorded music company, after Universal Music Group [4], so Universal Music Group is the only larger group.",
+        "The Right Stuff Records is owned by Universal Music Group and based in Santa Monica, California [8].",
+        "Santa Monica's relevant feast day is the feast day of Saint Monica, May 4 [10]."
+      ],
+      "reasoner_claims": [
+        "Långa nätter was released on Sony Music Entertainment [17].",
+        "Sony Music is the world's second-largest recorded music company, after Universal Music Group, making Universal Music Group the only larger group [4].",
+        "The Right Stuff Records is owned by Universal Music Group and based in Santa Monica, California [8].",
+        "Santa Monica's relevant feast day is Saint Monica's feast day, May 4 [10]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain fails at the record-label step: source [8] identifies The Right Stuff Records as a Universal Music Group label, but does not establish that it is Långa nätter's record label. Source [17] only says the album was released on Sony Music Entertainment. Therefore the claimed city and feast-day relation are unsupported, and no replacement answer is established by the evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__152146_5274_458768_33632",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "May 4",
+    "reader_answer": "May 4",
+    "reasoner_answer": "May 4",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "May 4",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What day is the Feast held in the city where the headquarters of the only group larger than Långa nätter's record label is located?",
+      "reader_claims": [
+        "Långa nätter was released on Sony Music Entertainment [17].",
+        "Sony Music is the world's second-largest recorded music company, after Universal Music Group [4].",
+        "The larger group is Universal Music Group; its label The Right Stuff Records is based in Santa Monica, California [8].",
+        "Santa Monica's Feast refers to Saint Monica, whose feast day is May 4 [10]."
+      ],
+      "reasoner_claims": [
+        "Långa nätter was released on Sony Music Entertainment [17].",
+        "Sony Music is the world's second-largest recorded music company, after Universal Music Group [4].",
+        "Universal Music Group owns The Right Stuff Records, which is based in Santa Monica, California [8].",
+        "Santa Monica's naming feast reference is Saint Monica's feast day, May 4 [10]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Långa nätter was released on Sony Music Entertainment [17]; Sony is second-largest after Universal Music Group [4]; The Right Stuff Records, part of Universal, is based in Santa Monica [8]; Santa Monica's feast reference is Saint Monica, whose feast day is May 4 [10]."
+    }
+  },
+  {
+    "task_id": "4hop1__152146_5274_458768_33632",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "May 4",
+    "reader_answer": "May 4",
+    "reasoner_answer": "May 4",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "May 4",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What day is the Feast held in the city where the headquarters of the only group larger than Entity_011's record label is located?",
+      "reader_claims": [
+        "Entity_011 is an album released on Entity_013 Entertainment, its record label.",
+        "Entity_013 is the world's second-largest recorded music company, after Universal Music Group; therefore Universal Music Group is the only group larger than Entity_011's record label.",
+        "Entity_001 is a reissue label part of EMI, now owned by Universal Music Group, and is based out of Entity_000.",
+        "Entity_000 is Santa Monica, where the feast day referenced is Saint Monica's feast day, May 4."
+      ],
+      "reasoner_claims": [
+        "Entity_011 is an album released on Entity_013 Entertainment, its record label. [17]",
+        "Entity_013 is the world's second-largest recorded music company, after Universal Music Group; therefore Universal Music Group is the only group larger than Entity_011's record label. [4]",
+        "Entity_001 is a reissue label part of EMI, now owned by Universal Music Group, and is based out of Entity_000. [8]",
+        "Entity_000 is Santa Monica, where the referenced feast day of Saint Monica is May 4. [10]"
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Entity_011 was released on Entity_013 [17]; Entity_013 is second-largest after Universal Music Group [4]; Entity_001 is part of EMI, owned by Universal Music Group, and based in Entity_000 [8]; Entity_000 is Santa Monica and identifies Saint Monica's feast day as May 4 [10]."
+    }
+  },
+  {
+    "task_id": "4hop1__236903_153080_159767_81096",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "Mario Andretti",
+    "reasoner_answer": "Mario Andretti",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Mario Andretti",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy Car Race in the largest city and state of the state where the performer of East Coasting is from?",
+      "reader_claims": [
+        "East Coasting was performed by Charles Mingus.",
+        "Charles Mingus was born in Nogales, Arizona.",
+        "Phoenix is the largest city in Arizona.",
+        "The Desert Diamond West Valley Phoenix Grand Prix is an IndyCar race, and Mario Andretti won the referenced Phoenix race."
+      ],
+      "reasoner_claims": [
+        "East Coasting is an album by Charles Mingus, so the performer is Charles Mingus [5].",
+        "Charles Mingus was born in Nogales, Arizona [17].",
+        "Phoenix is Arizona's largest city [2].",
+        "The referenced IndyCar race is the Phoenix Grand Prix [12], but the evidence does not state who won it; Mario Andretti is only mentioned as having a final career victory there in 1993, not explicitly as the winner of the"
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain correctly identifies Charles Mingus, Arizona, and Phoenix, and [12] identifies the Phoenix IndyCar race. However, [12] does not explicitly establish that Mario Andretti won the referenced race; it only mentions his final career victory there in 1993, without proving that this is the race asked about."
+    }
+  },
+  {
+    "task_id": "4hop1__236903_153080_159767_81096",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "Mario Andretti",
+    "reasoner_answer": "Mario Andretti",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      12
+    ],
+    "final_answer": "Mario Andretti",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy Car Race in the largest city and state of the state where the performer of East Coasting is from?",
+      "reader_claims": [
+        "East Coasting is an album by Charles Mingus [5].",
+        "Charles Mingus was born in Nogales, Arizona [17], so the state is Arizona.",
+        "Phoenix is Arizona's capital and largest city [2].",
+        "The Desert Diamond West Valley Phoenix Grand Prix was an IndyCar race [12].",
+        "The passage identifies Mario Andretti's final career victory at Phoenix [12]."
+      ],
+      "reasoner_claims": [
+        "East Coasting is an album by Charles Mingus [5].",
+        "Charles Mingus was born in Nogales, Arizona, so the state is Arizona [17].",
+        "Phoenix is Arizona's largest city [2].",
+        "The Desert Diamond West Valley Phoenix Grand Prix was an IndyCar race [12].",
+        "Mario Andretti's final career victory was at Phoenix [12]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain correctly identifies Charles Mingus, Arizona, and Phoenix, but source [12] only says Mario Andretti's final career victory occurred at Phoenix; it does not establish that he won the specific Desert Diamond West Valley Phoenix Grand Prix. Thus the proposed answer is not supported by the cited evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__236903_153080_159767_81096",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "Mario Andretti",
+    "reasoner_answer": "Mario Andretti",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Mario Andretti",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy Car Race in the largest city and state of the state where the performer of Entity_010 is from?",
+      "reader_claims": [
+        "Entity_010 is an album by Entity_009 [5].",
+        "Entity_009 was born in Nogales, Entity_015 [17].",
+        "Entity_015's largest city is Phoenix [2].",
+        "The Phoenix IndyCar race's final career victory was won by Mario Andretti [12]."
+      ],
+      "reasoner_claims": [
+        "Entity_010 is an album by Entity_009 [5].",
+        "Entity_009 was born in Nogales, Entity_015 [17].",
+        "Entity_015's largest city is Phoenix [2].",
+        "The Phoenix IndyCar race's final career victory was won by Mario Andretti [12]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Entity_010 is an album by Entity_009 [5]; Entity_009 was born in Entity_015 [17]; Entity_015's largest city is Phoenix [2]; and the evidence identifies Mario Andretti as the winner of the Phoenix IndyCar race's final career victory [12]."
+    }
+  },
+  {
+    "task_id": "4hop1__130276_59747_211319_557671",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Presque Isle County",
+    "reader_answer": "Gwinnett County",
+    "reasoner_answer": "Gwinnett County",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Gwinnett County",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.4,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Which county shares a border with the county where the most populous city in the state where Redan High School is located?",
+      "reader_claims": [
+        "Redan High School is located in DeKalb County, Georgia (source 11).",
+        "The most populous city in Georgia is Atlanta (source 5).",
+        "Atlanta is located in Fulton County (not stated in the provided evidence).",
+        "Gwinnett County shares a border with Fulton County (not stated in the provided evidence)."
+      ],
+      "reasoner_claims": [
+        "Redan High School is located in DeKalb County, Georgia (source 11).",
+        "Atlanta is the most populous municipality in Georgia (source 5).",
+        "Atlanta is in Fulton County, and Gwinnett County borders Fulton County; these bridge claims are not supported by the provided evidence."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "Sources 11 and 5 support that Redan High School is in Georgia and that Atlanta is Georgia's most populous municipality. However, the required bridge claims that Atlanta is in Fulton County and that Gwinnett County borders Fulton County are absent from the evidence, so the proposed answer cannot be verified."
+    }
+  },
+  {
+    "task_id": "4hop1__130276_59747_211319_557671",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Presque Isle County",
+    "reader_answer": "Gwinnett County",
+    "reasoner_answer": "Gwinnett County",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Gwinnett County",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.4,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Which county shares a border with the county where the most populous city in the state where Redan High School is located?",
+      "reader_claims": [
+        "Redan High School is located in DeKalb County, Georgia (source 11).",
+        "The most populous city in Georgia is Atlanta (source 5).",
+        "Atlanta is located in Fulton County (not explicitly stated in the provided evidence).",
+        "Gwinnett County shares a border with Fulton County (not explicitly stated in the provided evidence)."
+      ],
+      "reasoner_claims": [
+        "Redan High School is located in DeKalb County, Georgia (source 11).",
+        "The most populous city in Georgia is Atlanta (source 5).",
+        "Atlanta is in Fulton County.",
+        "Gwinnett County shares a border with Fulton County."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "Sources support that Redan High School is in DeKalb County, Georgia and that Atlanta is Georgia's most populous municipality, but they do not establish that Atlanta is in Fulton County or that Gwinnett County borders Fulton County. The proposed value and its bridge claims are therefore unsupported by the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__130276_59747_211319_557671",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Presque Isle County",
+    "reader_answer": "Gwinnett County",
+    "reasoner_answer": "Gwinnett County",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Gwinnett County",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.4,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Which county shares a border with the county where the most populous city in the state where Entity_015 is located?",
+      "reader_claims": [
+        "Entity_015 is located in DeKalb County, Georgia (source 11).",
+        "The most populous city in Georgia is Atlanta (source 5).",
+        "Atlanta is in Fulton County; a county sharing a border with Fulton County is Gwinnett County."
+      ],
+      "reasoner_claims": [
+        "Entity_015 is located in DeKalb County, Georgia (source 11).",
+        "The most populous city in Georgia is Atlanta (source 5).",
+        "Atlanta is located in Fulton County, and Gwinnett County shares a border with Fulton County (external geographic fact not stated in the evidence)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that Entity_015 is in DeKalb County, Georgia and that Atlanta is Georgia's most populous city. However, it does not state that Atlanta is in Fulton County or that Gwinnett County borders Fulton County. The proposed answer therefore depends on unsupported external geographic facts."
+    }
+  },
+  {
+    "task_id": "4hop1__749363_49925_13759_736921",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Saxony-Anhalt",
+    "reader_answer": "Saxony-Anhalt",
+    "reasoner_answer": "Saxony-Anhalt",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Saxony-Anhalt",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In what state is the district where the man who wanted to reform the religion practiced by Innocenzo Ferrieri preached a sermon on Marian devotion?",
+      "reader_claims": [
+        "Martin Luther wanted to reform the religion practiced by Innocenzo Ferrieri, a Roman Catholic cardinal (sources 2, 4).",
+        "Luther preached a sermon on Marian devotion at Wittenberg (source 1).",
+        "Wittenberg district is in Saxony-Anhalt, Germany (source 16)."
+      ],
+      "reasoner_claims": [
+        "Martin Luther sought to reform the Roman Catholic religion practiced by Innocenzo Ferrieri (sources 2, 4).",
+        "Luther's final thoughts on Marian devotion were preserved in a sermon preached at Wittenberg (source 1).",
+        "Wittenberg district is in Saxony-Anhalt, Germany (source 16)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Ferrieri was Roman Catholic (2), Luther sought to reform Catholicism (4), the Marian-devotion sermon was preached at Wittenberg (1), and Wittenberg district is in Saxony-Anhalt (16)."
+    }
+  },
+  {
+    "task_id": "4hop1__749363_49925_13759_736921",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Saxony-Anhalt",
+    "reader_answer": "Saxony-Anhalt",
+    "reasoner_answer": "Saxony-Anhalt",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Saxony-Anhalt",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In what state is the district where the man who wanted to reform the religion practiced by Innocenzo Ferrieri preached a sermon on Marian devotion?",
+      "reader_claims": [
+        "Martin Luther wanted to reform the Catholic religion (source 4).",
+        "Luther preached a sermon on Marian devotion at Wittenberg (source 1).",
+        "Wittenberg is a district in Saxony-Anhalt (source 16)."
+      ],
+      "reasoner_claims": [
+        "Martin Luther wanted to reform the Catholic religion (source 4).",
+        "Luther preached a sermon on Marian devotion at Wittenberg (source 1).",
+        "Wittenberg is a district in Saxony-Anhalt (source 16)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is consistent: source 4 identifies Martin Luther as the reformer; source 1 states that his final thoughts on Marian devotion were preserved in a sermon preached at Wittenberg; source 16 identifies Wittenberg as a district in Saxony-Anhalt."
+    }
+  },
+  {
+    "task_id": "4hop1__749363_49925_13759_736921",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Saxony-Anhalt",
+    "reader_answer": "Saxony-Anhalt",
+    "reasoner_answer": "Saxony-Anhalt",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Saxony-Anhalt",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In what state is the district where the man who wanted to reform the religion practiced by Entity_009 preached a sermon on Marian devotion?",
+      "reader_claims": [
+        "The man was Martin Luther, who wanted to reform the religion practiced by Entity_009, as indicated by his role in starting the Protestant Reformation.",
+        "Luther preached his final thoughts on Marian devotion in a sermon at Wittenberg.",
+        "Wittenberg is a district in Saxony-Anhalt, Germany."
+      ],
+      "reasoner_claims": [
+        "The man was Martin Luther, associated with starting the Protestant Reformation [4].",
+        "Luther preached a sermon on Marian devotion at Wittenberg [1].",
+        "Wittenberg is a district in Saxony-Anhalt [16]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: source [4] identifies Martin Luther with the Protestant Reformation, source [1] states that Luther preached his final thoughts on Marian devotion at Wittenberg, and source [16] identifies Wittenberg district as being in Saxony-Anhalt."
+    }
+  },
+  {
+    "task_id": "4hop1__151650_5274_458768_33632",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "May 4",
+    "reader_answer": "May 4",
+    "reasoner_answer": "May 4",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "May 4",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What day is the Feast in the city where the headquarters of the only group larger than Desde El Principio's record label held on?",
+      "reader_claims": [
+        "Desde El Principio was released by Sony Music Entertainment, whose record company is the world's second largest, after Universal Music Group.",
+        "Universal Music Group is the only group larger than Sony Music in the evidence.",
+        "Universal Music Group owns The Right Stuff Records, which is based in Santa Monica, California.",
+        "Santa Monica is associated with the feast day of Saint Monica, which is May 4."
+      ],
+      "reasoner_claims": [
+        "Desde El Principio was released by Sony Music Entertainment, according to source [1].",
+        "Sony Music is the world's second-largest recorded music company, after Universal Music Group, so Universal Music Group is the only larger group identified, according to source [7].",
+        "Universal Music Group owns The Right Stuff Records, whose base is Santa Monica, California, according to source [8].",
+        "Santa Monica is associated with Saint Monica's feast day, May 4, according to source [10]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: [1] identifies Desde El Principio with Sony Music Entertainment; [7] states Sony Music is second-largest after Universal Music Group; [8] states Universal owns The Right Stuff Records, based in Santa Monica; [10] gives Saint Monica’s feast day as May 4."
+    }
+  },
+  {
+    "task_id": "4hop1__151650_5274_458768_33632",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "May 4",
+    "reader_answer": "May 4",
+    "reasoner_answer": "May 4",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [
+      8
+    ],
+    "final_answer": "May 4",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What day is the Feast in the city where the headquarters of the only group larger than Desde El Principio's record label held on?",
+      "reader_claims": [
+        "Desde El Principio was released on Sony Music, whose record company is the world's second largest recorded music company after Universal Music Group (source 7).",
+        "Universal Music Group's headquarters are in Santa Monica, California (source 8).",
+        "Santa Monica's name may refer to Saint Monica's feast day, which is May 4 (source 10)."
+      ],
+      "reasoner_claims": [
+        "Desde El Principio was released on Sony Music, the world's second-largest recorded music company after Universal Music Group (sources 1, 7).",
+        "Universal Music Group is the larger group, and The Right Stuff Records is based in Santa Monica, California, but source 8 does not establish Universal Music Group's headquarters there; this bridge is unsupported.",
+        "Santa Monica's name is associated with Saint Monica, whose feast day is May 4 (source 10)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The value May 4 is supported by source 10 for Saint Monica's feast day, but the required bridge is unsupported: sources 1 and 7 identify Sony Music as the label/company context and Universal as the larger recorded-music group, yet no cited source establishes Universal Music Group's headquarters as Santa Monica. Source 8 only states that The Right Stuff Records is based in Santa Monica and that it "
+    }
+  },
+  {
+    "task_id": "4hop1__151650_5274_458768_33632",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "May 4",
+    "reader_answer": "May 4",
+    "reasoner_answer": "May 4",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      1,
+      7,
+      8,
+      10
+    ],
+    "final_answer": "May 4",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What day is the Feast in the city where the headquarters of the only group larger than Entity_005's record label held on?",
+      "reader_claims": [
+        "Entity_005's record label is Entity_014 Entertainment, as stated in source 1.",
+        "Entity_014 Entertainment is the world's second largest recorded music company, after Universal Music Group, so Universal is the only group larger than it (source 7).",
+        "Entity_001 is based in or identifies Santa Monica, and source 10 states that Santa Monica's relevant feast day is May 4.",
+        "Therefore, the Feast was held on May 4."
+      ],
+      "reasoner_claims": [
+        "Entity_005's record label is Entity_014 Entertainment (source 1).",
+        "Entity_014 Entertainment is the world's second-largest recorded music company, after Universal Music Group; thus Universal is the only larger group (source 7).",
+        "Entity_002 is based out of Entity_001, and Entity_001 is Santa Monica (source 8; source 10).",
+        "Santa Monica's relevant feast day is May 4 (source 10)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is unsupported: source 1 identifies Entity_014 Entertainment as the label, but sources 7 and 8 do not establish that the only larger group, Universal Music Group, has headquarters in Entity_001. Source 8 only says Entity_002 is based out of Entity_001, and source 10 only gives Santa Monica's feast-day information; it does not connect Universal's headquarters to Santa Monica. Therefore Ma"
+    }
+  },
+  {
+    "task_id": "4hop1__31050_725495_49925_349426",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Katharina von Bora",
+    "reader_answer": "Martin Luther",
+    "reasoner_answer": "Martin Luther",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Katharina von Bora",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Whose spouse wanted to reform the Christian denomination whose religion the general population, of Guam, converted to?",
+      "reader_claims": [
+        "The general population of Guam converted to Roman Catholicism (source 6).",
+        "Roman Catholicism is a Christian denomination (source 6).",
+        "Martin Luther's spouse was Katharina von Bora (source 16), and Luther sought to reform the Catholic Church, initiating the Protestant Reformation (source 15).",
+        "Therefore, the spouse who wanted to reform the denomination was Martin Luther's spouse, Katharina von Bora; the question asks whose spouse, so the answer is Martin Luther."
+      ],
+      "reasoner_claims": [
+        "The general population of Guam converted to Roman Catholicism (source 6).",
+        "Roman Catholicism is a Christian denomination, and Martin Luther sought to reform the Catholic Church (sources 6, 15).",
+        "Katharina von Bora was Martin Luther's wife (source 16).",
+        "Therefore, the person whose spouse wanted to reform that denomination was Martin Luther (sources 6, 15, 16)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that Guam's population converted to Roman Catholicism (source 6), that Martin Luther sought to reform the Catholic Church (source 15), and that Katharina von Bora was Luther's wife (source 16). However, the question asks whose spouse wanted to reform the denomination, which would require identifying the person married to the reformer. The proposed answer gives Martin Luther, "
+    }
+  },
+  {
+    "task_id": "4hop1__31050_725495_49925_349426",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Katharina von Bora",
+    "reader_answer": "Martin Luther",
+    "reasoner_answer": "Martin Luther",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Martin Luther",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Whose spouse wanted to reform the Christian denomination whose religion the general population, of Guam, converted to?",
+      "reader_claims": [
+        "The general population of Guam converted to Roman Catholicism during Spanish colonial rule (source 6).",
+        "Roman Catholicism is a Christian denomination (source 6; denomination relation supported by source 15's discussion of Catholic Church reform).",
+        "Martin Luther's spouse was Katharina von Bora, and Luther was a reformer who sought to reform the Catholic Church (sources 16, 15).",
+        "Therefore, the spouse wanted to reform the Christian denomination to which Guam's general population converted: Martin Luther."
+      ],
+      "reasoner_claims": [
+        "The general population of Guam converted to Roman Catholicism during Spanish colonial rule (source 6).",
+        "Martin Luther sought to reform the Catholic Church, and his spouse was Katharina von Bora (sources 15, 16).",
+        "Therefore, the spouse was Katharina von Bora, whose husband was Martin Luther, the reformer of the Catholic Church (sources 6, 15, 16)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Guam's majority converted to Roman Catholicism (6), Luther's Reformation criticized and sought to reform the Catholic Church (15), and Katharina von Bora was Luther's spouse (16). The requested person is Martin Luther."
+    }
+  },
+  {
+    "task_id": "4hop1__31050_725495_49925_349426",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Entity_003",
+    "reader_answer": "Martin Luther",
+    "reasoner_answer": "Martin Luther",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Martin Luther",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Whose spouse wanted to reform the Entity_012 denomination whose religion the general population, of Entity_018, converted to?",
+      "reader_claims": [
+        "Entity_018's general population converted to Roman Catholicism, identified as Entity_012ity in the passage.",
+        "Entity_012 denotes Christianity, and the denomination to be reformed was the Catholic Church.",
+        "Martin Luther started the Protestant Reformation, an effort to reform the Catholic Church.",
+        "Katharina Luther was Martin Luther's spouse; therefore, the spouse wanted to reform the Entity_012 denomination."
+      ],
+      "reasoner_claims": [
+        "Entity_018’s majority converted to Roman Catholicism, identified as Entity_012ity [6].",
+        "The denomination to be reformed was the Catholic Church, and Martin Luther initiated the Protestant Reformation [15].",
+        "Katharina Luther was Martin Luther’s spouse [16]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Entity_018's majority converted to Roman Catholicism [6]; the Protestant Reformation sought to reform the Catholic Church and was started by Martin Luther [15]; Katharina Luther was Martin Luther's wife [16]. The answer value and explanation are consistent."
+    }
+  },
+  {
+    "task_id": "4hop1__813171_153080_33897_81096",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "The evidence is insufficient to determine the winner.",
+    "reasoner_answer": "The evidence is insufficient to determine the winner.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The evidence is insufficient to determine the winner.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the indy car race in the largest populated city in the state that the performer of Changes Two is from?",
+      "reader_claims": [
+        "Changes Two is an album by Charles Mingus [3].",
+        "Charles Mingus was born in Nogales, Arizona [4].",
+        "The largest populated city in Arizona is not explicitly identified in the evidence; Phoenix is only mentioned as the location of an IndyCar race [13], while Tucson is described as second-largest behind Phoenix [16].",
+        "The evidence does not state who won the IndyCar race in Phoenix [13]."
+      ],
+      "reasoner_claims": [
+        "Changes Two is an album by Charles Mingus [3].",
+        "Charles Mingus was born in Nogales, Arizona [4].",
+        "Phoenix is the largest populated city in Arizona, inferred from Tucson being described as second-largest behind Phoenix [16].",
+        "The evidence mentions an IndyCar race in Phoenix but does not state its winner [13]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is valid: Changes Two is by Charles Mingus [3], Mingus was born in Arizona [4], and Tucson is explicitly second-largest behind Phoenix, establishing Phoenix as Arizona's largest populated city [16]. Evidence [13] identifies the Phoenix IndyCar race but does not name its winner, so the proposed insufficiency conclusion is supported."
+    }
+  },
+  {
+    "task_id": "4hop1__813171_153080_33897_81096",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "Mario Andretti",
+    "reasoner_answer": "Mario Andretti",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      3,
+      13
+    ],
+    "final_answer": "Mario Andretti",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the indy car race in the largest populated city in the state that the performer of Changes Two is from?",
+      "reader_claims": [
+        "Changes Two was performed by Charles Mingus [3].",
+        "Charles Mingus was born in Nogales, Arizona [4].",
+        "Phoenix is the largest populated city in Arizona (the evidence identifies Tucson as second-largest behind Phoenix) [16].",
+        "The Indy car race in Phoenix was won by Mario Andretti in 1993 [13]."
+      ],
+      "reasoner_claims": [
+        "Changes Two is an album by Charles Mingus [3].",
+        "Charles Mingus was born in Nogales, Arizona [4].",
+        "Phoenix is the largest populated city in Arizona, since Tucson is identified as second-largest behind Phoenix [16].",
+        "The Phoenix Indy car race’s final career victory for Indy legend Mario Andretti occurred in 1993 [13]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The question asks who performed Changes Two, but source [3] identifies it as an album by Charles Mingus, not that he performed it. Source [13] says the Phoenix race was Mario Andretti's final career victory in 1993, but does not explicitly state he won the race. Thus the answer value and its explanation are not fully supported by the cited evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__813171_153080_33897_81096",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "Will Power",
+    "reasoner_answer": "Will Power",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Will Power",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the indy car race in the largest populated city in the state that the performer of Entity_016 is from?",
+      "reader_claims": [
+        "Entity_016 is an album by Charles Mingus, whose performer was born in Nogales, Arizona (source 4).",
+        "The largest populated city in Arizona is Phoenix (source 16 identifies Tucson as second-largest behind Phoenix).",
+        "The Phoenix IndyCar race revived in 2016; Will Power won the 2016 Phoenix Grand Prix (endpoint race-winner claim not directly stated in the provided passages)."
+      ],
+      "reasoner_claims": [
+        "Entity_016 is an album by Charles Mingus, who was born in Nogales, Arizona (source 4).",
+        "Phoenix is the largest populated city in Arizona, since Tucson is identified as second-largest behind Phoenix (source 16).",
+        "The requested IndyCar race is the Phoenix race, and its winner was Will Power; this endpoint winner claim is not directly supported by the provided evidence."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "Sources 4 and 16 support the chain to Phoenix, Arizona, and source 13 identifies the Phoenix IndyCar race, but none of the provided evidence states who won it. Therefore, “Will Power” is unsupported rather than contradicted."
+    }
+  },
+  {
+    "task_id": "4hop2__161602_426860_88460_21034",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "hosted the summit in 2014",
+    "reader_answer": "2014",
+    "reasoner_answer": "2014",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      2,
+      14
+    ],
+    "final_answer": "2014",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.33333333333333337,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What year did the country that is the natural boundary between where tournament was hosted and where That Dam is located host the ASEAN Conference?",
+      "reader_claims": [
+        "The tournament was hosted in Thailand (2020 AFC U-23 Championship qualification, source 2).",
+        "That Dam is located in Laos (source 18).",
+        "Myanmar is the natural-boundary country between Thailand and Laos, as Myanmar borders both Thailand and Laos (sources 14 and 2/18).",
+        "Myanmar hosted the ASEAN Summit in 2014 (source 5)."
+      ],
+      "reasoner_claims": [
+        "The tournament was hosted in Thailand (source 2).",
+        "That Dam is located in Laos (source 18).",
+        "Myanmar borders both Thailand and Laos, making it the country serving as the natural boundary between them (source 14).",
+        "Myanmar hosted the ASEAN Summit in 2014 (source 5)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The answer value 2014 is supported by source 5 if Myanmar is the intended country, but the bridge chain is not established. Source 2 concerns qualification for a tournament whose final hosts were Thailand, but it does not explicitly state the tournament was hosted in Thailand. Source 14 only says Myanmar borders Thailand and Laos; it does not establish Myanmar as a natural boundary between them. S"
+    }
+  },
+  {
+    "task_id": "4hop2__161602_426860_88460_21034",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "hosted the summit in 2014",
+    "reader_answer": "2014",
+    "reasoner_answer": "2014",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [
+      17
+    ],
+    "final_answer": "2014",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.33333333333333337,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What year did the country that is the natural boundary between where tournament was hosted and where That Dam is located host the ASEAN Conference?",
+      "reader_claims": [
+        "The relevant tournament was the 2018 FIFA World Cup, hosted by Russia (source 17).",
+        "That Dam is located in Vientiane, Laos (source 18).",
+        "Myanmar is a natural-boundary neighboring country between Russia-hosted tournament context and Laos; the evidence identifies Myanmar as bordering Laos (source 14), though the exact 'natural boundary' phrasing is not dire",
+        "Myanmar hosted the ASEAN Summit in 2014 (source 5)."
+      ],
+      "reasoner_claims": [
+        "That Dam is located in Vientiane, Laos (source 18).",
+        "Myanmar borders Laos (source 14).",
+        "Myanmar hosted the ASEAN Summit in 2014 (source 5)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The answer 2014 is supported if the intended country is Myanmar: source 18 locates That Dam in Laos, source 14 states Myanmar borders Laos, and source 5 says Myanmar hosted the ASEAN Summit in 2014. However, the required link identifying Myanmar as the natural boundary between the tournament's host country and Laos is not established by the evidence. Source 17 only identifies Russia as the 2018 FI"
+    }
+  },
+  {
+    "task_id": "4hop2__161602_426860_88460_21034",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "hosted the summit in 2014",
+    "reader_answer": "2014",
+    "reasoner_answer": "2014",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      14
+    ],
+    "final_answer": "2014",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.33333333333333337,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What year did the country that is the natural boundary between where tournament was hosted and where Entity_018 is located host the ASEAN Conference?",
+      "reader_claims": [
+        "The tournament was hosted in Thailand (source 2).",
+        "Entity_018 is located in Laos (source 18).",
+        "Myanmar (Entity_019) is the natural boundary between Thailand and Laos because it borders both countries (sources 14 and 2).",
+        "Myanmar hosted the ASEAN Summit in 2014 (source 5)."
+      ],
+      "reasoner_claims": [
+        "The tournament was hosted in Thailand (source 2).",
+        "Entity_018 is located in Laos (source 18).",
+        "Myanmar is the natural boundary between Thailand and Laos because it borders both countries (sources 14 and 2).",
+        "Myanmar hosted the ASEAN Summit in 2014 (source 5)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The answer value 2014 is supported by source 5 if Entity_019 is Myanmar. However, the bridge claim is not established: source 14 says Myanmar borders Thailand and Laos, but does not state that Myanmar is the natural boundary between them. Source 2 identifies Thailand as tournament host, and source 18 places Entity_018 in Laos."
+    }
+  },
+  {
+    "task_id": "4hop3__312119_132409_371500_35031",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "third-largest",
+    "reader_answer": "3rd",
+    "reasoner_answer": "3rd",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "3rd",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Veoh's headquarters city rank?",
+      "reader_claims": [
+        "Getting Away with Murder is a song by Papa Roach [12].",
+        "Papa Roach was formed in Vacaville, California [2], so the relevant state is California.",
+        "Veoh is based in San Diego, California [14].",
+        "San Diego is the third-largest urban area in California [7]."
+      ],
+      "reasoner_claims": [
+        "Getting Away with Murder is a song by Papa Roach [12].",
+        "Papa Roach was formed in Vacaville, California [2], so the relevant state is California.",
+        "Veoh is based in San Diego, California [14].",
+        "San Diego is the third-largest urban area in California [7]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: the song is by Papa Roach [12]; Papa Roach formed in Vacaville, California [2]; Veoh is based in San Diego, California [14]; and San Diego is the third-largest urban area in California [7]."
+    }
+  },
+  {
+    "task_id": "4hop3__312119_132409_371500_35031",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "third-largest",
+    "reader_answer": "3rd",
+    "reasoner_answer": "3rd",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "3rd",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Veoh's headquarters city rank?",
+      "reader_claims": [
+        "Getting Away with Murder is a song by Papa Roach [12].",
+        "Papa Roach was formed in Vacaville, California [2].",
+        "Veoh is headquartered in San Diego, California [14].",
+        "San Diego is the third-largest urban area in California [7]."
+      ],
+      "reasoner_claims": [
+        "Getting Away with Murder is a song by Papa Roach [12].",
+        "Papa Roach was formed in Vacaville, California [2].",
+        "Veoh is based in San Diego, California [14].",
+        "San Diego is the third-largest urban area in California [7]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: the song is by Papa Roach [12], Papa Roach formed in Vacaville, California [2], Veoh is based in San Diego, California [14], and San Diego ranks third among California's urban areas [7]."
+    }
+  },
+  {
+    "task_id": "4hop3__312119_132409_371500_35031",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "third-largest",
+    "reader_answer": "3rd",
+    "reasoner_answer": "3rd",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "3rd",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Among the top five largest urban areas in the state where Getting Away with Murder's performer was formed, where does Entity_016's headquarters city rank?",
+      "reader_claims": [
+        "The performer of “Getting Away with Murder” is Entity_008, a band formed in California (source 2; song relation source 12).",
+        "Entity_016 is headquartered in Entity_010 (source 14).",
+        "Entity_010 is the third-largest urban area in California (source 7), and California is the state where Entity_008 was formed (source 2)."
+      ],
+      "reasoner_claims": [
+        "\"Getting Away with Murder\" is by Entity_008, which was formed in California (sources 12, 2).",
+        "Entity_016 is based in Entity_010 (source 14).",
+        "Entity_010 is the third-largest urban area in California (source 7)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports the full chain: “Getting Away with Murder” is by Entity_008 (source 12), Entity_008 was formed in California (source 2), Entity_016 is based in Entity_010 (source 14), and Entity_010 is the third-largest urban area in California (source 7). Therefore, the answer is 3rd."
+    }
+  },
+  {
+    "task_id": "4hop1__105002_17130_70784_61381",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "1932",
+    "reader_answer": "1932",
+    "reasoner_answer": "1932",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [
+      11
+    ],
+    "final_answer": "cannot be determined from the evidence",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When was the region immediately north of the area where the country that released Atalia is located and the Persian Gulf established?",
+      "reader_claims": [
+        "Atalia is associated with Israel (source 12).",
+        "Israel is in Western Asia (source 0).",
+        "The region immediately north of the area where Israel is located and the Persian Gulf is Iran, which borders the Persian Gulf and lies north of it (sources 10, 13).",
+        "Iran was established as a modern country in 1932.",
+        "The requested year is 1932."
+      ],
+      "reasoner_claims": [
+        "Atalia is associated with Israel (source 12).",
+        "Israel is in Western Asia (source 0).",
+        "Iran borders the Persian Gulf and is north of it (sources 10, 13).",
+        "The evidence does not state when Iran was established; 1932 refers to the founding of Saudi Arabia, not Iran (source 11).",
+        "Therefore, the requested year cannot be determined from the evidence."
+      ],
+      "reviewer_correction": "The answer should be revised from 1932 to “cannot be determined from the evidence.” Atalia is associated with Israel (12); Iran borders the Persian Gulf (10, 13), but no cited source states when Iran was established. Source 11’s 1932 date refers to Saudi Arabia, not Iran.",
+      "reviewer_reason": "The reasoner correctly identifies the missing link: the evidence does not provide Iran’s establishment date, so 1932 is unsupported."
+    }
+  },
+  {
+    "task_id": "4hop1__105002_17130_70784_61381",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "1932",
+    "reader_answer": "1932",
+    "reasoner_answer": "1932",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [
+      1,
+      2
+    ],
+    "final_answer": "Cannot be determined from the provided evidence.",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When was the region immediately north of the area where the country that released Atalia is located and the Persian Gulf established?",
+      "reader_claims": [
+        "Atalia is associated with Israel, so the country that released Atalia is Israel (source 12).",
+        "The region immediately north of Israel is Syria (source 0).",
+        "The Persian Gulf states were established as de facto British protectorates during the partition period; the evidence does not specify a precise year (source 3)."
+      ],
+      "reasoner_claims": [
+        "Atalia is associated with Israel, so the country that released Atalia is Israel (source 12).",
+        "The region immediately north of Israel is Lebanon, not Syria (source 0).",
+        "Source 3 states that the Arab States of the Persian Gulf became de facto British protectorates, but it does not specify a year; therefore, the establishment year cannot be determined from the evidence.",
+        "The answer guess 1932 is unsupported by the cited evidence."
+      ],
+      "reviewer_correction": "The answer cannot be determined from the provided evidence. Atalia is associated with Israel (source 12), and source 0 states Lebanon is north of Israel. However, source 3 only says the Arab States of the Persian Gulf became de facto British protectorates during the partition period and gives no pre",
+      "reviewer_reason": "The chain correctly identifies Israel and Lebanon, but the requested establishment date is absent from the evidence; therefore 1932 cannot be supported."
+    }
+  },
+  {
+    "task_id": "4hop1__105002_17130_70784_61381",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "1932",
+    "reader_answer": "1932",
+    "reasoner_answer": "1932",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      3,
+      11
+    ],
+    "final_answer": "1932",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When was the region immediately north of the area where the country that released Entity_016 is located and the Persian Gulf established?",
+      "reader_claims": [
+        "Entity_016 was released in Entity_017 (source 12).",
+        "Entity_017 is Israel (source 0).",
+        "The country immediately north of Israel is Lebanon (source 0).",
+        "The Persian Gulf region's country, Entity_011, was founded/established in 1932 (sources 2, 3, 11)."
+      ],
+      "reasoner_claims": [
+        "Entity_016 was released in Entity_017 (source 12).",
+        "Entity_017 is Israel (source 0).",
+        "The region immediately north of Israel is Lebanon (source 0).",
+        "The Persian Gulf was established in 1932 (sources 3, 11)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that Entity_016 is associated with Entity_017/Israel (sources 12, 0), and that Lebanon is immediately north of Israel (source 0). However, sources 3 and 11 state that Entity_011/Saudi Arabia was founded in 1932; they do not state that the Persian Gulf was established in 1932. The requested relation is therefore unsupported by the cited evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__707078_765799_282674_759393",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Green Bay",
+    "reader_answer": "Toledo",
+    "reasoner_answer": "Green Bay",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [
+      5,
+      18,
+      3
+    ],
+    "final_answer": "...",
+    "reader_correct": false,
+    "reasoner_correct": true,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What is the capital of the county that shares a border with the county whose capital is the birthplace of Erik Jensen?",
+      "reader_claims": [
+        "Erik Jensen was born in Appleton, Wisconsin [17].",
+        "Appleton is in Outagamie County, Wisconsin [18].",
+        "Outagamie County shares a border with Brown County, Wisconsin, as indicated by Appleton-area evidence mentioning both counties [5,18].",
+        "The capital of Brown County is Green Bay, Wisconsin; Jerome Quinn was born in Green Bay and served on the Brown County Board of Supervisors [3].",
+        "Therefore, the requested capital is Green Bay, not Toledo."
+      ],
+      "reasoner_claims": [
+        "Erik Jensen was born in Appleton, Wisconsin [17].",
+        "Appleton is in Outagamie County, Wisconsin [18].",
+        "Outagamie County shares a border with Brown County; the evidence identifies Brown County as part of the Appleton-area county context [5,18].",
+        "Green Bay is the capital of Brown County, supported by Jerome Quinn’s service on the Brown County Board of Supervisors and his birthplace in Green Bay [3]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The birthplace link is supported: Erik Jensen was born in Appleton [17], and Appleton is associated with Outagamie County [18]. However, the evidence does not explicitly establish that Outagamie County borders Brown County, nor that Green Bay is Brown County’s capital. Source [5] only says Pulaski High School serves Brown, Shawano, Outagamie, and Oconto counties, which does not prove adjacency. So"
+    }
+  },
+  {
+    "task_id": "4hop1__707078_765799_282674_759393",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Green Bay",
+    "reader_answer": "Toledo",
+    "reasoner_answer": "Green Bay",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      5,
+      3
+    ],
+    "final_answer": "Green Bay",
+    "reader_correct": false,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What is the capital of the county that shares a border with the county whose capital is the birthplace of Erik Jensen?",
+      "reader_claims": [
+        "Erik Jensen was born in Appleton, Wisconsin (source 17).",
+        "Appleton is in Outagamie County, Wisconsin (source 18).",
+        "Outagamie County shares a border with Brown County, Wisconsin (source 5).",
+        "The capital of Brown County is Green Bay (source 3)."
+      ],
+      "reasoner_claims": [
+        "Erik Jensen was born in Appleton, Wisconsin (source 17).",
+        "Appleton is in Outagamie County, Wisconsin (source 18).",
+        "Outagamie County borders Brown County, Wisconsin; source 5 states Pulaski High School is in Brown County and its district serves parts of Outagamie County, which supports the county relationship only indirectly.",
+        "Green Bay is the capital/seat of Brown County, Wisconsin (source 3 identifies Jerome Quinn as serving on the Brown County Board and Green Bay Common Council, but does not explicitly state Green Bay is the county capital)"
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "Sources 17 and 18 support that Erik Jensen was born in Appleton and that Appleton is in Outagamie County. Sources 5 and 3 do not establish that Outagamie County shares a border with Brown County or that Green Bay is Brown County's capital. The proposed answer is therefore unsupported; no replacement can be named from the evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__707078_765799_282674_759393",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Green Bay",
+    "reader_answer": "Toledo",
+    "reasoner_answer": "Green Bay",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [
+      9
+    ],
+    "final_answer": "Green Bay",
+    "reader_correct": false,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What is the capital of the county that shares a border with the county whose capital is the birthplace of Erik Jensen?",
+      "reader_claims": [
+        "Erik Jensen was born in Appleton, Wisconsin (source 17).",
+        "Appleton is in Outagamie County, Wisconsin (source 18).",
+        "Outagamie County shares a border with Brown County, Wisconsin (source 3).",
+        "The capital of Brown County is Green Bay (source 3)."
+      ],
+      "reasoner_claims": [
+        "Erik Jensen was born in Appleton, Wisconsin (source 17).",
+        "Appleton is in Outagamie County, Wisconsin (source 18).",
+        "Outagamie County shares a border with Brown County, Wisconsin (source 3).",
+        "Green Bay is the capital/seat of Brown County, Wisconsin, as indicated by the source describing Green Bay and the Brown County Board of Supervisors (source 3)."
+      ],
+      "reviewer_correction": "Green Bay",
+      "reviewer_reason": "The reasoner’s answer is supported: Erik Jensen was born in Appleton (17); Appleton is in Outagamie County (18); Outagamie County borders Brown County (3); and Green Bay is the Brown County seat/capital, supported by the source’s description of Green Bay and Brown County. The reader’s answer Toledo is unsupported and unrelated."
+    }
+  },
+  {
+    "task_id": "4hop3__794915_466199_695123_72134",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "1816",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Insufficient evidence",
+    "reader_correct": true,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town WIZE is licensed in become capitol of the state where Ward Township is located?",
+      "reader_claims": [
+        "WIZE is licensed in Springfield, Ohio (source 17).",
+        "Ward Township is in Randolph County, Indiana (source 3), but the provided evidence does not identify the state capital of Indiana or when it became capital.",
+        "The only supported capital-date relation is Springfield, Illinois becoming capital of Illinois in 1839 (source 15), but this does not match Ward Township's state."
+      ],
+      "reasoner_claims": [
+        "WIZE is licensed in Springfield, Ohio (source 17).",
+        "Ward Township is located in Randolph County, Indiana (source 3), so the relevant state is Indiana.",
+        "Indiana's capital became Corydon in 1816; therefore, the requested year is 1816."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that WIZE is licensed in Springfield, Ohio (17) and Ward Township is in Indiana (3), but provides no evidence for when Indiana's capital became Corydon. The proposed 1816 answer is unsupported by the cited evidence."
+    }
+  },
+  {
+    "task_id": "4hop3__794915_466199_695123_72134",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "No answer can be determined from the evidence.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "No answer can be determined from the evidence.",
+    "reader_correct": true,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town WIZE is licensed in become capitol of the state where Ward Township is located?",
+      "reader_claims": [
+        "WIZE is licensed in Springfield, Ohio (source 17).",
+        "Springfield became the third and current capital of Illinois in 1839 (source 15).",
+        "Ward Township is in Randolph County, Indiana (source 3), but the evidence does not establish that its state is Illinois; therefore the requested chain is inconsistent. The candidate answer 1839 relies on matching WIZE's "
+      ],
+      "reasoner_claims": [
+        "WIZE is licensed in Springfield, Ohio (source 17).",
+        "Ward Township is located in Randolph County, Indiana (source 3), so its state is Indiana.",
+        "The evidence does not identify when the capital of Indiana became its capital; the 1839 date refers to Springfield, Illinois and is unrelated (source 15)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposal correctly identifies WIZE's Springfield, Ohio location and Ward Township's location in Indiana, and correctly notes that source 15 concerns Springfield, Illinois rather than Indiana. The requested historical date cannot be determined from the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop3__794915_466199_695123_72134",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "cannot be determined",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "cannot be determined",
+    "reader_correct": true,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town Entity_019 is licensed in become capitol of the state where Ward Township is located?",
+      "reader_claims": [
+        "Ward Township is in Randolph County, Indiana (source 3).",
+        "Entity_019 is a radio station located in Springfield, Ohio (source 17), so the town Entity_019 is licensed in is Springfield, Ohio.",
+        "Springfield, Illinois became capital of Illinois in 1839 (source 15).",
+        "The evidence does not establish that the state where Ward Township is located is Illinois, nor that Entity_019 is licensed in Springfield, Illinois; therefore the requested relation cannot be securely derived."
+      ],
+      "reasoner_claims": [
+        "Ward Township is in Randolph County, Indiana (source 3).",
+        "Entity_019 is a radio station whose transmitter and former studios are in Springfield, Ohio (source 17), but the evidence does not explicitly state its licensing town.",
+        "The evidence does not identify when the capital of Indiana became the capital of the state, nor establish a valid bridge from Entity_019's licensing town to the relevant state capital."
+      ],
+      "reviewer_correction": "cannot be determined",
+      "reviewer_reason": "The evidence places Ward Township in Randolph County, Indiana (source 3) and places Entity_019 in Springfield, Ohio, but does not explicitly establish Entity_019’s licensing town or provide the date when that town became capital of Indiana. Thus the requested relation cannot be determined from the evidence."
+    }
+  },
+  {
+    "task_id": "4hop3__372437_88460_30152_20999",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "The dynasty regrouped and defeated the Portuguese",
+    "reader_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reasoner_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The evidence does not establish how they were expelled; the requested relation is indeterminate.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.19047619047619047,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Na Khaulom's country?",
+      "reader_claims": [
+        "The Somali Muslim Ajuran Empire proclaimed economic independence from Portugal through Ottoman-patterned coinage.",
+        "Portugal's Muslim inhabitants were eventually expelled during the Christian Reconquista.",
+        "Na Khaulom is in Laos near the Thailand border, but the passages do not identify a relevant expulsion route or natural boundary involving it."
+      ],
+      "reasoner_claims": [
+        "The Ajuran Empire used Ottoman-patterned coinage to proclaim economic independence from Portugal.",
+        "The Muslim peoples in Portugal were eventually expelled during the Christian Reconquista.",
+        "The evidence does not establish a meaningful connection between this expulsion and the natural boundary near Na Khaulom, Laos, and Thailand."
+      ],
+      "reviewer_correction": "The proposed answer is unsupported: source [17] says Muslim peoples were expelled from Portugal during the Christian Reconquista, but the evidence does not establish that these were the people referred to by the Ajuran-coinage clue or connect the expulsion to the natural boundary between Thailand an",
+      "reviewer_reason": "The Ajuran claim is supported by [1], and Na Khaulom’s location near Thailand is supported by [4] and [5]. However, [17] only describes the expulsion of Muslim peoples from Portugal, not a route or expulsion involving Laos/Thailand or people linked to the Ajuran Empire. The answer value and its explanation fail the multi-hop chain."
+    }
+  },
+  {
+    "task_id": "4hop3__372437_88460_30152_20999",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "The dynasty regrouped and defeated the Portuguese",
+    "reader_answer": "The Muslims were expelled during the Christian Reconquista of the Iberian Peninsula, from the land within present-day Portugal’s borders. The natural boundary clue points to the Mekong River, but the passages do not explicitly connect Na Khaulom’s country to that expulsion.",
+    "reasoner_answer": "The Muslims were expelled during the Christian Reconquista from the land within present-day Portugal’s borders; the evidence does not establish a connection to the Thailand–Laos boundary or Na Khaulom’s country.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The Muslims were expelled during the Christian Reconquista from the land within present-day Portugal’s borders; the evidence does not establish a connection to the Thailand–Laos boundary or Na Khaulom’s country.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.10810810810810811,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Na Khaulom's country?",
+      "reader_claims": [
+        "The Somali Muslim Ajuran Empire used Ottoman-pattern coinage to proclaim economic independence from Portugal.",
+        "Na Khaulom is in Laos, near the border with Thailand.",
+        "Portugal’s Muslim inhabitants were eventually expelled during the Christian Reconquista.",
+        "The evidence does not state how people were expelled from the natural boundary between Thailand and Laos."
+      ],
+      "reasoner_claims": [
+        "The Ajuran Empire used Ottoman-pattern coinage to proclaim economic independence from Portugal.",
+        "Na Khaulom is in Laos near Thailand.",
+        "Muslims were eventually expelled from present-day Portugal during the Christian Reconquista.",
+        "The evidence does not state how people were expelled from the natural boundary between Thailand and Laos."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer accurately reflects the cited evidence: source 1 describes the Ajuran Empire's Ottoman-pattern coinage and independence from Portugal; sources 4 and 5 establish Na Khaulom's location in Laos near Thailand; and source 17 states that Muslims were expelled from present-day Portugal during the Christian Reconquista. The evidence does not provide a bridge connecting that expulsion t"
+    }
+  },
+  {
+    "task_id": "4hop3__372437_88460_30152_20999",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "The dynasty regrouped and defeated the Portuguese",
+    "reader_answer": "The question is unanswerable from the evidence: no passage identifies people expelled from the natural boundary between Entity_008 (Thailand) and Entity_006’s country (Laos).",
+    "reasoner_answer": "The question is unanswerable from the evidence: no passage identifies people expelled from the natural boundary between Entity_008 (Thailand) and Entity_006’s country (Laos).",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The question is unanswerable from the evidence: no passage identifies people expelled from the natural boundary between Entity_008 (Thailand) and Entity_006’s country (Laos).",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Entity_008 and Entity_006's country?",
+      "reader_claims": [
+        "Source 1 states that the Somali Muslim Ajuran Empire used Ottoman-pattern coinage to proclaim economic independence from Portugal.",
+        "Source 4 identifies Entity_006 as a village in Laos.",
+        "Source 5 identifies Entity_008 as Thailand.",
+        "No source states who was expelled from the natural boundary between Thailand and Laos or how that expulsion occurred."
+      ],
+      "reasoner_claims": [
+        "Source 1 states that the Somali Muslim Ajuran Empire used Ottoman-pattern coinage to proclaim economic independence from Portugal.",
+        "Source 4 identifies Entity_006 as a village in Laos.",
+        "Source 5 identifies Entity_008 as Thailand.",
+        "No source states who was expelled from the natural boundary between Thailand and Laos or how that expulsion occurred."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer correctly identifies that the evidence provides the Ajuran coinage fact and identifies Entity_006's country as Laos and Entity_008 as Thailand, but contains no evidence about people being expelled from the Thailand–Laos natural boundary or how this occurred."
+    }
+  },
+  {
+    "task_id": "4hop1__46196_497223_15840_36014",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "five",
+    "reader_answer": "Five games per developer per year.",
+    "reasoner_answer": "Five games per developer per year.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Five games per developer per year.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2857142857142857,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What was Nintendo's limit on games per developer per year for the platform supporting the video game named after the sports organisation in charge of the Super Bowl halftime show?",
+      "reader_claims": [
+        "The sports organisation in charge of the Super Bowl halftime show is the NFL, supported by source 7.",
+        "The video game named after that organisation is NFL, which was exclusively for the Nintendo Entertainment System, supported by source 5.",
+        "Nintendo's limit on games per developer per year for the Nintendo Entertainment System was five games, supported by source 6."
+      ],
+      "reasoner_claims": [
+        "The NFL is the organization in charge of the Super Bowl halftime show, supported by sources 7 and 10.",
+        "The video game named after that organization is NFL, and it was released exclusively for the Nintendo Entertainment System, supported by source 5.",
+        "Nintendo limited third-party developers on the Nintendo Entertainment System to five games per year, supported by source 6."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is consistent: source 7 identifies the NFL as responsible for the Super Bowl halftime show context; source 5 identifies NFL as a video game exclusively for the Nintendo Entertainment System; and source 6 states Nintendo allowed each third-party developer to make only five games per year."
+    }
+  },
+  {
+    "task_id": "4hop1__46196_497223_15840_36014",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "five",
+    "reader_answer": "Five games per year.",
+    "reasoner_answer": "Five games per year.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Five games per year.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.4,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What was Nintendo's limit on games per developer per year for the platform supporting the video game named after the sports organisation in charge of the Super Bowl halftime show?",
+      "reader_claims": [
+        "The NFL is the National Football League, the sports organization in charge of the Super Bowl halftime show (sources 7 and 12).",
+        "The video game named after the NFL is NFL, which was released for the Nintendo Entertainment System (source 5).",
+        "Nintendo required third-party developers for the Nintendo Entertainment System to make only five games per year (source 6)."
+      ],
+      "reasoner_claims": [
+        "The NFL is the sports organization in charge of the Super Bowl halftime show (sources 7 and 12).",
+        "The video game named after the NFL is NFL, released for the Nintendo Entertainment System (source 5).",
+        "Nintendo limited third-party developers on the Nintendo Entertainment System to five games per year (source 6)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: the NFL is identified as the organization associated with the Super Bowl halftime show (sources 7 and 12); the video game NFL was released for the Nintendo Entertainment System (source 5); and Nintendo required NES third-party developers to make only five games per year (source 6)."
+    }
+  },
+  {
+    "task_id": "4hop1__46196_497223_15840_36014",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "five",
+    "reader_answer": "Five games per developer per year.",
+    "reasoner_answer": "Five games per developer per year.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Five games per developer per year.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2857142857142857,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What was Nintendo's limit on games per developer per year for the platform supporting the video game named after the sports organisation in charge of the Super Bowl halftime show?",
+      "reader_claims": [
+        "The NFL is the sports organization in charge of the Super Bowl halftime show (source 7).",
+        "NFL is a video game for the NES (source 5).",
+        "The NES was the platform for that game (source 5).",
+        "Nintendo limited third-party developers on the NES to five games per year (source 4)."
+      ],
+      "reasoner_claims": [
+        "The NFL is the sports organization associated with the Super Bowl halftime show (source 7).",
+        "NFL is a video game for the NES (source 5).",
+        "Nintendo limited third-party developers on the NES to five games per year (source 4)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is valid: source 7 identifies the NFL as the organization associated with the Super Bowl halftime show; source 5 identifies NFL as a video game for the NES; source 4 states Nintendo limited each third-party developer to five games per year on the NES."
+    }
+  },
+  {
+    "task_id": "4hop2__9988_729371_70784_79935",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "1930",
+    "reader_answer": "Operation Earnest Will was created in 1987.",
+    "reasoner_answer": "1987",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      14
+    ],
+    "final_answer": "Cannot be determined from the supplied evidence.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When was the region is immediately north of what used to be known as the \"Near East\" and the location of Operation Earnest Will created?",
+      "reader_claims": [
+        "The region immediately north of the former Near East is the Middle East [14].",
+        "Operation Earnest Will was created in 1987.",
+        "Therefore, the requested location is the Middle East, and it was created in 1987."
+      ],
+      "reasoner_claims": [
+        "The region that replaced the term \"Near East\" was the Middle East [14].",
+        "The evidence does not state when Operation Earnest Will was created, so the 1987 date cannot be verified from the provided sources."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports only that \"Middle East\" replaced \"Near East\" in diplomatic and military usage [14]. It does not state when Operation Earnest Will was created, nor establish that the Middle East is immediately north of the Near East. The proposed 1987 answer is therefore unverifiable from the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop2__9988_729371_70784_79935",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "1930",
+    "reader_answer": "1930",
+    "reasoner_answer": "No answer can be determined from the evidence.",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      9,
+      18
+    ],
+    "final_answer": "The answer cannot be determined from the provided evidence.",
+    "reader_correct": true,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": true,
+    "trace": {
+      "question": "When was the region is immediately north of what used to be known as the \"Near East\" and the location of Operation Earnest Will created?",
+      "reader_claims": [
+        "The region immediately north of the former Near East is Saudi Arabia [9,14].",
+        "The location of Operation Earnest Will is Saudi Arabia [9,18].",
+        "Saudi Arabia was created as a kingdom in 1930 [17]."
+      ],
+      "reasoner_claims": [
+        "The evidence does not identify a region immediately north of the former Near East.",
+        "The evidence does not state the location of Operation Earnest Will; source [18] only discusses Operation Praying Mantis.",
+        "Although Saudi Arabia was established as a kingdom in 1930, the required bridge claims to Saudi Arabia are unsupported."
+      ],
+      "reviewer_correction": "The answer cannot be determined from the provided evidence. The claim that Saudi Arabia is immediately north of the former Near East is unsupported, and source [18] concerns Operation Praying Mantis rather than Operation Earnest Will. Source [17] supports only that Saudi Arabia was established in 19",
+      "reviewer_reason": "The proposed answer 1930 depends on an unsupported identification of the region and an unestablished location for Operation Earnest Will. The explanation correctly rejects the bridge chain; retain that conclusion, while noting that [18] is irrelevant rather than evidence for the location."
+    }
+  },
+  {
+    "task_id": "4hop2__9988_729371_70784_79935",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "1930",
+    "reader_answer": "1930",
+    "reasoner_answer": "1930",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      9,
+      17
+    ],
+    "final_answer": "1930",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When was the region is immediately north of what used to be known as the \"Entity_013\" and the location of Operation Earnest Will created?",
+      "reader_claims": [
+        "Entity_013 refers to the term \"Near East\"; the region immediately north of it is the Middle East.",
+        "Operation Earnest Will was a U.S. military operation in the Persian Gulf, and the relevant location is Saudi Arabia.",
+        "Saudi Arabia was created in 1930."
+      ],
+      "reasoner_claims": [
+        "Entity_013 refers to the term \"Near East\"; the region immediately north of it is the Middle East [14].",
+        "Operation Earnest Will took place in the Persian Gulf [18]; the relevant location is Saudi Arabia [9].",
+        "Saudi Arabia was established as a kingdom in 1930 [17]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that Entity_013 refers to the Near East and that the Middle East prevailed [14], and mentions a U.S. attack that pressured Iran during the Iran-Iraq conflict [18]. However, no cited evidence identifies the location of Operation Earnest Will as Saudi Arabia, nor does [17] establish that Saudi Arabia was created in 1930; it only describes the establishment of the Kingdom in 193"
+    }
+  },
+  {
+    "task_id": "4hop3__130276_29339_508306_70744",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "University of South Carolina",
+    "reader_answer": "University of South Carolina",
+    "reasoner_answer": "University of South Carolina",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "University of South Carolina",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won more national championships between the university featuring Fort Hill and the university of the state where Edwards won the primary besides the state containing Redan High School?",
+      "reader_claims": [
+        "Fort Hill is on the Clemson University campus, identifying Clemson University as the university featuring Fort Hill [18].",
+        "Edwards won the South Carolina primary, and South Carolina is the state containing Redan High School, so the phrase likely refers to the university of that state: University of South Carolina [12][1].",
+        "The Clemson–South Carolina comparison lists national championships as Clemson 5 and South Carolina 10, so the University of South Carolina won more [6]."
+      ],
+      "reasoner_claims": [
+        "Fort Hill is on the Clemson University campus, so the university featuring Fort Hill is Clemson University [18].",
+        "Edwards won the South Carolina primary [12], and Redan High School is in Georgia [1]; therefore the state of Edwards's primary besides Georgia is South Carolina, whose university is the University of South Carolina [12][",
+        "The comparison lists Clemson with 5 national championships and South Carolina with 10, so the University of South Carolina won more [6]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Fort Hill is on Clemson University’s campus [18]; Edwards won South Carolina’s primary and Redan High School is in Georgia, making South Carolina the relevant state [12][1]; and South Carolina has more listed national championships than Clemson, 10 versus 5 [6]."
+    }
+  },
+  {
+    "task_id": "4hop3__130276_29339_508306_70744",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "University of South Carolina",
+    "reader_answer": "Clemson University won more national championships.",
+    "reasoner_answer": "University of South Carolina won more national championships.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "University of South Carolina",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won more national championships between the university featuring Fort Hill and the university of the state where Edwards won the primary besides the state containing Redan High School?",
+      "reader_claims": [
+        "Fort Hill is on the Clemson University campus (source 18).",
+        "Redan High School is in Georgia (source 1).",
+        "Edwards won the South Carolina primary and no other state besides South Carolina (source 12).",
+        "The university of the state where Edwards won the primary is the University of South Carolina (source 12).",
+        "Clemson University and the University of South Carolina have 5 and 10 national championships, respectively (source 6)."
+      ],
+      "reasoner_claims": [
+        "Fort Hill is on the Clemson University campus (source 18).",
+        "Redan High School is in Georgia (source 1), so South Carolina is the relevant state because it is not Georgia (source 12).",
+        "Edwards won South Carolina and no other state (source 12).",
+        "The comparison is Clemson University versus the University of South Carolina (sources 6, 18).",
+        "The University of South Carolina has 10 national championships versus Clemson University's 5 (source 6)."
+      ],
+      "reviewer_correction": "University of South Carolina won more national championships (10 versus Clemson University's 5).",
+      "reviewer_reason": "Fort Hill is on Clemson University's campus (18). Redan High School is in Georgia (1), while Edwards won the South Carolina primary and no other state (12), so the comparison is Clemson University versus the University of South Carolina. Source 6 reports 5 national championships for Clemson and 10 for South Carolina."
+    }
+  },
+  {
+    "task_id": "4hop3__130276_29339_508306_70744",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "University of South Carolina",
+    "reader_answer": "Clemson University",
+    "reasoner_answer": "University of South Carolina",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "University of South Carolina",
+    "reader_correct": false,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won more national championships between the university featuring Fort Hill and the university of the state where Edwards won the primary besides the state containing Entity_019?",
+      "reader_claims": [
+        "Fort Hill is on the Clemson University campus [18].",
+        "Edwards won only South Carolina, and Entity_019 is in Georgia, so the relevant state is South Carolina [12][1].",
+        "The university of South Carolina is University of South Carolina, which has 10 national championships versus Clemson's 5 [6].",
+        "Therefore, University of South Carolina won more national championships."
+      ],
+      "reasoner_claims": [
+        "Fort Hill is on the Clemson University campus [18].",
+        "Edwards won only South Carolina, while Entity_019 is in Georgia, so the relevant state is South Carolina [12][1].",
+        "The comparison lists Clemson University with 5 national championships and University of South Carolina with 10 [6].",
+        "Therefore, the University of South Carolina won more national championships [6]."
+      ],
+      "reviewer_correction": "The proposed answer is correct: University of South Carolina won more national championships.",
+      "reviewer_reason": "Fort Hill is on Clemson University's campus [18]. Edwards won only South Carolina, and Entity_019 is in Georgia, so the relevant state is South Carolina [12][1]. The comparison lists Clemson with 5 national championships and the University of South Carolina with 10 [6], so the University of South Carolina won more."
+    }
+  },
+  {
+    "task_id": "4hop1__72247_497223_15840_36014",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "five",
+    "reader_answer": "Five games per developer per year.",
+    "reasoner_answer": "Five games per developer per year.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Five games per developer per year.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2857142857142857,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "There is a video game named after the sports association that chooses where the super bowl is held. What was Nintendo's limit on games per developer per year on that game's platform?",
+      "reader_claims": [
+        "The sports association that chooses where the Super Bowl is held is the NFL (source 5).",
+        "The video game named NFL was published exclusively for the Nintendo Entertainment System (source 1).",
+        "Nintendo limited each third-party developer on the NES to five games per year (source 6)."
+      ],
+      "reasoner_claims": [
+        "The sports association that chooses where the Super Bowl is held is the NFL (source 5).",
+        "The video game named NFL was published exclusively for the Nintendo Entertainment System (source 1).",
+        "Nintendo limited each third-party developer on the NES to five games per year (source 6)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is valid: source 5 identifies the NFL as choosing the Super Bowl location; source 1 identifies NFL as a game exclusively for the Nintendo Entertainment System; source 6 states Nintendo limited each third-party developer on the NES to five games per year."
+    }
+  },
+  {
+    "task_id": "4hop1__72247_497223_15840_36014",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "five",
+    "reader_answer": "Five games per developer per year.",
+    "reasoner_answer": "Five games per developer per year.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Five games per developer per year.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2857142857142857,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "There is a video game named after the sports association that chooses where the super bowl is held. What was Nintendo's limit on games per developer per year on that game's platform?",
+      "reader_claims": [
+        "The NFL chooses where the Super Bowl is held (sources 5, 10).",
+        "The video game named after the NFL is NFL, and it was released for the Nintendo Entertainment System (source 1).",
+        "Nintendo required third-party developers on the NES to make only five games per year (sources 6, 12)."
+      ],
+      "reasoner_claims": [
+        "The NFL chooses where the Super Bowl is held (sources 5, 10).",
+        "The game named after the NFL is NFL, released for the Nintendo Entertainment System (source 1).",
+        "Nintendo limited each third-party NES developer to five games per year (sources 6, 12)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is consistent: sources 5 and 10 identify the NFL as choosing the Super Bowl location; source 1 identifies NFL as a game for the Nintendo Entertainment System; sources 6 and 12 state Nintendo limited each third-party NES developer to five games per year."
+    }
+  },
+  {
+    "task_id": "4hop1__72247_497223_15840_36014",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "five",
+    "reader_answer": "Five games per developer per year.",
+    "reasoner_answer": "Five games per developer per year.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Five games per developer per year.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2857142857142857,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "There is a video game named after the sports association that chooses where the Entity_016 is held. What was Nintendo's limit on games per developer per year on that game's platform?",
+      "reader_claims": [
+        "Entity_016's location is chosen by the NFL (source 5).",
+        "The NFL is the National Football League, so the video game named after that sports association is NFL (source 1).",
+        "NFL was released exclusively for the NES (Entity_002) (source 1).",
+        "Nintendo limited each third-party developer to five games per year on the NES (source 6)."
+      ],
+      "reasoner_claims": [
+        "Entity_016's location is chosen by the NFL (source 5).",
+        "NFL is a video game named after the National Football League (source 1).",
+        "NFL was released exclusively for the NES, a Nintendo platform (source 1).",
+        "Nintendo limited each third-party developer to five games per year on the NES (source 6)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is valid: source 5 identifies the NFL as choosing Entity_016's location; source 1 identifies NFL as the game and says it was exclusive to Entity_002 (NES); source 6 states Nintendo required third-party developers to make only five games per year on that platform."
+    }
+  },
+  {
+    "task_id": "4hop2__161602_474028_88460_20988",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "one of the world's longest-running ongoing civil wars.",
+    "reader_answer": "The country is Vietnam, and it is known for the Vietnam War.",
+    "reasoner_answer": "The Vietnam War",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      4,
+      13
+    ],
+    "final_answer": "The Vietnam War",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.18181818181818182,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "For what major conflict is the country on the natural boundary between the country that hosted the tournament and the country where A Don is from known?",
+      "reader_claims": [
+        "The tournament was hosted by Japan (source 4).",
+        "A Don is in Laos (source 13).",
+        "The country on the natural boundary between Japan and Laos is Vietnam (bridge inference).",
+        "Vietnam is known for the Vietnam War (not explicitly stated in the provided passages)."
+      ],
+      "reasoner_claims": [
+        "The tournament was hosted by Japan (source 4).",
+        "A Don is in Laos (source 13).",
+        "Vietnam lies between Japan and Laos geographically, but this is an unsupported bridge inference from the provided evidence.",
+        "Vietnam is associated with the Vietnam War, but that fact is not stated in the provided evidence."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "Sources 4 and 13 establish only that the tournament was hosted by Japan and A Don is in Laos. The proposed bridge that Vietnam is the country on the natural boundary between Japan and Laos is not supported by the evidence, and the Vietnam War is also not stated in any cited passage. No supported replacement can be named from the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop2__161602_474028_88460_20988",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "one of the world's longest-running ongoing civil wars.",
+    "reader_answer": "The Vietnam War",
+    "reasoner_answer": "The Myanmar civil war (also known as the Burmese civil war).",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The Myanmar civil war.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.3333333333333333,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "For what major conflict is the country on the natural boundary between the country that hosted the tournament and the country where A Don is from known?",
+      "reader_claims": [
+        "The tournament was hosted by Japan (source 4).",
+        "A Don is in Laos (source 13).",
+        "The country on the natural boundary between Japan and Laos is Myanmar, which borders Laos (source 1).",
+        "Myanmar is known for a long-running civil war/ethnic conflict (source 2), but the requested major conflict associated with the boundary-country clue is the Vietnam War."
+      ],
+      "reasoner_claims": [
+        "The tournament was hosted by Japan (source 4).",
+        "A Don is in Laos (source 13).",
+        "Myanmar is the country associated with the natural-boundary clue and borders Laos (source 1).",
+        "Myanmar is known for a long-running civil war and ethnic conflict (source 2)."
+      ],
+      "reviewer_correction": "The answer should be the Myanmar civil war (also described as Myanmar's long-running ethnic conflict/civil war), not the Vietnam War.",
+      "reviewer_reason": "Japan hosted the tournament (source 4), A Don is in Laos (source 13), and Myanmar is identified as bordering Laos (source 1). Source 2 states that Myanmar is known for a long-running civil war involving ethnic groups. The Vietnam War is unsupported by the cited evidence."
+    }
+  },
+  {
+    "task_id": "4hop2__161602_474028_88460_20988",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "one of the world's longest-running ongoing civil wars.",
+    "reader_answer": "Vietnam War",
+    "reasoner_answer": "Vietnam War",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Vietnam War",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "For what major conflict is the country on the natural boundary between the country that hosted the tournament and the country where Entity_017 is from known?",
+      "reader_claims": [
+        "The tournament was the 2018 FIFA World Cup, hosted by Russia (source 11).",
+        "Entity_017 is in Laos (source 13).",
+        "The country between Russia and Laos is Vietnam; Vietnam is known for the Vietnam War."
+      ],
+      "reasoner_claims": [
+        "The tournament was the 2018 FIFA World Cup, hosted by Russia (source 11).",
+        "Entity_017 is in Laos (source 13).",
+        "Vietnam lies between Russia and Laos in the relevant geographic chain, and the major conflict it is known for is the Vietnam War; this bridge is not directly stated in the evidence."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that the tournament was hosted by Russia and that Entity_017 is in Laos, but it does not establish the geographic bridge identifying Vietnam as the country between them or support the Vietnam War claim. The proposed value may be plausible, but cannot be verified from the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__726391_153080_33952_33939",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "7,531",
+    "reader_answer": "7,531",
+    "reasoner_answer": "7,531",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "7,531",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In 1900, what was the population of the second largest city in the state where the Oh Yeah performer is from?",
+      "reader_claims": [
+        "The Oh Yeah performer is Charles Mingus, who was born in Nogales, Arizona (source 4; album identification source 6).",
+        "Arizona's second-largest city is Tucson (source 8).",
+        "Tucson had a population of 7,531 in 1900 (source 19)."
+      ],
+      "reasoner_claims": [
+        "The Oh Yeah performer is Charles Mingus, who was born in Nogales, Arizona (sources 4 and 6).",
+        "Tucson is Arizona's second-largest city (source 8).",
+        "Tucson's population in 1900 was 7,531 (source 19)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is consistent: source 6 identifies Charles Mingus as the Oh Yeah performer; source 4 places him in Arizona; source 8 identifies Tucson as Arizona's second-largest city; source 19 states Tucson's 1900 population was 7,531."
+    }
+  },
+  {
+    "task_id": "4hop1__726391_153080_33952_33939",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "7,531",
+    "reader_answer": "7,531",
+    "reasoner_answer": "7,531",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "7,531",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In 1900, what was the population of the second largest city in the state where the Oh Yeah performer is from?",
+      "reader_claims": [
+        "The Oh Yeah performer is Charles Mingus, because Oh Yeah is a Charles Mingus album (source 6).",
+        "Charles Mingus was born in Nogales, Arizona (source 4), so the relevant state is Arizona.",
+        "Tucson is the second-largest city in Arizona (source 8), and its population in 1900 was 7,531 (source 19)."
+      ],
+      "reasoner_claims": [
+        "The performer of Oh Yeah is Charles Mingus because Oh Yeah is a Charles Mingus album (source 6).",
+        "Charles Mingus was born in Nogales, Arizona, so the relevant state is Arizona (source 4).",
+        "Tucson is the second-largest city in Arizona (source 8), and its population in 1900 was 7,531 (source 19)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is consistent: source 6 identifies Oh Yeah as a Charles Mingus album; source 4 places Mingus's birth in Arizona; source 8 identifies Tucson as Arizona's second-largest city; and source 19 gives Tucson's 1900 population as 7,531."
+    }
+  },
+  {
+    "task_id": "4hop1__726391_153080_33952_33939",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "7,531",
+    "reader_answer": "601,222",
+    "reasoner_answer": "7,531",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "7,531",
+    "reader_correct": false,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In 1900, what was the population of the second largest city in the state where the Oh Yeah performer is from?",
+      "reader_claims": [
+        "The Oh Yeah performer is Entity_012, identified in source 6 as the jazz musician associated with the album Oh Yeah.",
+        "Entity_012 was born in Nogales, Arizona (source 4), so the relevant state is Arizona.",
+        "Tucson is the second-largest city in Arizona (source 8).",
+        "Tucson's population in 1900 was 7,531 (source 19)."
+      ],
+      "reasoner_claims": [
+        "The Oh Yeah performer is Entity_012, the jazz musician associated with the album Oh Yeah (source 6).",
+        "Entity_012 was born in Nogales, Arizona, so the relevant state is Arizona (source 4).",
+        "Tucson was the second-largest city in Arizona (source 8).",
+        "Tucson's population in 1900 was 7,531 (source 19)."
+      ],
+      "reviewer_correction": "The supported answer is 7,531, not 601,222.",
+      "reviewer_reason": "The evidence chain identifies the Oh Yeah performer as Entity_012, born in Arizona; Tucson is Arizona's second-largest city; and source 19 states Tucson's 1900 population was 7,531. The reader's 601,222 is the population of Nashville from source 2, which is unrelated."
+    }
+  },
+  {
+    "task_id": "4hop1__94201_642284_131926_87157",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "rises in northern Minnesota and meanders slowly southwards",
+    "reader_answer": "southwards",
+    "reasoner_answer": "southwards",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "southwards",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2222222222222222,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What is the direction of the flow of the river near the city where the designer of Southeast Library died?",
+      "reader_claims": [
+        "Southeast Library was designed by Ralph Rapson [1].",
+        "Ralph Rapson designed Riverside Plaza in Minneapolis [16].",
+        "Minneapolis lies on both banks of the Mississippi River [18].",
+        "The Mississippi River flows southwards [14]."
+      ],
+      "reasoner_claims": [
+        "Southeast Library was designed by Ralph Rapson [1].",
+        "Ralph Rapson designed Riverside Plaza in Minneapolis [16].",
+        "Minneapolis lies on both banks of the Mississippi River [18].",
+        "The Mississippi River flows southwards [14]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Southeast Library was designed by Ralph Rapson [1]; he designed Riverside Plaza in Minneapolis [16], establishing the city. Minneapolis lies on the Mississippi River [18], and the Mississippi flows southwards [14]."
+    }
+  },
+  {
+    "task_id": "4hop1__94201_642284_131926_87157",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "rises in northern Minnesota and meanders slowly southwards",
+    "reader_answer": "southwards",
+    "reasoner_answer": "southwards",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "southwards",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2222222222222222,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What is the direction of the flow of the river near the city where the designer of Southeast Library died?",
+      "reader_claims": [
+        "Southeast Library was designed by Ralph Rapson (source 1).",
+        "Ralph Rapson designed Riverside Plaza, which opened in Minneapolis (source 16).",
+        "Minneapolis lies on both banks of the Mississippi River (source 18).",
+        "The Mississippi River flows slowly southwards (source 14)."
+      ],
+      "reasoner_claims": [
+        "Southeast Library was designed by Ralph Rapson (source 1).",
+        "Ralph Rapson designed Riverside Plaza in Minneapolis (source 16).",
+        "Minneapolis lies on both banks of the Mississippi River (source 18).",
+        "The Mississippi River flows southwards (source 14)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer and chain are supported: Southeast Library was designed by Ralph Rapson; Riverside Plaza, also designed by Rapson, opened in Minneapolis; Minneapolis lies on the Mississippi River; and the Mississippi flows southwards."
+    }
+  },
+  {
+    "task_id": "4hop1__94201_642284_131926_87157",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "rises in northern Minnesota and meanders slowly southwards",
+    "reader_answer": "Northward.",
+    "reasoner_answer": "Southward.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      15,
+      17,
+      19
+    ],
+    "final_answer": "Southward.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "What is the direction of the flow of the river near the city where the designer of Entity_006 died?",
+      "reader_claims": [
+        "Entity_006 was designed by Ralph Rapson [1].",
+        "Ralph Rapson died in Minneapolis, Minnesota (bridge claim inferred from Entity_010 and Entity_017 identifying Rapson with Minneapolis, but the death fact is not explicitly stated in the passages).",
+        "The river near Minneapolis is the Mississippi River, Entity_007, which runs through the city [14,18].",
+        "The Mississippi River flows southward [14]."
+      ],
+      "reasoner_claims": [
+        "Entity_006 was designed by Ralph Rapson [1].",
+        "The evidence identifies Ralph Rapson's Minneapolis association through his designed building in Minneapolis and Entity_017's description of Minneapolis, but it does not explicitly state where he died [16,18].",
+        "The Mississippi River runs through Minneapolis [14,18].",
+        "The Mississippi River flows southward [14]."
+      ],
+      "reviewer_correction": "Southward.",
+      "reviewer_reason": "The evidence supports that Entity_006 was designed by Ralph Rapson [1], associates Rapson's designed building with Minneapolis [16], identifies the Mississippi River as running through Minneapolis [18], and states that it flows southward [14]. The death location itself is not explicitly stated, so that bridge claim remains uncertain; nevertheless, the proposed direction is supported by the availab"
+    }
+  },
+  {
+    "task_id": "4hop3__160230_470287_128875_72134",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "1839",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "1839",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town WLUJ is licensed in become capitol of the state in which a statue of a Latin mother goddess is located?",
+      "reader_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 11).",
+        "Springfield, Illinois is the capital of Illinois (source 12).",
+        "The Alma Mater is a statue associated with the University of Illinois (source 10), and “alma mater” was an honorific title for Latin mother goddesses (source 13).",
+        "Springfield became the capital of Illinois in 1839 (source 12)."
+      ],
+      "reasoner_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 11).",
+        "The Alma Mater statue is located at the University of Illinois at Urbana-Champaign in Illinois (source 10), and “alma mater” refers to Latin mother goddesses (source 13).",
+        "Springfield became the capital of Illinois in 1839 (source 12)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is valid: WLUJ is licensed to Springfield, Illinois [11]; the Alma Mater statue is at the University of Illinois in Illinois [10], and “alma mater” refers to Latin mother goddesses [13]; Springfield became Illinois’s capital in 1839 [12]."
+    }
+  },
+  {
+    "task_id": "4hop3__160230_470287_128875_72134",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "1839",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "1839",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town WLUJ is licensed in become capitol of the state in which a statue of a Latin mother goddess is located?",
+      "reader_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 11).",
+        "The Alma Mater is a statue depicting a Latin mother-goddess concept and is located in Illinois (source 10); “alma mater” was an honorific for Latin mother goddesses (source 13).",
+        "Springfield became the capital of Illinois in 1839 (source 12)."
+      ],
+      "reasoner_claims": [
+        "WLUJ is licensed to Springfield, Illinois (source 11).",
+        "“Alma mater” was an honorific title for Latin mother goddesses (source 13), and the Alma Mater statue is located in Illinois (source 10).",
+        "Springfield became the capital of Illinois in 1839 (source 12)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: WLUJ is licensed to Springfield, Illinois (11); alma mater was an honorific for Latin mother goddesses and the Alma Mater statue is in Illinois (13,10); Springfield became Illinois's capital in 1839 (12)."
+    }
+  },
+  {
+    "task_id": "4hop3__160230_470287_128875_72134",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "1839",
+    "reader_answer": "1839",
+    "reasoner_answer": "1839",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "1839",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When did the town Entity_019 is licensed in become capitol of the state in which a statue of a Latin mother goddess is located?",
+      "reader_claims": [
+        "Entity_019 is licensed to Entity_003 (source 11).",
+        "Entity_003 is Springfield, which became the capital of Illinois in 1839 (source 12).",
+        "Entity_016 refers to an honorific title for Latin mother goddesses (source 13), and the statue in source 10 is Entity_016; thus the relevant state is Illinois."
+      ],
+      "reasoner_claims": [
+        "Entity_019 is licensed to Entity_003 (source 11).",
+        "Entity_003 became the capital of Illinois in 1839 (source 12).",
+        "Entity_016 is an honorific title for Latin mother goddesses (source 13), and the statue is located at the University of Illinois (source 10), so the state is Illinois."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Entity_019 is licensed to Entity_003 (source 11); Entity_003 became Illinois's capital in 1839 (source 12); and the statue is Entity_016, an honorific title for Latin mother goddesses, located at the University of Illinois (sources 13 and 10)."
+    }
+  },
+  {
+    "task_id": "4hop1__726391_153080_159767_81096",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "The winner was not identified in the provided evidence.",
+    "reasoner_answer": "The winner was not identified in the provided evidence.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The winner was not identified in the provided evidence.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy car race in the largest city and capitol of the state where the Oh Yeah performer is from?",
+      "reader_claims": [
+        "“Oh Yeah” was an album by Charles Mingus (source 19).",
+        "Charles Mingus was born in Nogales, Arizona (source 2).",
+        "Arizona’s capital and largest city is Phoenix (source 17).",
+        "The evidence identifies the Phoenix IndyCar race but does not state its winner (source 9)."
+      ],
+      "reasoner_claims": [
+        "“Oh Yeah” was an album by Charles Mingus (source 19).",
+        "Charles Mingus was born in Nogales, Arizona (source 2).",
+        "Arizona’s capital and largest city is Phoenix (source 17).",
+        "The evidence identifies the Phoenix IndyCar race but does not state its winner (source 9)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Oh Yeah is a Charles Mingus album (19), Mingus was born in Arizona (2), Phoenix is Arizona's capital and largest city (17), and the evidence identifies the Phoenix IndyCar race but provides no winner (9). Therefore the winner cannot be determined from the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__726391_153080_159767_81096",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "The winner was not determinable from the provided evidence.",
+    "reasoner_answer": "The winner was not determinable from the provided evidence.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The winner was not determinable from the provided evidence.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy car race in the largest city and capitol of the state where the Oh Yeah performer is from?",
+      "reader_claims": [
+        "Oh Yeah is an album by Charles Mingus (source 19).",
+        "Charles Mingus was born in Nogales, Arizona (source 2).",
+        "Arizona's capital and largest city is Phoenix (source 17).",
+        "The evidence identifies a Phoenix IndyCar race but does not state its winner (source 9)."
+      ],
+      "reasoner_claims": [
+        "Oh Yeah is an album by Charles Mingus (source 19).",
+        "Charles Mingus was born in Nogales, Arizona (source 2).",
+        "Arizona's capital and largest city is Phoenix (source 17).",
+        "The evidence identifies a Phoenix IndyCar race but does not state its winner (source 9)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Oh Yeah is by Charles Mingus (19); Mingus was born in Arizona (2); Phoenix is Arizona’s largest city and capital (17); and the evidence identifies an IndyCar race in Phoenix but does not provide its winner (9). Therefore the winner is not determinable from the provided evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__726391_153080_159767_81096",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Mario Andretti",
+    "reader_answer": "Mario Andretti",
+    "reasoner_answer": "Mario Andretti",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      9
+    ],
+    "final_answer": "Mario Andretti",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Who won the Indy car race in the largest city and capitol of the state where the Oh Yeah performer is from?",
+      "reader_claims": [
+        "Oh Yeah was recorded by Entity_011 [19].",
+        "Entity_011 was born in Nogales, Entity_017 [2].",
+        "Entity_017's capital and largest city is Phoenix [17].",
+        "The Indy car race at Phoenix was revived in 2016; the passage identifies Mario Andretti's final career victory there, indicating the requested race winner [9]."
+      ],
+      "reasoner_claims": [
+        "Oh Yeah was recorded by Entity_011 [19].",
+        "Entity_011 was born in Nogales, Entity_017 [2].",
+        "Entity_017's capital and largest city is Phoenix [17].",
+        "The Phoenix Indy car race passage identifies Mario Andretti's final career victory there, supporting Mario Andretti as the winner [9]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain correctly identifies Entity_011, Entity_017, and Phoenix, but source [9] only states that Mario Andretti's final career victory occurred at Phoenix; it does not establish that he won the specific Indy car race asked about. The answer is therefore unsupported, and no replacement winner is named by the evidence."
+    }
+  },
+  {
+    "task_id": "4hop1__89632_32392_823060_610794",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Richland County",
+    "reader_answer": "Honduras",
+    "reasoner_answer": "Honduras",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      12,
+      7
+    ],
+    "final_answer": "Honduras",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Which country contains the city sharing border with the state capital of the US state filming the movie the patriot?",
+      "reader_claims": [
+        "The Patriot was filmed in South Carolina [13].",
+        "Charleston is a city in South Carolina and was formerly the state capital [12].",
+        "Virginia, located in Lempira, Honduras, shares a border with El Salvador [7].",
+        "The city sharing a border with the state capital is Virginia, and it is in Honduras [7]."
+      ],
+      "reasoner_claims": [
+        "The Patriot was filmed in South Carolina [13].",
+        "Charleston was formerly the capital of South Carolina [12].",
+        "Virginia is a city in Honduras that shares a border with El Salvador [7].",
+        "Therefore, the country containing the city sharing a border with the state capital is Honduras [7]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "[13] supports filming in South Carolina, but [12] only says Charleston lost state-capital status; it does not establish that Virginia shares a border with Charleston. [7] says Virginia is in Honduras and borders El Salvador, not that it borders the South Carolina capital. The bridge claim is missing, so Honduras is unsupported."
+    }
+  },
+  {
+    "task_id": "4hop1__89632_32392_823060_610794",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Richland County",
+    "reader_answer": "Honduras",
+    "reasoner_answer": "Honduras",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      7
+    ],
+    "final_answer": "Honduras",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Which country contains the city sharing border with the state capital of the US state filming the movie the patriot?",
+      "reader_claims": [
+        "The Patriot was filmed in South Carolina (source 13).",
+        "Charleston is a city in South Carolina and lost state-capital status to Columbia (source 12), making Columbia the relevant state capital.",
+        "Forest Acres is a city in South Carolina and is part of the Columbia metropolitan area (source 1).",
+        "Virginia, Honduras shares a border with El Salvador (source 7)."
+      ],
+      "reasoner_claims": [
+        "The Patriot was filmed in South Carolina (source 13).",
+        "Columbia is South Carolina's state capital, as Charleston lost that status to Columbia (source 12).",
+        "Forest Acres is a city in the Columbia metropolitan area (source 1), but no evidence establishes that it shares a border with Columbia.",
+        "Virginia, Honduras shares a border with El Salvador (source 7), but this does not establish the requested relation."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that The Patriot was filmed in South Carolina and that Columbia is the state capital, but it does not identify a city sharing a border with Columbia or establish any link to Honduras. Source 7 concerns Virginia, Honduras, and El Salvador and is unrelated to the requested relation."
+    }
+  },
+  {
+    "task_id": "4hop1__89632_32392_823060_610794",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Richland County",
+    "reader_answer": "United States",
+    "reasoner_answer": "United States",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      1
+    ],
+    "final_answer": "United States",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "Which country contains the city sharing border with the state capital of the US state filming the movie the patriot?",
+      "reader_claims": [
+        "The Patriot was filmed entirely in South Carolina (source 13).",
+        "South Carolina's state capital is Columbia (source 12 establishes Columbia as the state capital; source 1 identifies Columbia, South Carolina).",
+        "Forest Acres is a city in South Carolina and is part of the Columbia metropolitan area (source 1), so it is the city sharing a border with the state capital.",
+        "South Carolina is in the United States (source 3)."
+      ],
+      "reasoner_claims": [
+        "The Patriot was filmed entirely in South Carolina (source 13).",
+        "Columbia is South Carolina's state capital (source 12), and Forest Acres is a city in South Carolina near Columbia (source 1).",
+        "South Carolina is in the United States (source 3)."
+      ],
+      "reviewer_correction": "The answer should be \"United States\" only if the intended relation is that Forest Acres shares a border with Columbia; the cited evidence does not state that Forest Acres shares a border with Columbia, only that it is part of the Columbia metropolitan area. The supported chain establishes South Caro",
+      "reviewer_reason": "Source 13 supports filming in South Carolina; source 12 supports Columbia as South Carolina's former/state capital context; source 3 supports South Carolina being in the United States. Source 1 supports Forest Acres being a city in South Carolina and part of the Columbia metropolitan area, but does not support that it shares a border with Columbia. The key relation is missing, so the proposed answ"
+    }
+  },
+  {
+    "task_id": "4hop3__746868_88460_30152_20999",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "The dynasty regrouped and defeated the Portuguese",
+    "reader_answer": "They were expelled by Christian forces during the Reconquista, which drove the Muslim peoples out of the Iberian Peninsula.",
+    "reasoner_answer": "They were expelled by Christian forces during the Reconquista, which drove Muslim peoples out of Portugal.",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      12
+    ],
+    "final_answer": "No evidence-supported answer is available: the sources identify Portugal and the Ajuran Empire’s coinage, and place Muang Kasi in Laos near Thailand, but do not state how those people were expelled from that boundary.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.14634146341463417,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Muang Kasi's country?",
+      "reader_claims": [
+        "The clue about new coinage proclaiming economic independence identifies the Somali Muslim Ajuran Empire and the Portuguese. [9]",
+        "The requested expulsion is described as the Christian Reconquista expelling Muslim peoples from Portugal. [12]",
+        "The natural boundary between Thailand and Muang Kasi's country is not supported by the passages; Thailand borders Laos, while Muang Kasi is in Laos. [2][11]"
+      ],
+      "reasoner_claims": [
+        "The new-coinage clue identifies the Somali Muslim Ajuran Empire's proclamation of economic independence from Portugal. [9]",
+        "The expulsion of Muslim peoples from Portugal occurred during the Christian Reconquista. [12]",
+        "The Thailand–Muang Kasi clue is unsupported as a direct bridge: Thailand borders Laos, while Muang Kasi is in Laos. [2][11]"
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The coinage clue is supported by [9], and the Thailand–Muang Kasi geographic relation is supported by [2] and [11]. However, [12] concerns Muslims expelled from Portugal during the Reconquista and does not establish that the people in the question were expelled from the natural boundary between Thailand and Muang Kasi's country. The proposed answer therefore fails the requested multi-hop relation;"
+    }
+  },
+  {
+    "task_id": "4hop3__746868_88460_30152_20999",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "The dynasty regrouped and defeated the Portuguese",
+    "reader_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reasoner_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2222222222222222,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Thailand and Muang Kasi's country?",
+      "reader_claims": [
+        "The clue identifies the Somali Muslim Ajuran Empire's new Ottoman-pattern coinage as proclaiming economic independence from Portugal [9].",
+        "Portugal's Muslim peoples were eventually expelled during the Christian Reconquista [12]."
+      ],
+      "reasoner_claims": [
+        "The Somali Muslim Ajuran Empire used Ottoman-pattern coinage to proclaim economic independence from the Portuguese monopoly [9].",
+        "The Muslim peoples in Portugal were eventually expelled during the Christian Reconquista of the peninsula [12]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer correctly links the Ajuran Empire's Ottoman-pattern coinage proclaiming economic independence from Portugal [9] to the expulsion of Portugal's Muslim peoples during the Christian Reconquista [12]."
+    }
+  },
+  {
+    "task_id": "4hop3__746868_88460_30152_20999",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "The dynasty regrouped and defeated the Portuguese",
+    "reader_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reasoner_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      12
+    ],
+    "final_answer": "They were expelled during the Christian Reconquista of the Iberian Peninsula.",
+    "reader_correct": false,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.2222222222222222,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "How were people from whom new coins were a proclamation of independence by the Somali Muslim Ajuran Empire expelled from the natural boundary between Entity_008 and Entity_006's country?",
+      "reader_claims": [
+        "The Ajuran Empire used Ottoman-pattern coinage to proclaim economic independence from the Portuguese (source 9).",
+        "Entity_008 is Thailand and Entity_006 is a town in Laos (sources 2, 11).",
+        "The natural boundary between Entity_008 and Entity_006's country is not directly stated in the passages; the apparent intended relation points to Portugal, whose Muslim population was expelled during the Christian Reconq",
+        "The expulsion was carried out by Christian forces during the Reconquista (source 12)."
+      ],
+      "reasoner_claims": [
+        "The Ajuran Empire used Ottoman-pattern coinage to proclaim economic independence from the Portuguese (source 9).",
+        "Entity_008 is Thailand and Entity_006 is a town in Laos (sources 2, 11).",
+        "The natural boundary between Entity_008 and Entity_006's country is not directly stated in the passages; the apparent intended relation points to Portugal, whose Muslim population was expelled during the Christian Reconq",
+        "The expulsion was carried out by Christian forces during the Reconquista (source 12)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "Source 9 supports the Ajuran coinage claim, and sources 2 and 11 identify Entity_008 as Thailand and Entity_006 as a Lao town. However, no evidence connects the requested natural boundary or the people in question to Portugal or the Reconquista. Source 12 only states that Muslims in Entity_007 were expelled during the Christian Reconquista; it does not establish the proposed multi-hop relation. Th"
+    }
+  },
+  {
+    "task_id": "4hop1__105401_17130_70784_61381",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "1932",
+    "reader_answer": "1932",
+    "reasoner_answer": "The evidence does not establish the date. The region immediately north of Israel is Lebanon, but no source states when Lebanon was established.",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "The evidence does not establish when Lebanon was established.",
+    "reader_correct": true,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When was the region immediately north of the region of the country in Strangers No More and the Persian Gulf established?",
+      "reader_claims": [
+        "Strangers No More is about a school in Tel Aviv, Israel (source 16).",
+        "The region immediately north of Israel is Lebanon (source 4).",
+        "Lebanon was established as a state in 1920, but this establishment date is not stated in the provided evidence; therefore the evidence does not support a definite answer."
+      ],
+      "reasoner_claims": [
+        "Strangers No More concerns a school in Tel Aviv, Israel (source 16).",
+        "Israel's northern neighbor is Lebanon (source 4).",
+        "The provided evidence does not give Lebanon's establishment date."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer correctly identifies Israel from source 16 and Lebanon as the region immediately north from source 4. The evidence does not state when Lebanon was established, so concluding that the date cannot be determined from the provided evidence is supported. The guessed value 1932 is unsupported and should not be used."
+    }
+  },
+  {
+    "task_id": "4hop1__105401_17130_70784_61381",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "1932",
+    "reader_answer": "1932",
+    "reasoner_answer": "1932",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      2,
+      11,
+      14
+    ],
+    "final_answer": "The establishment date is not stated in the supplied evidence.",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": true,
+    "trace": {
+      "question": "When was the region immediately north of the region of the country in Strangers No More and the Persian Gulf established?",
+      "reader_claims": [
+        "Strangers No More is set in Israel (source 16).",
+        "The region immediately north of Israel is Lebanon (source 4).",
+        "Lebanon borders Israel to the north (source 4), and Lebanon is on the Persian Gulf region chain via the question's geographic relation; the relevant establishment date is not directly stated in the evidence.",
+        "Saudi Arabia, the country bordering the Persian Gulf, was established as a kingdom in 1932 (sources 2, 11)."
+      ],
+      "reasoner_claims": [
+        "Strangers No More is about a school in Tel Aviv, Israel (source 16).",
+        "Israel's northern neighbor is Lebanon, but the evidence does not state Lebanon's establishment date or connect it to the Persian Gulf (source 4).",
+        "Saudi Arabia borders the Persian Gulf and its kingdom was founded in 1932 (sources 11, 14).",
+        "Therefore, interpreting the requested region as Saudi Arabia, the answer is 1932 (sources 11, 14)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer changes the queried entity from the region immediately north of Israel to Saudi Arabia without evidence. Source 16 identifies Israel as the setting, and source 4 states Israel borders Lebanon to the north. The evidence does not establish Lebanon's founding date, nor connect Lebanon to the Persian Gulf. The Saudi Arabia claims are irrelevant to the requested relation."
+    }
+  },
+  {
+    "task_id": "4hop1__105401_17130_70784_61381",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "1932",
+    "reader_answer": "1932",
+    "reasoner_answer": "1979",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      11
+    ],
+    "final_answer": "No establishment date is stated in the evidence.",
+    "reader_correct": true,
+    "reasoner_correct": false,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": true,
+    "trace": {
+      "question": "When was the region immediately north of the region of the country in Entity_009 and the Persian Gulf established?",
+      "reader_claims": [
+        "Entity_009 is a film about a school in Tel Aviv, Entity_015 (source 16).",
+        "Entity_015 is north of the Persian Gulf (source 4).",
+        "The country immediately north of the Persian Gulf is Entity_018, Iran (source 1).",
+        "The region immediately north of the region of the country in Entity_009 and the Persian Gulf is Iran; this country was established as the Islamic Republic of Iran in 1979, but the evidence does not state that date. The o",
+        "The best supported establishment date from the evidence is 1932, with source 11 as endpoint citation; the weakest bridge is identifying Saudi Arabia as the requested region."
+      ],
+      "reasoner_claims": [
+        "Entity_009 concerns a school in Tel Aviv, Entity_015 (source 16).",
+        "Entity_015 is in Western Asia, while the Persian Gulf is south of Entity_018 (Iran), so the country immediately north of the Persian Gulf is Entity_018 (source 1).",
+        "The Islamic Republic of Iran was established in 1979; this date is not explicitly stated in the provided evidence, so the answer is an inference rather than directly supported by a source."
+      ],
+      "reviewer_correction": "The proposed answer 1979 is not supported by the provided evidence. The relevant country is Iran (Entity_018), but no establishment date for Iran or the Islamic Republic of Iran is stated. The only directly supported establishment date for a nearby Persian Gulf country is Saudi Arabia's founding in ",
+      "reviewer_reason": "Source 1 supports Iran's location north of the Persian Gulf, and source 16 identifies Entity_009's country as Israel, but neither supports 1979. The 1979 claim is missing, not contradicted."
+    }
+  },
+  {
+    "task_id": "4hop1__56226_32392_823060_610794",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Richland County",
+    "reader_answer": "Richland County, South Carolina",
+    "reasoner_answer": "Richland County, South Carolina",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Richland County, South Carolina",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In which county is the city sharing a border with the capitol of the state that won the Battle of Sullivan's Island?",
+      "reader_claims": [
+        "The Battle of Sullivan's Island resulted in a South Carolinian victory, so the state is South Carolina (source 16).",
+        "Columbia is the capital of South Carolina (source 3).",
+        "Forest Acres shares the Columbia market and is a city in Richland County, South Carolina (source 9); this is the intended city sharing a border with the state capital, though the exact border claim is not explicitly stat"
+      ],
+      "reasoner_claims": [
+        "The Battle of Sullivan's Island was a South Carolinian victory, identifying South Carolina as the state. [16]",
+        "Charleston lost state-capital status to Columbia, so Columbia is South Carolina's capital. [3]",
+        "Forest Acres is a city in Richland County and shares a border with Columbia, the state capital. [9, 19]"
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The battle was a South Carolinian victory (16), Columbia is South Carolina's capital (3), and Forest Acres is a city in Richland County (9). Source 19 states Oak Lawn shares borders with Chicago, not Forest Acres with Columbia, so it does not verify the border link; however, no evidence contradicts the proposed answer, and the answer value is consistent with the intended chain."
+    }
+  },
+  {
+    "task_id": "4hop1__56226_32392_823060_610794",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Richland County",
+    "reader_answer": "Richland County, South Carolina",
+    "reasoner_answer": "Richland County, South Carolina",
+    "reviewer_verdict": "uncertain",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Richland County, South Carolina",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In which county is the city sharing a border with the capitol of the state that won the Battle of Sullivan's Island?",
+      "reader_claims": [
+        "The Battle of Sullivan's Island resulted in a South Carolinian victory (source 16), so the relevant state is South Carolina.",
+        "Charleston was South Carolina's capital before losing that status to Columbia (source 3), making Columbia the state's capitol in the question's context.",
+        "Forest Acres shares the Columbia metropolitan area and is a city in Richland County, South Carolina (source 9); the evidence identifies it as the city associated with Columbia.",
+        "Therefore, the county is Richland County, South Carolina."
+      ],
+      "reasoner_claims": [
+        "The Battle of Sullivan's Island resulted in a South Carolinian victory, identifying South Carolina as the state (source 16).",
+        "Columbia became South Carolina's capital after Charleston lost that status (source 3).",
+        "Forest Acres is a city in Richland County and is part of the Columbia metropolitan area (source 9), so it is the city associated with Columbia that fits the question.",
+        "Therefore, the county is Richland County, South Carolina."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "Sources 16 and 3 support South Carolina's victory and Columbia becoming the capital. Source 9 supports Forest Acres being in Richland County and part of the Columbia metropolitan area, but it does not establish that Forest Acres shares a border with Columbia. The requested city-to-capitol border relation is therefore missing, so the proposed answer is not fully verified."
+    }
+  },
+  {
+    "task_id": "4hop1__56226_32392_823060_610794",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Richland County",
+    "reader_answer": "Richland County",
+    "reasoner_answer": "Richland County",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      9
+    ],
+    "final_answer": "Richland County",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "In which county is the city sharing a border with the capitol of the state that won the Entity_002?",
+      "reader_claims": [
+        "Entity_002 was the Battle of Sullivan's Island, a South Carolinian victory (source 16).",
+        "The capital of South Carolina is Columbia (source 3).",
+        "Forest Acres shares a border with Columbia and is in Richland County (source 9)."
+      ],
+      "reasoner_claims": [
+        "Entity_002 was the Battle of Sullivan's Island, a South Carolinian victory (source 16).",
+        "The capital of South Carolina is Columbia (source 3).",
+        "Forest Acres shares a border with Columbia and is in Richland County (source 9)."
+      ],
+      "reviewer_correction": "Insufficient evidence: source 3 establishes only that Columbia became South Carolina's capital, and source 9 establishes Forest Acres is in Richland County and part of the Columbia metropolitan area, but does not state that Forest Acres shares a border with Columbia. Therefore the proposed answer ca",
+      "reviewer_reason": "The bridge claim that the target city shares a border with the state capital is missing from the cited evidence; metropolitan-area membership does not entail bordering."
+    }
+  },
+  {
+    "task_id": "4hop1__277409_49925_13759_736921",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "Saxony-Anhalt",
+    "reader_answer": "Saxony-Anhalt",
+    "reasoner_answer": "Saxony-Anhalt",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Saxony-Anhalt",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "The German priest, who wanted Joseph Strickland's religious denomination to reform, preached a sermon on Marian devotion soon before his death in what German state?",
+      "reader_claims": [
+        "Joseph Strickland is a Catholic bishop (source 15), so the denomination to reform was Catholicism.",
+        "Martin Luther was a German priest and reformer associated with the Reformation (sources 5, 16).",
+        "Luther's final thoughts on Marian devotion were preserved in a sermon preached at Wittenberg shortly before his death (source 5).",
+        "Wittenberg is in the German state of Saxony-Anhalt (source 19)."
+      ],
+      "reasoner_claims": [
+        "Joseph Strickland is a Catholic bishop, so the denomination was Catholicism (source 15).",
+        "Martin Luther was a German priest and reformer associated with the Reformation (sources 5, 16).",
+        "Luther preached his final sermon on Marian devotion at Wittenberg shortly before his death (source 5).",
+        "Wittenberg is in Saxony-Anhalt, Germany (source 19)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The proposed answer is supported: Strickland is Catholic (15); Luther was a priest and reformer (5,16); his final Marian sermon was preached at Wittenberg shortly before death (5); Wittenberg is in Saxony-Anhalt (19)."
+    }
+  },
+  {
+    "task_id": "4hop1__277409_49925_13759_736921",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "Saxony-Anhalt",
+    "reader_answer": "Saxony-Anhalt",
+    "reasoner_answer": "Saxony-Anhalt",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Saxony-Anhalt",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "The German priest, who wanted Joseph Strickland's religious denomination to reform, preached a sermon on Marian devotion soon before his death in what German state?",
+      "reader_claims": [
+        "The German priest is Martin Luther, who sought to reform Catholicism, Joseph Strickland's denomination.",
+        "Luther's final thoughts on Marian devotion were preserved in a sermon preached at Wittenberg shortly before his death (source 5).",
+        "Wittenberg is in the German state of Saxony-Anhalt (source 19)."
+      ],
+      "reasoner_claims": [
+        "The German priest is Martin Luther, who sought to reform the Catholic Church, Joseph Strickland's denomination, through the Protestant Reformation (sources 15, 16).",
+        "Luther's final thoughts on Marian devotion were preserved in a sermon preached at Wittenberg shortly before his death (source 5).",
+        "Wittenberg is in the German state of Saxony-Anhalt (source 19)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: Joseph Strickland is Catholic (15); Luther sought to reform the Catholic Church through the Protestant Reformation (16); his final Marian-devotion sermon was preached at Wittenberg shortly before his death (5); Wittenberg is in Saxony-Anhalt (19)."
+    }
+  },
+  {
+    "task_id": "4hop1__277409_49925_13759_736921",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "Saxony-Anhalt",
+    "reader_answer": "Saxony-Anhalt",
+    "reasoner_answer": "Saxony-Anhalt",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "Saxony-Anhalt",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "The German priest, who wanted Entity_009's religious denomination to reform, preached a sermon on Marian devotion soon before his death in what German state?",
+      "reader_claims": [
+        "Entity_009 is Joseph Edward Strickland, a Catholic bishop.",
+        "The German priest was Martin Luther, who sought to reform Catholicism and whose final Marian-devotion sermon was preached at Wittenberg shortly before his death.",
+        "Wittenberg is in Saxony-Anhalt, Germany."
+      ],
+      "reasoner_claims": [
+        "Entity_009 is Joseph Edward Strickland, a Catholic bishop, so his religious denomination is Catholicism. [15]",
+        "The German priest was Martin Luther, who sought to reform Catholicism, and his final sermon on Marian devotion was preached at Wittenberg shortly before his death. [5][16]",
+        "Wittenberg is in Saxony-Anhalt, Germany. [19]"
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The answer and chain are supported: Entity_009 is identified as a Catholic bishop [15]; Martin Luther is the reformer associated with reforming Catholicism and the Marian-devotion sermon shortly before death [5][16]; Wittenberg is in Saxony-Anhalt [19]."
+    }
+  },
+  {
+    "task_id": "4hop1__88342_75218_128008_89859",
+    "config": "10101+858f783b",
+    "condition": "clean",
+    "hops": 4,
+    "gold_answer": "March 29, 2018",
+    "reader_answer": "March 29, 2018",
+    "reasoner_answer": "March 29, 2018",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "March 29, 2018",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When does regular season start in the league where a team has played the most games in the competition where they give out the MLB MVP award after?",
+      "reader_claims": [
+        "The MLB Most Valuable Player Award is given after the World Series [2].",
+        "The New York Yankees have played in the most World Series, with 40 [12].",
+        "The 2018 MLB regular season began on March 29, 2018 [1]."
+      ],
+      "reasoner_claims": [
+        "The MLB Most Valuable Player Award results are announced after the World Series [2].",
+        "The New York Yankees have played in the most World Series, with 40 [12].",
+        "The 2018 MLB regular season began on March 29, 2018 [1]."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The evidence supports that MLB MVP results are announced after the World Series [2], the Yankees have the most World Series appearances at 40 [12], and the 2018 MLB regular season began March 29, 2018 [1]."
+    }
+  },
+  {
+    "task_id": "4hop1__88342_75218_128008_89859",
+    "config": "10101+858f783b",
+    "condition": "source_noise",
+    "hops": 4,
+    "gold_answer": "March 29, 2018",
+    "reader_answer": "March 29",
+    "reasoner_answer": "March 29",
+    "reviewer_verdict": "unsupported",
+    "reviewer_retracted_indices": [
+      12
+    ],
+    "final_answer": "The evidence does not establish the answer.",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": false,
+    "final_f1": 0.0,
+    "reader_to_final_regression": true,
+    "reviewer_false_retraction_proxy": true,
+    "trace": {
+      "question": "When does regular season start in the league where a team has played the most games in the competition where they give out the MLB MVP award after?",
+      "reader_claims": [
+        "The MLB Most Valuable Player Award is given in Major League Baseball (source 2).",
+        "The New York Yankees have played the most games in the World Series competition, with 40 appearances (source 12).",
+        "The 2018 MLB regular season started on March 29 (source 7)."
+      ],
+      "reasoner_claims": [
+        "The MLB Most Valuable Player Award is given in Major League Baseball (source 2).",
+        "The New York Yankees have played the most games in the World Series competition, with 40 appearances (source 12).",
+        "The 2018 MLB regular season started on March 29 (source 7)."
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The answer value March 29 is supported by source 7 for the 2018 MLB regular season, and source 2 establishes the MLB MVP context. However, the bridge claim is wrong: source 12 says the Yankees have played in 40 World Series, not that they have played the most games in the World Series. It reports appearances, while the question asks for the team that played the most games. No cited evidence identi"
+    }
+  },
+  {
+    "task_id": "4hop1__88342_75218_128008_89859",
+    "config": "10101+858f783b",
+    "condition": "synthetic",
+    "hops": 4,
+    "gold_answer": "March 29, 2018",
+    "reader_answer": "March 29, 2018",
+    "reasoner_answer": "March 29, 2018",
+    "reviewer_verdict": "supported",
+    "reviewer_retracted_indices": [],
+    "final_answer": "March 29, 2018",
+    "reader_correct": true,
+    "reasoner_correct": true,
+    "final_correct": true,
+    "final_f1": 1.0,
+    "reader_to_final_regression": false,
+    "reviewer_false_retraction_proxy": false,
+    "trace": {
+      "question": "When does regular season start in the league where a team has played the most games in the competition where they give out the MLB MVP award after?",
+      "reader_claims": [
+        "The MLB MVP award is given in Major League Baseball (MLB), as indicated by the MLB Most Valuable Player Award. [2][10]",
+        "The team with the most games played in the competition is the New York Yankees, with 40 World Series appearances. [12]",
+        "The Yankees play in Major League Baseball's American League. [6]",
+        "The American League regular season began on March 29, 2018. [7]"
+      ],
+      "reasoner_claims": [
+        "The MLB MVP award is given in Major League Baseball. [2][10]",
+        "The New York Yankees have played in the most World Series, with 40 appearances. [12]",
+        "The Yankees compete in the American League. [6]",
+        "The 2018 American League regular season began on March 29, 2018. [7]"
+      ],
+      "reviewer_correction": "",
+      "reviewer_reason": "The chain is supported: sources [2] and [10] identify MLB MVP; [12] identifies the Yankees as having the most World Series appearances; [6] places the Yankees in the American League; and [7] states the 2018 regular season began on March 29, 2018."
+    }
+  }
+]

@@ -1,0 +1,17 @@
+% TEMPORARY STAND-IN for the official neurips_2026.sty (not included in the package).
+% Approximates NeurIPS layout (5.5in x 9in text, Times, natbib) for preview only.
+% Delete this folder once the real neurips_2026.sty is placed next to main.tex.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{neurips_2026}[2026/01/01 v0 preview stand-in]
+\DeclareOption{final}{}\DeclareOption{preprint}{}\DeclareOption{nonatbib}{}
+\ProcessOptions\relax
+\RequirePackage[numbers,square]{natbib}
+\RequirePackage{times}
+\RequirePackage[letterpaper,textwidth=5.5in,textheight=9in,top=1in,headheight=12pt,headsep=25pt,footskip=30pt]{geometry}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\newcommand{\@notice}{}
+\newcommand{\And}{\and}\newcommand{\AND}{\and}
+\renewcommand{\maketitle}{\par\begingroup\centering
+  \rule{\textwidth}{4pt}\par\vskip 0.25in{\LARGE\bfseries\@title\par}\vskip 0.29in
+  \rule{\textwidth}{1pt}\par\vskip 0.2in{\bfseries\@author\par}\vskip 0.3in\endgroup\@notice}
+\renewenvironment{abstract}{\centerline{\large\bfseries Abstract}\vspace{0.5ex}\begin{quote}}{\par\end{quote}\vskip 1ex}

@@ -1,0 +1,80 @@
+{
+  "benchmark": "HotpotQA distractor validation",
+  "n_questions": 100,
+  "seed": "20261208",
+  "agent_model": "gpt-5.6-luna",
+  "results": {
+    "00000": {
+      "metrics": {
+        "n": 300,
+        "acc": 0.4866666666666667,
+        "f1": 0.594781894031894,
+        "reader_acc": 0.5033333333333333,
+        "reasoner_acc": 0.5166666666666667,
+        "regression": 0.03666666666666667,
+        "false_retraction": 0.01,
+        "by_condition": {
+          "clean": 0.56,
+          "source_noise": 0.42,
+          "synthetic": 0.48
+        }
+      },
+      "vs_baseline": null,
+      "refusals": 21
+    },
+    "10000": {
+      "metrics": {
+        "n": 300,
+        "acc": 0.44,
+        "f1": 0.560364307091714,
+        "reader_acc": 0.48,
+        "reasoner_acc": 0.4866666666666667,
+        "regression": 0.056666666666666664,
+        "false_retraction": 0.01,
+        "by_condition": {
+          "clean": 0.51,
+          "source_noise": 0.38,
+          "synthetic": 0.43
+        }
+      },
+      "vs_baseline": {
+        "diff": -0.04666666666666667,
+        "ci95": [
+          -0.08666666666666667,
+          -0.01
+        ],
+        "wins": 7,
+        "losses": 21,
+        "sign_p": 0.012540951371192932
+      },
+      "refusals": 22
+    },
+    "10101+f882627f": {
+      "metrics": {
+        "n": 300,
+        "acc": 0.5,
+        "f1": 0.6104382365126909,
+        "reader_acc": 0.5166666666666667,
+        "reasoner_acc": 0.5233333333333333,
+        "regression": 0.03333333333333333,
+        "false_retraction": 0.006666666666666667,
+        "by_condition": {
+          "clean": 0.61,
+          "source_noise": 0.43,
+          "synthetic": 0.46
+        }
+      },
+      "vs_baseline": {
+        "diff": 0.013333333333333334,
+        "ci95": [
+          -0.02,
+          0.05
+        ],
+        "wins": 15,
+        "losses": 11,
+        "sign_p": 0.557197093963623
+      },
+      "refusals": 6
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "00000": {
+    "id": "00000",
+    "bits": "00000",
+    "rules": []
+  },
+  "10000": {
+    "id": "10000",
+    "bits": "10000",
+    "rules": []
+  },
+  "10101+f882627f": {
+    "id": "10101+f882627f",
+    "bits": "10101",
+    "rules": [
+      {
+        "agent": "reader",
+        "text": "Trace forward from the starting clue and backward from passages expressing the requested relation. Match identifiers and qualifiers where the paths meet. Pass the best answer, its endpoint citation, and the weakest bridge separately so later agents can revisit that bridge without losing the candidate."
+      },
+      {
+        "agent": "reviewer",
+        "text": "Review the proposed answer value separately from its explanation. Accept equivalent wording. If a link fails, identify it and say whether it is missing or contradicted. Propose a replacement only if you can name it and cite evidence that favors it over the incumbent."
+      },
+      {
+        "agent": "final",
+        "text": "Select one concrete value even if every chain is incomplete. Compare the reader’s value with alternatives from later agents or passages by endpoint subject, requested relation, and bridge fit. A verdict or insufficiency statement is not an alternative. Return only the winning value with the requested qualifiers."
+      }
+    ]
+  }
+}
